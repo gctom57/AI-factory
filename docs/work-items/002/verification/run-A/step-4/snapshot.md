@@ -1,0 +1,24 @@
+# Snapshot: run-A step-4
+
+## All files in the project (excluding .git), with git hash-object
+```
+e937037366ef182b00f77431c1c45d739ae4da94 ./.claude/skills/gate/SKILL.md
+3a3000afd529b6437b1fc5016cb9276d73cabc23 ./.claude/skills/gate/templates/feedback.md
+f719efd430d52bcfc8566a43b2eb655688d38871 ./app.txt
+10d64b8a774afa3a4af1c455c11145448c9050e3 ./docs/work-items/001/feedback/code-review-1bd3508.md
+bd73fa93b2f3ce7ff18b8165cc39e371a24ceab9 ./docs/work-items/001/feedback/code-review-5ea1f26.md
+b807f9c8bba37dfde621c39905261a0548b2a39f ./docs/work-items/001/status.md
+```
+
+## git status --porcelain
+```
+ M docs/work-items/001/status.md
+?? docs/work-items/001/feedback/
+```
+
+## git log --oneline --all
+```
+5ea1f26 C2
+1bd3508 C1
+bb93221 setup
+```
