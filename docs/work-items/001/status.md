@@ -1,8 +1,13 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 7. Verification
-- **Next actor:** Claude, as an independent verifier (fresh contexts, no access to the implementation conversation). Verify commit `19587e8` against each acceptance criterion in spec-v2.
+- **Current stage:** 7. Verification (run complete; result needs a decision)
+- **Next actor:** requester. Choose one:
+  - fix the minor defects, which goes back through code review and verification
+  - proceed to product review with `19587e8` as it is
+
+  See [verification/report.md](verification/report.md).
+- **Verification result:** 12 of 13 criteria PASS. AC11 is PARTIAL: an evidence gap, because status.md wasn't captured after each run, not an observed failure. Six minor defects were found outside the criteria.
 - **Code review:** commit `19587e8` approved by the requester on 2026-11-27. Requester's words (verbatim): `approved`.
 - **Latest revision:** [spec-v2.md](spec-v2.md)
 - **Approved revision:** see the approval record below
@@ -33,6 +38,7 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 | 4. Spec review | Approval of spec-v2 (above) | 2026-11-27 | n/a (requester) | n/a |
 | 5. Implementation | Commit `19587e8` on `feature/001-spec-command`; developer smoke runs (below) | 2026-11-27 | claude-opus-5-5 | n/a (implements the workflow) |
 | 6. Code review | Commit `19587e8` approved ("approved") | 2026-11-27 | n/a (requester) | n/a |
+| 7. Verification | [verification/report.md](verification/report.md); runs [A](verification/run-A/) and [B](verification/run-B/): replies, environment, outputs | 2026-11-27 | claude-opus-5-5 (executors and checker: separate fresh subagents) | skill at `19587e8` |
 
 ### Developer smoke runs (implementation stage, not verification)
 
@@ -63,3 +69,4 @@ These ran before `19587e8`, against an earlier draft of the skill. Each one was 
 - 2026-11-27: spec-v2 approved (`4830d9fe`); spec review gate passed; implementation is next.
 - 2026-11-27: approved spec committed on `main` (`35596ce`); branch `feature/001-spec-command` created; `/spec` implemented in `19587e8`; waiting for code review.
 - 2026-11-27: code review approved `19587e8` ("approved"); verification is next.
+- 2026-11-27: verification of `19587e8`: 12 PASS, 1 PARTIAL (AC11, evidence gap), 6 minor defects; waiting for the requester's decision.
