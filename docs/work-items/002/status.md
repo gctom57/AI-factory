@@ -1,8 +1,8 @@
 # 002 — Status
 
 - **Title:** Gate feedback recorded on the work item, linked to commits
-- **Current stage:** 6. Code review
-- **Next actor:** requester: review the candidate commit, then record the outcome with `/gate 002 code-review <commit> <feedback>` (`approve` to approve)
+- **Current stage:** 7. Verification
+- **Next actor:** Claude: verify commit 74c272b against the approved spec in a fresh session
 - **Branch:** `feature/002-gate-feedback` (from `main` at `a903101`, which holds the approved spec)
 - **Candidate for code review:** the commit on `feature/002-gate-feedback` with subject "Work item 002: implement /gate". It adds `.claude/skills/gate/SKILL.md`, `.claude/skills/gate/templates/feedback.md`, `tests/smoke/gate/README.md`, `tests/smoke/gate/fixture/docs/work-items/001/status.md`
 - **Latest revision:** [spec-v3.md](spec-v3.md)
@@ -34,6 +34,7 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 3. Specification | [spec-v3.md](spec-v3.md) | 2026-11-27 | claude-opus-5-5 | 08db389 |
 | 4. Spec review | Approval of spec-v3 (see Approval) | 2026-11-27 | n/a (requester) | n/a |
 | 5. Implementation | Commit "Work item 002: implement /gate" on `feature/002-gate-feedback`: `/gate` skill and smoke tests; developer smoke run (below) | 2026-11-27 | claude-opus-5-5 | n/a (implements the workflow) |
+| 6. Code review | [feedback/code-review-74c272b.md](feedback/code-review-74c272b.md), round 1: commit `74c272b`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | 74c272b |
 
 ### Developer smoke run (implementation stage, not verification)
 
@@ -52,3 +53,4 @@ One fresh subagent ran the 12 commands of `tests/smoke/gate/README.md` (smoke te
 - 2026-11-27: review-v2 received (capitalization allowed, report rule and next-actor rule accepted, question about the commit-length rule; no approval); spec-v3 drafted with open question 5; waiting for the requester's spec review.
 - 2026-11-27: spec-v3 approved (`1f06d4a0`); spec review gate passed; implementation is next, on branch `feature/002-gate-feedback`.
 - 2026-11-27: approved spec committed on `main` (`a903101`); `/gate` implemented on `feature/002-gate-feedback` with smoke tests; developer smoke run done; waiting for code review.
+- 2026-11-27: code review of `74c272b`, round 1: approved (recorded with /gate in [feedback/code-review-74c272b.md](feedback/code-review-74c272b.md)); stage 7. Verification.
