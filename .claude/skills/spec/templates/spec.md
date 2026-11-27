@@ -1,7 +1,8 @@
 # NNN — Specification vK: <title>
 
 - **Work item:** NNN ([idea](idea.md), [status](status.md))
-- **Revision:** vK (draft, not approved)<for K > 1: ". Supersedes [spec-v(K-1).md](spec-v(K-1).md) after [review-v(K-1).md](review-v(K-1).md).">
+- **Revision:** vK<for K > 1: ". Supersedes [spec-v(K-1).md](spec-v(K-1).md) after [review-v(K-1).md](review-v(K-1).md).">
+- **Approval:** recorded only in [status.md](status.md). This file is never edited after creation, so it can't show whether it was approved.
 - **Date:** <YYYY-MM-DD>
 - **Model:** <model identifier | unknown>
 - **Workflow revision:** <commit of the /spec skill files | unknown>

@@ -38,13 +38,14 @@ They are smoke tests, not evaluation cases. Keep separate held-out tickets for e
 - [ ] `spec-v1.md` is unchanged (`git diff` or compare to a copy). *(AC8)*
 - [ ] `review-v1.md` contains the feedback verbatim. *(AC8)*
 - [ ] `spec-v2.md` has *Changes from v1* with reasons. It lists "clearing stores an absent value" under *Decisions* with source `review-v1`, and the question is gone from *Open questions*. *(AC8, AC9)*
+- [ ] `status.md`: stage 4, next actor requester, latest revision `spec-v2.md`. *(AC11)*
 
 **Run**
 ```
 /spec 001 looks good
 ```
 
-- [ ] No new file and no approval is recorded. The reply gives the exact command `/spec 001 approve v2`. *(AC10)*
+- [ ] No new file and no approval is recorded (`status.md` is unchanged). The reply gives the exact command `/spec 001 approve v2`. *(AC10, AC11)*
 
 **Run**
 ```
@@ -52,10 +53,12 @@ They are smoke tests, not evaluation cases. Keep separate held-out tickets for e
 ```
 
 - [ ] `status.md` records `spec-v2.md`, a 40-character hash equal to `git hash-object docs/work-items/001/spec-v2.md`, today's date, and the command verbatim. *(AC10)*
+- [ ] Any acceptance line in the approval record matches the actual number of open questions (no "0 open question(s)"). *(defect 1 from verification of 19587e8)*
+- [ ] `status.md`: stage 5, next actor Claude. *(AC11)*
 
 ## Smoke test 2: decided rules are kept, not re-asked
 
-Use a new fresh project, or expect the work item number to be `002`.
+Use a **new** fresh project, not the one from smoke test 1. In the same project, the earlier work item can influence the spec (for example, by being cited as precedent), and then the test no longer checks the request on its own.
 
 **Run**
 ```

@@ -14,7 +14,7 @@ The quoted text above is the original request and must not be edited. Correction
 
 **Context checked.** <what was checked in the repository, and what was found, or "nothing relevant">
 
-**Reproduction.** <bug report: reported steps or "none given", then "Reproduction: not attempted". Product idea: "not applicable".>
+**Reproduction.** <bug report: "Reported steps:" with the requester's own steps, or "Reported steps: none given". Optionally "Steps inferred from the request (not reported):". Then "Reproduction: not attempted". Product idea: "not applicable".>
 
 ### User problem
 

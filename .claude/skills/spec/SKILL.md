@@ -26,7 +26,7 @@ Trim the arguments, then pick the first rule that matches:
 | empty | **Usage.** Print the three forms from `argument-hint` with one line each, and stop. |
 | `NNN approve vK` exactly (regex `^\d{3}\s+approve\s+v\d+$`, case-insensitive) | **Approve** (section 4) |
 | start with three digits and whitespace, and `docs/work-items/NNN/` exists | **Revise** (section 3) |
-| start with three digits and whitespace, and that work item does not exist | Stop. Say that work item `NNN` does not exist, and ask whether the text is a new request. If it is, it can be re-run with the number moved out of first position. Create nothing. |
+| start with three digits and whitespace, and that work item does not exist | Stop and create nothing. Reply with exactly: ``Work item `NNN` doesn't exist, so nothing was created. If you meant a new request, run /spec again with text that doesn't start with a three-digit number, for example: `/spec <suggested rewording>` ``. The suggested rewording keeps the requester's words and moves the number away from the start. |
 | anything else | **New** (section 2) |
 
 ## 2. New work item
@@ -80,7 +80,12 @@ Trim the arguments, then pick the first rule that matches:
 
    Earlier approval records stay; append, don't replace.
 
-   If the approved revision still has open questions or `[Proposed]` items, add this line to the record: `This approval accepts the revision's proposed defaults, including the proposed answers to its N open question(s).` Say the same in your reply. Approval is still recorded, because the requester explicitly approved this exact revision.
+   If the approved revision still has `[Proposed]` items or open questions, add one line to the record and say the same in your reply. Count N, the open questions remaining in the approved revision, and use:
+   - N = 0: `This approval accepts the revision's proposed defaults.`
+   - N = 1: `This approval accepts the revision's proposed defaults, including the proposed answer to its 1 open question.`
+   - N > 1: `This approval accepts the revision's proposed defaults, including the proposed answers to its N open questions.`
+
+   If the revision has neither, add no line. Approval is still recorded, because the requester explicitly approved this exact revision.
 4. **Update status.**
    - Set stage `5. Implementation (not started)`.
    - Set next actor `Claude, when the requester starts implementation, on branch feature/NNN-<slug>`. The slug is two to four lowercase hyphenated words from the title.

@@ -19,7 +19,7 @@
 | Requester's words (verbatim) | `</spec NNN approve vK, exactly as typed>` |
 
 The approval covers this exact content only. Any new revision returns the work item to stage 4 (spec review).
-<If the revision had open questions or [Proposed] items: "This approval accepts the revision's proposed defaults, including the proposed answers to its N open question(s).">
+<If the revision had [Proposed] items or open questions: the acceptance line from SKILL.md section 4, step 3, worded for the actual number of open questions.>
 <If a newer revision exists: "Note: spec-vM is newer than the approved revision.">
 
 <Write the sentence "The approval covers…" only once an approval exists.>

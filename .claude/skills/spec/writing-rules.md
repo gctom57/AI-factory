@@ -36,7 +36,7 @@ Asking a question the request already answered is a defect, just as missing a re
 - **Type:** `product idea` or `bug report`. If it's unclear, pick one and say why in one line.
 - **Context checked:** what you looked at in the repository and what you found. Write "nothing relevant" if that's the case.
 - **Reproduction:**
-  - For a bug report, list the reported steps (or say "none given"), then write `Reproduction: not attempted`.
+  - For a bug report, write `Reported steps:` and copy only steps the requester actually gave. If they gave none as steps, write `Reported steps: none given`. You may then add `Steps inferred from the request (not reported):`, listing what the description implies. Never present inferred steps as reported ones. End with `Reproduction: not attempted`.
   - For a product idea, write `not applicable`.
 - **User problem:** who is affected, and what goes wrong for them today. Two to five sentences.
 - **Smallest demonstrable outcome:** the least that would let the requester see the problem solved.
