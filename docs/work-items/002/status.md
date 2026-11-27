@@ -1,8 +1,8 @@
 # 002 — Status
 
 - **Title:** Gate feedback recorded on the work item, linked to commits
-- **Current stage:** 8. Product review
-- **Next actor:** requester: try the candidate in `H:\dev\gate-product-review-002\` (start with its `README.md`), then record the decision with `/gate 002 product-review b1b5c98 <feedback>`
+- **Current stage:** 9. Ship
+- **Next actor:** requester: approve the release of commit b1b5c98
 - **Product review setup:** skill extracted with `git archive b1b5c98` into `project-git/` (Git, commits C1 `b57892b` and C2 `f51a780`) and `project-nogit/` (not a Git repository). Blob IDs match `b1b5c98` (SKILL.md `7296aa57`, template `3a3000af`, fixture `718f88b7`). `CHECKLIST.md` is `tests/smoke/gate/README.md` at `b1b5c98` (`bf868f6c`). The README there lists the known issues from verification round 2.
 - **Branch:** `feature/002-gate-feedback` (from `main` at `a903101`, which holds the approved spec)
 - **Candidate for code review:** the commit on `feature/002-gate-feedback` with subject "Work item 002: implement /gate". It adds `.claude/skills/gate/SKILL.md`, `.claude/skills/gate/templates/feedback.md`, `tests/smoke/gate/README.md`, `tests/smoke/gate/fixture/docs/work-items/001/status.md`
@@ -43,6 +43,7 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 6. Code review | [feedback/code-review-b1b5c98.md](feedback/code-review-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 | 7. Verification (round 2) | [verification/round-2/report.md](verification/round-2/report.md): 17 PASS, 1 PARTIAL (AC8 ambiguous hash not exercised), 0 FAIL; defect 2 fixed; 5 of 6 checklist gaps closed; run [C](verification/round-2/run-C/replies.md) with a snapshot after every step | 2026-11-27 | claude-opus-5-5 (executor and checker: separate fresh subagents) | skill at `b1b5c98` |
 | 7. Verification | [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 8. Product review | [feedback/product-review-b1b5c98.md](feedback/product-review-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 
 ### Developer smoke run (implementation stage, not verification)
 
@@ -69,3 +70,4 @@ One fresh subagent ran the 12 commands of `tests/smoke/gate/README.md` (smoke te
 - 2026-11-27: verification round 2 of `b1b5c98`: 17 PASS, 1 PARTIAL, 0 FAIL; defect 2 fixed; 4 new minor issues; waiting for the requester's decision.
 - 2026-11-27: verification of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md)); stage 8. Product review.
 - 2026-11-27: product review prepared at `H:\dev\gate-product-review-002\` for `b1b5c98`; waiting for the requester.
+- 2026-11-27: product review of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/product-review-b1b5c98.md](feedback/product-review-b1b5c98.md)); stage 9. Ship.
