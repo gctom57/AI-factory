@@ -1,12 +1,11 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 7. Verification (round 2 complete; result needs a decision)
-- **Next actor:** requester. Choose one:
-  - proceed to product review with `08db389`
-  - another fix round for the minor `[Decided]` drift
-
-  See [verification/round-2/report.md](verification/round-2/report.md).
+- **Current stage:** 8. Product review
+- **Next actor:** requester. Try candidate `08db389` in the fresh projects under `H:\dev\spec-product-review-001\` (`smoke-1`, `smoke-2`), following `CHECKLIST.md`. Then accept it, report a defect (which goes back to implementation), or report a change in intended behavior (which reopens the spec).
+- **Product review setup:** skill files extracted with `git archive 08db389`. All six blob IDs match `08db389`. Neither project is a Git repository. `CHECKLIST.md` is `tests/smoke/spec/README.md` at `08db389`.
+- **Known minor issue going in:** writer inferences are sometimes recorded as `[Decided]` (round-2 report, new defect 1).
+- **Verification:** round 2 accepted by the requester, who chose product review. See [verification/round-2/report.md](verification/round-2/report.md).
 - **Round 2 result:** 12 of 13 criteria PASS. AC1 is PARTIAL because the "highest is NNN, so NNN+1" case wasn't exercised. That case passed in round 1 (run A created `002`), and the numbering instructions are unchanged between `19587e8` and `08db389` (orchestrator's note, checked with `git diff`). Round-1 defects 1, 2, 3 and 6 are fixed. One new minor defect: writer inferences sometimes recorded as `[Decided]`.
 - **Candidate:** commit `08db389`. It fixes verification defects 1, 2, 3, 5 and 6. Defect 4 needs no change: AC6 and the checklist agree, and the skill follows them.
 - **Code review (fix round):** commit `08db389` approved by the requester on 2026-11-27. Requester's words (verbatim): `approve`.
@@ -79,3 +78,4 @@ These ran before `19587e8`, against an earlier draft of the skill. Each one was 
 - 2026-11-27: requester chose "Fix first"; defects fixed in `08db389`; back to code review.
 - 2026-11-27: code review approved `08db389` ("approve"); verification round 2 started.
 - 2026-11-27: verification round 2 of `08db389`: 12 PASS, 1 PARTIAL (AC1, NNN+1 case not exercised this round), round-1 defects fixed, 1 new minor defect; waiting for the requester's decision.
+- 2026-11-27: requester chose product review ("product review"); fresh projects prepared at `H:\dev\spec-product-review-001\`.
