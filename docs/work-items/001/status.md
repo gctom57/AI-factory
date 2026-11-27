@@ -1,8 +1,13 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 7. Verification (round 2)
-- **Next actor:** Claude, as an independent verifier. Verify commit `08db389` against each acceptance criterion in spec-v2, saving status.md after every step.
+- **Current stage:** 7. Verification (round 2 complete; result needs a decision)
+- **Next actor:** requester. Choose one:
+  - proceed to product review with `08db389`
+  - another fix round for the minor `[Decided]` drift
+
+  See [verification/round-2/report.md](verification/round-2/report.md).
+- **Round 2 result:** 12 of 13 criteria PASS. AC1 is PARTIAL because the "highest is NNN, so NNN+1" case wasn't exercised. That case passed in round 1 (run A created `002`), and the numbering instructions are unchanged between `19587e8` and `08db389` (orchestrator's note, checked with `git diff`). Round-1 defects 1, 2, 3 and 6 are fixed. One new minor defect: writer inferences sometimes recorded as `[Decided]`.
 - **Candidate:** commit `08db389`. It fixes verification defects 1, 2, 3, 5 and 6. Defect 4 needs no change: AC6 and the checklist agree, and the skill follows them.
 - **Code review (fix round):** commit `08db389` approved by the requester on 2026-11-27. Requester's words (verbatim): `approve`.
 - **Previous verification:** `19587e8` had 12 of 13 criteria PASS. AC11 was PARTIAL (an evidence gap, not a failure), and 6 minor defects were found. See [verification/report.md](verification/report.md).
@@ -39,6 +44,7 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 | 7. Verification | [verification/report.md](verification/report.md); runs [A](verification/run-A/) and [B](verification/run-B/): replies, environment, outputs | 2026-11-27 | claude-opus-5-5 (executors and checker: separate fresh subagents) | skill at `19587e8` |
 | 5. Implementation (fix) | Commit `08db389`: fixes for verification defects 1, 2, 3, 5, 6 | 2026-11-27 | claude-opus-5-5 | n/a |
 | 6. Code review (fix round) | Commit `08db389` approved ("approve") | 2026-11-27 | n/a (requester) | n/a |
+| 7. Verification (round 2) | [verification/round-2/report.md](verification/round-2/report.md); runs A, B, C with a snapshot after every step | 2026-11-27 | claude-opus-5-5 (executors and checker: separate fresh subagents) | skill at `08db389` |
 
 ### Developer smoke runs (implementation stage, not verification)
 
@@ -72,3 +78,4 @@ These ran before `19587e8`, against an earlier draft of the skill. Each one was 
 - 2026-11-27: verification of `19587e8`: 12 PASS, 1 PARTIAL (AC11, evidence gap), 6 minor defects; waiting for the requester's decision.
 - 2026-11-27: requester chose "Fix first"; defects fixed in `08db389`; back to code review.
 - 2026-11-27: code review approved `08db389` ("approve"); verification round 2 started.
+- 2026-11-27: verification round 2 of `08db389`: 12 PASS, 1 PARTIAL (AC1, NNN+1 case not exercised this round), round-1 defects fixed, 1 new minor defect; waiting for the requester's decision.
