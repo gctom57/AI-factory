@@ -1,11 +1,12 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 5. Implementation (not started)
-- **Next actor:** Claude, when the requester starts the next session. Implement [spec-v2.md](spec-v2.md) on branch `feature/001-spec-command`, then hand over for code review.
+- **Current stage:** 6. Code review
+- **Next actor:** requester. Review commit `19587e8` on branch `feature/001-spec-command` (`git diff main..19587e8`). Then approve that commit or request changes.
 - **Latest revision:** [spec-v2.md](spec-v2.md)
 - **Approved revision:** see the approval record below
-- **Planned branch:** `feature/001-spec-command` (not created yet)
+- **Branch:** `feature/001-spec-command`
+- **Candidate for review:** commit `19587e8`. It adds `.claude/skills/spec/` and `tests/smoke/spec/README.md`.
 
 ## Approval
 
@@ -29,6 +30,28 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 | 4. Spec review | [review-v1.md](review-v1.md): changes requested, open questions answered | 2026-11-27 | n/a (requester) | n/a |
 | 3. Specification | [spec-v2.md](spec-v2.md) | 2026-11-27 | claude-opus-5-5 | manual (pre-`/spec`) |
 | 4. Spec review | Approval of spec-v2 (above) | 2026-11-27 | n/a (requester) | n/a |
+| 5. Implementation | Commit `19587e8` on `feature/001-spec-command`; developer smoke runs (below) | 2026-11-27 | claude-opus-5-5 | n/a (implements the workflow) |
+
+### Developer smoke runs (implementation stage, not verification)
+
+These ran before `19587e8`, against an earlier draft of the skill. Each one was a separate subagent in an empty folder that wasn't a Git repository and contained only the skill files. Each agent was given only the commands to run, not the expected results. The outputs were in a temporary folder and are not kept.
+
+- **Smoke test 1** (create, revise, "looks good", approve): passed AC1, 2, 6, 8, 9, 10 and 12 on inspection.
+  - v1 asked about absent value, zero and line removal.
+  - v1 was unchanged after revising.
+  - review-v1 kept the feedback verbatim.
+  - v2 recorded the answer as a decision with source review-v1.
+  - "looks good" recorded nothing.
+  - The approval hash matched `git hash-object`.
+- **Smoke test 2** (decided rules): passed AC1, 5, 7 and 12 on inspection. The three rules became decisions with source "request", and no question re-asked them.
+- **Gaps found and fixed in `19587e8`:**
+  - a stretched reading (re-saving) was labeled `[Decided]`
+  - criteria that depended on proposed defaults had no label
+  - open questions were renumbered, which broke links from `idea.md`
+  - it was unclear what approving a revision with open questions means
+  - the approve command form and the evidence-row labels were ambiguous
+
+  The final skill hasn't been re-run. Stage 7 verification should run both smoke tests in a fresh session against `19587e8`.
 
 ## History
 
@@ -36,3 +59,4 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 - 2026-11-27: initial commit `edc105c`.
 - 2026-11-27: review-v1 received (6 answers, no approval); spec-v2 drafted.
 - 2026-11-27: spec-v2 approved (`4830d9fe`); spec review gate passed; implementation is next.
+- 2026-11-27: approved spec committed on `main` (`35596ce`); branch `feature/001-spec-command` created; `/spec` implemented in `19587e8`; waiting for code review.
