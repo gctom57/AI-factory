@@ -69,6 +69,9 @@ The commit is always the third part. Never take it from `status.md`, the branch,
    - Append one history line as the last line of the `## History` section, in the template's format.
    - Replace the *Current stage* and *Next actor* lines with the values from the table below.
    - Change nothing else: earlier rows, history lines, approval records and other fields stay exactly as they are.
+3. **If a write fails or goes wrong.** Earlier `/gate` records are usually not committed yet, so restoring a file from Git would silently erase them.
+   - Never run `git checkout`, `git restore`, `git reset`, `git stash` or `git clean` on anything under `docs/work-items/`, and never overwrite a work-item file with an earlier copy.
+   - If an edit fails, or the file afterwards isn't exactly what this section describes (for example, an earlier line changed or a line was added twice), stop. Don't retry and don't try to undo it. Leave the files as they are and reply instead with: ``Recording failed, and the files were left as they are: <what was attempted, what went wrong, and which lines of which files are now affected>. Nothing was committed.`` The requester decides how to repair it.
 
 | Gate | Outcome | Current stage | Next actor |
 |---|---|---|---|
@@ -93,6 +96,7 @@ Nothing was committed.
 
 - Create or change files only inside `docs/work-items/NNN/`: the feedback file and `status.md`. Never touch spec, review or idea files.
 - Never edit an earlier round, an earlier evidence row or an earlier history line.
+- Never use `git checkout`, `git restore`, `git reset`, `git stash` or `git clean` on work-item files, even to recover from a failed edit (see section 5, step 3).
 - Don't commit, push, branch, tag or contact any external service. The requester decides when to commit.
 - Don't summarize, correct or translate the feedback. Record it as given.
 - If something you need is unavailable, write `unknown`. Don't guess.
