@@ -1,8 +1,11 @@
 # 002 — Status
 
 - **Title:** Gate feedback recorded on the work item, linked to commits
-- **Current stage:** 9. Ship
-- **Next actor:** requester: approve the release of commit b1b5c98
+- **Current stage:** 10. Monitor
+- **Next actor:** requester. Use `/gate` at real code-review, verification and product-review gates. If a problem shows up, report it, and it becomes a new work item that links back to 002. Watch especially for the known minor issues below.
+- **Shipped:** annotated tag `gate-v0.1.0` on `b1b5c98`, created 2026-11-27 and approved by the requester (tag name `gate-v0.1.0`, merge by merge commit). `feature/002-gate-feedback` was merged into `main` with `--no-ff`. Nothing has been pushed; there is no remote.
+- **Product review:** `b1b5c98` accepted by the requester on 2026-11-27 (`/gate 002 product-review b1b5c98 approve`). The prepared projects at `H:\dev\gate-product-review-002\` were unchanged when checked before shipping (no feedback files, no new commits), so no product-review outputs were saved.
+- **Known minor issues going in:** no check that the gate matches the current stage; a failed write leaves a feedback file not linked from `status.md`, and a retry adds a duplicate round; harmless edit failures also stop the recording; smoke test 5 has one wrong bullet; the usage text shows `NNN`; a 7-character hash-prefix clash blocks recording. See [verification/report.md](verification/report.md) section 4 and [verification/round-2/report.md](verification/round-2/report.md) section 6.
 - **Product review setup:** skill extracted with `git archive b1b5c98` into `project-git/` (Git, commits C1 `b57892b` and C2 `f51a780`) and `project-nogit/` (not a Git repository). Blob IDs match `b1b5c98` (SKILL.md `7296aa57`, template `3a3000af`, fixture `718f88b7`). `CHECKLIST.md` is `tests/smoke/gate/README.md` at `b1b5c98` (`bf868f6c`). The README there lists the known issues from verification round 2.
 - **Branch:** `feature/002-gate-feedback` (from `main` at `a903101`, which holds the approved spec)
 - **Candidate for code review:** the commit on `feature/002-gate-feedback` with subject "Work item 002: implement /gate". It adds `.claude/skills/gate/SKILL.md`, `.claude/skills/gate/templates/feedback.md`, `tests/smoke/gate/README.md`, `tests/smoke/gate/fixture/docs/work-items/001/status.md`
@@ -44,6 +47,7 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 7. Verification (round 2) | [verification/round-2/report.md](verification/round-2/report.md): 17 PASS, 1 PARTIAL (AC8 ambiguous hash not exercised), 0 FAIL; defect 2 fixed; 5 of 6 checklist gaps closed; run [C](verification/round-2/run-C/replies.md) with a snapshot after every step | 2026-11-27 | claude-opus-5-5 (executor and checker: separate fresh subagents) | skill at `b1b5c98` |
 | 7. Verification | [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 | 8. Product review | [feedback/product-review-b1b5c98.md](feedback/product-review-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 9. Ship | Tag `gate-v0.1.0` → `b1b5c98`; `feature/002-gate-feedback` merged into `main` (`--no-ff`) | 2026-11-27 | n/a (requester approved) | skill at `b1b5c98` |
 
 ### Developer smoke run (implementation stage, not verification)
 
@@ -71,3 +75,4 @@ One fresh subagent ran the 12 commands of `tests/smoke/gate/README.md` (smoke te
 - 2026-11-27: verification of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md)); stage 8. Product review.
 - 2026-11-27: product review prepared at `H:\dev\gate-product-review-002\` for `b1b5c98`; waiting for the requester.
 - 2026-11-27: product review of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/product-review-b1b5c98.md](feedback/product-review-b1b5c98.md)); stage 9. Ship.
+- 2026-11-27: requester approved ship (tag `gate-v0.1.0`, merge commit); tagged `b1b5c98`; branch merged into `main`; monitoring started.
