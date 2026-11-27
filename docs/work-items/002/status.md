@@ -1,8 +1,8 @@
 # 002 — Status
 
 - **Title:** Gate feedback recorded on the work item, linked to commits
-- **Current stage:** 7. Verification
-- **Next actor:** Claude: verify commit b1b5c98 against the approved spec in a fresh session
+- **Current stage:** 8. Product review
+- **Next actor:** Claude: prepare commit b1b5c98 for the requester's product review
 - **Branch:** `feature/002-gate-feedback` (from `main` at `a903101`, which holds the approved spec)
 - **Candidate for code review:** the commit on `feature/002-gate-feedback` with subject "Work item 002: implement /gate". It adds `.claude/skills/gate/SKILL.md`, `.claude/skills/gate/templates/feedback.md`, `tests/smoke/gate/README.md`, `tests/smoke/gate/fixture/docs/work-items/001/status.md`
 - **Fix candidate (after verification of `74c272b`):** the commit on `feature/002-gate-feedback` with subject "Work item 002: fix verification defect 2 and checklist gaps". It changes `.claude/skills/gate/SKILL.md` (new section 5 step 3 and rule: no `git checkout`/`restore`/`reset`/`stash`/`clean` on work-item files; on a failed write, stop and report) and `tests/smoke/gate/README.md` (distinct report contents with a full-hash match, branch and tag checks, product-review changes-requested run, missing refusals, smoke tests 5 and 6).
@@ -40,6 +40,8 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 7. Verification | [feedback/verification-74c272b.md](feedback/verification-74c272b.md), round 1: commit `74c272b`, changes requested | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | 74c272b |
 | 5. Implementation (fix) | Commit "Work item 002: fix verification defect 2 and checklist gaps": fixes for verification defect 2 and the checklist gaps (feedback/verification-74c272b.md). Developer check of smoke test 5 (read-only `status.md`, one fresh subagent, scratch project, outputs not kept): reply began "Recording failed…", named the orphaned feedback file, `status.md` byte-for-byte unchanged with earlier uncommitted lines intact, nothing restored | 2026-11-27 | claude-opus-5-5 | n/a (implements the workflow) |
 | 6. Code review | [feedback/code-review-b1b5c98.md](feedback/code-review-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 7. Verification (round 2) | [verification/round-2/report.md](verification/round-2/report.md): 17 PASS, 1 PARTIAL (AC8 ambiguous hash not exercised), 0 FAIL; defect 2 fixed; 5 of 6 checklist gaps closed; run [C](verification/round-2/run-C/replies.md) with a snapshot after every step | 2026-11-27 | claude-opus-5-5 (executor and checker: separate fresh subagents) | skill at `b1b5c98` |
+| 7. Verification | [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md), round 1: commit `b1b5c98`, approved | 2026-11-27 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 
 ### Developer smoke run (implementation stage, not verification)
 
@@ -63,3 +65,5 @@ One fresh subagent ran the 12 commands of `tests/smoke/gate/README.md` (smoke te
 - 2026-11-27: verification of `74c272b`, round 1: changes requested (recorded with /gate in [feedback/verification-74c272b.md](feedback/verification-74c272b.md)); stage 5. Implementation.
 - 2026-11-27: verification evidence committed (`22bc2d9`); defect 2 and the checklist gaps fixed; developer check of the failed-write rule passed; waiting for code review of the fix.
 - 2026-11-27: code review of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/code-review-b1b5c98.md](feedback/code-review-b1b5c98.md)); stage 7. Verification.
+- 2026-11-27: verification round 2 of `b1b5c98`: 17 PASS, 1 PARTIAL, 0 FAIL; defect 2 fixed; 4 new minor issues; waiting for the requester's decision.
+- 2026-11-27: verification of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md)); stage 8. Product review.
