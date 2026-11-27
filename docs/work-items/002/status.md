@@ -1,8 +1,10 @@
 # 002 — Status
 
 - **Title:** Gate feedback recorded on the work item, linked to commits
-- **Current stage:** 5. Implementation (not started)
-- **Next actor:** Claude, when the requester starts implementation, on branch feature/002-gate-feedback
+- **Current stage:** 6. Code review
+- **Next actor:** requester: review the candidate commit, then record the outcome with `/gate 002 code-review <commit> <feedback>` (`approve` to approve)
+- **Branch:** `feature/002-gate-feedback` (from `main` at `a903101`, which holds the approved spec)
+- **Candidate for code review:** the commit on `feature/002-gate-feedback` with subject "Work item 002: implement /gate". It adds `.claude/skills/gate/SKILL.md`, `.claude/skills/gate/templates/feedback.md`, `tests/smoke/gate/README.md`, `tests/smoke/gate/fixture/docs/work-items/001/status.md`
 - **Latest revision:** [spec-v3.md](spec-v3.md)
 - **Approved revision:** spec-v3, see Approval
 
@@ -31,6 +33,17 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 4. Spec review | [review-v2.md](review-v2.md): changes requested, three v2 defaults accepted or changed, one question asked | 2026-11-27 | n/a (requester) | n/a |
 | 3. Specification | [spec-v3.md](spec-v3.md) | 2026-11-27 | claude-opus-5-5 | 08db389 |
 | 4. Spec review | Approval of spec-v3 (see Approval) | 2026-11-27 | n/a (requester) | n/a |
+| 5. Implementation | Commit "Work item 002: implement /gate" on `feature/002-gate-feedback`: `/gate` skill and smoke tests; developer smoke run (below) | 2026-11-27 | claude-opus-5-5 | n/a (implements the workflow) |
+
+### Developer smoke run (implementation stage, not verification)
+
+One fresh subagent ran the 12 commands of `tests/smoke/gate/README.md` (smoke tests 1 to 3, and the product-review run of smoke test 4) by following the skill files. It worked in a scratch Git repository holding only the skill, the fixture and two commits. It was given the commands, not the expected results. Claude then inspected the files on disk. The outputs were in a temporary folder and are not kept.
+
+- **Recorded correctly:** both lines of a two-line feedback, kept verbatim with its Markdown; a second round appended to the same file, with round 1 unchanged; `approve, but rename the folder` recorded as changes requested, and `APPROVE` and `Approve` as approved; full 40-character hashes; both reports linked, with hashes matching `git hash-object`; `Report: unknown` when no report named the commit; stages 5, 7, 8 and 9 and their next actors; only additions to `status.md`, apart from the stage and next-actor lines; changes only under `docs/work-items/001/`, and no commit.
+- **Refused, recording nothing:** no commit (`Looks`), `added`, `1234567`, gate `review`, work item `009`.
+- **Not exercised:** an ambiguous short hash; the trace from a fresh session (AC5).
+- **Fixed afterwards:** the `(nothing)` placeholder referred to the fourth part instead of the third, and the reply had no fixed wording. Both were corrected in `SKILL.md`; the corrected file hasn't been re-run.
+- **Observed, not changed:** `/gate` doesn't check that the gate matches the current stage, or that a commit passed the earlier gates. A verification approval of one commit was recorded after the code-review approval of another. The spec doesn't ask for this check.
 
 ## History
 
@@ -38,3 +51,4 @@ This approval accepts the revision's proposed defaults, including the proposed a
 - 2026-11-27: review-v1 received (answers to open questions 1 to 4, no approval); spec-v2 drafted; waiting for the requester's spec review.
 - 2026-11-27: review-v2 received (capitalization allowed, report rule and next-actor rule accepted, question about the commit-length rule; no approval); spec-v3 drafted with open question 5; waiting for the requester's spec review.
 - 2026-11-27: spec-v3 approved (`1f06d4a0`); spec review gate passed; implementation is next, on branch `feature/002-gate-feedback`.
+- 2026-11-27: approved spec committed on `main` (`a903101`); `/gate` implemented on `feature/002-gate-feedback` with smoke tests; developer smoke run done; waiting for code review.
