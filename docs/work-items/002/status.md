@@ -2,7 +2,8 @@
 
 - **Title:** Gate feedback recorded on the work item, linked to commits
 - **Current stage:** 8. Product review
-- **Next actor:** Claude: prepare commit b1b5c98 for the requester's product review
+- **Next actor:** requester: try the candidate in `H:\dev\gate-product-review-002\` (start with its `README.md`), then record the decision with `/gate 002 product-review b1b5c98 <feedback>`
+- **Product review setup:** skill extracted with `git archive b1b5c98` into `project-git/` (Git, commits C1 `b57892b` and C2 `f51a780`) and `project-nogit/` (not a Git repository). Blob IDs match `b1b5c98` (SKILL.md `7296aa57`, template `3a3000af`, fixture `718f88b7`). `CHECKLIST.md` is `tests/smoke/gate/README.md` at `b1b5c98` (`bf868f6c`). The README there lists the known issues from verification round 2.
 - **Branch:** `feature/002-gate-feedback` (from `main` at `a903101`, which holds the approved spec)
 - **Candidate for code review:** the commit on `feature/002-gate-feedback` with subject "Work item 002: implement /gate". It adds `.claude/skills/gate/SKILL.md`, `.claude/skills/gate/templates/feedback.md`, `tests/smoke/gate/README.md`, `tests/smoke/gate/fixture/docs/work-items/001/status.md`
 - **Fix candidate (after verification of `74c272b`):** the commit on `feature/002-gate-feedback` with subject "Work item 002: fix verification defect 2 and checklist gaps". It changes `.claude/skills/gate/SKILL.md` (new section 5 step 3 and rule: no `git checkout`/`restore`/`reset`/`stash`/`clean` on work-item files; on a failed write, stop and report) and `tests/smoke/gate/README.md` (distinct report contents with a full-hash match, branch and tag checks, product-review changes-requested run, missing refusals, smoke tests 5 and 6).
@@ -67,3 +68,4 @@ One fresh subagent ran the 12 commands of `tests/smoke/gate/README.md` (smoke te
 - 2026-11-27: code review of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/code-review-b1b5c98.md](feedback/code-review-b1b5c98.md)); stage 7. Verification.
 - 2026-11-27: verification round 2 of `b1b5c98`: 17 PASS, 1 PARTIAL, 0 FAIL; defect 2 fixed; 4 new minor issues; waiting for the requester's decision.
 - 2026-11-27: verification of `b1b5c98`, round 1: approved (recorded with /gate in [feedback/verification-b1b5c98.md](feedback/verification-b1b5c98.md)); stage 8. Product review.
+- 2026-11-27: product review prepared at `H:\dev\gate-product-review-002\` for `b1b5c98`; waiting for the requester.
