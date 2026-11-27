@@ -1,8 +1,9 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 6. Code review
-- **Next actor:** requester. Review commit `19587e8` on branch `feature/001-spec-command` (`git diff main..19587e8`). Then approve that commit or request changes.
+- **Current stage:** 7. Verification
+- **Next actor:** Claude, as an independent verifier (fresh contexts, no access to the implementation conversation). Verify commit `19587e8` against each acceptance criterion in spec-v2.
+- **Code review:** commit `19587e8` approved by the requester on 2026-11-27. Requester's words (verbatim): `approved`.
 - **Latest revision:** [spec-v2.md](spec-v2.md)
 - **Approved revision:** see the approval record below
 - **Branch:** `feature/001-spec-command`
@@ -31,6 +32,7 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 | 3. Specification | [spec-v2.md](spec-v2.md) | 2026-11-27 | claude-opus-5-5 | manual (pre-`/spec`) |
 | 4. Spec review | Approval of spec-v2 (above) | 2026-11-27 | n/a (requester) | n/a |
 | 5. Implementation | Commit `19587e8` on `feature/001-spec-command`; developer smoke runs (below) | 2026-11-27 | claude-opus-5-5 | n/a (implements the workflow) |
+| 6. Code review | Commit `19587e8` approved ("approved") | 2026-11-27 | n/a (requester) | n/a |
 
 ### Developer smoke runs (implementation stage, not verification)
 
@@ -60,3 +62,4 @@ These ran before `19587e8`, against an earlier draft of the skill. Each one was 
 - 2026-11-27: review-v1 received (6 answers, no approval); spec-v2 drafted.
 - 2026-11-27: spec-v2 approved (`4830d9fe`); spec review gate passed; implementation is next.
 - 2026-11-27: approved spec committed on `main` (`35596ce`); branch `feature/001-spec-command` created; `/spec` implemented in `19587e8`; waiting for code review.
+- 2026-11-27: code review approved `19587e8` ("approved"); verification is next.
