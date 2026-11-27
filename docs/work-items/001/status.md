@@ -1,8 +1,9 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 9. Ship
-- **Next actor:** requester. Approve the release tag name for `08db389` and how `feature/001-spec-command` is merged into `main`. Nothing is pushed or published.
+- **Current stage:** 10. Monitor
+- **Next actor:** requester. Use `/spec` on real requests. If a problem shows up, report it, and it becomes a new work item that links back to 001. Watch especially for the known minor issue below.
+- **Shipped:** annotated tag `spec-v0.1.0` on `08db389`, created 2026-11-27 and approved by the requester (tag name `spec-v0.1.0`, merge by merge commit). `feature/001-spec-command` was merged into `main` with `--no-ff`. Nothing has been pushed; there is no remote.
 - **Product review:** `08db389` accepted by the requester on 2026-11-27. Requester's words (verbatim): `Accept`. See [product-review/](product-review/README.md).
 - **Product review setup:** skill files extracted with `git archive 08db389`. All six blob IDs match `08db389`. Neither project is a Git repository. `CHECKLIST.md` is `tests/smoke/spec/README.md` at `08db389`.
 - **Known minor issue going in:** writer inferences are sometimes recorded as `[Decided]` (round-2 report, new defect 1).
@@ -46,6 +47,7 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 | 6. Code review (fix round) | Commit `08db389` approved ("approve") | 2026-11-27 | n/a (requester) | n/a |
 | 7. Verification (round 2) | [verification/round-2/report.md](verification/round-2/report.md); runs A, B, C with a snapshot after every step | 2026-11-27 | claude-opus-5-5 (executors and checker: separate fresh subagents) | skill at `08db389` |
 | 8. Product review | [product-review/](product-review/README.md): smoke tests 1 and 2 run by the requester in fresh projects; accepted ("Accept") | 2026-11-27 | claude-opus-5-5 (requester's sessions) | skill at `08db389` |
+| 9. Ship | Tag `spec-v0.1.0` → `08db389`; `feature/001-spec-command` merged into `main` (`--no-ff`) | 2026-11-27 | n/a (requester approved) | skill at `08db389` |
 
 ### Developer smoke runs (implementation stage, not verification)
 
@@ -82,3 +84,4 @@ These ran before `19587e8`, against an earlier draft of the skill. Each one was 
 - 2026-11-27: verification round 2 of `08db389`: 12 PASS, 1 PARTIAL (AC1, NNN+1 case not exercised this round), round-1 defects fixed, 1 new minor defect; waiting for the requester's decision.
 - 2026-11-27: requester chose product review ("product review"); fresh projects prepared at `H:\dev\spec-product-review-001\`.
 - 2026-11-27: product review of `08db389` accepted ("Accept"); outputs saved in `product-review/`; ship is next, waiting for the requester to approve the tag and merge.
+- 2026-11-27: requester approved ship (tag `spec-v0.1.0`, merge commit); tagged `08db389`; branch merged into `main`; monitoring started.
