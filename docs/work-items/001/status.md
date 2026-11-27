@@ -1,9 +1,10 @@
 # 001 — Status
 
 - **Title:** `/spec`, request → reviewable specification
-- **Current stage:** 6. Code review (fix round)
-- **Next actor:** requester. Review commit `08db389` (`git diff 19587e8..08db389`), then approve it or request changes. After approval: re-verify, saving status.md after every step.
-- **Candidate for review:** commit `08db389`. It fixes verification defects 1, 2, 3, 5 and 6. Defect 4 needs no change: AC6 and the checklist agree, and the skill follows them.
+- **Current stage:** 7. Verification (round 2)
+- **Next actor:** Claude, as an independent verifier. Verify commit `08db389` against each acceptance criterion in spec-v2, saving status.md after every step.
+- **Candidate:** commit `08db389`. It fixes verification defects 1, 2, 3, 5 and 6. Defect 4 needs no change: AC6 and the checklist agree, and the skill follows them.
+- **Code review (fix round):** commit `08db389` approved by the requester on 2026-11-27. Requester's words (verbatim): `approve`.
 - **Previous verification:** `19587e8` had 12 of 13 criteria PASS. AC11 was PARTIAL (an evidence gap, not a failure), and 6 minor defects were found. See [verification/report.md](verification/report.md).
 - **Code review:** commit `19587e8` approved by the requester on 2026-11-27. Requester's words (verbatim): `approved`.
 - **Latest revision:** [spec-v2.md](spec-v2.md)
@@ -37,6 +38,7 @@ The approval covers this exact content only. If `spec-v2.md` changes, its hash w
 | 6. Code review | Commit `19587e8` approved ("approved") | 2026-11-27 | n/a (requester) | n/a |
 | 7. Verification | [verification/report.md](verification/report.md); runs [A](verification/run-A/) and [B](verification/run-B/): replies, environment, outputs | 2026-11-27 | claude-opus-5-5 (executors and checker: separate fresh subagents) | skill at `19587e8` |
 | 5. Implementation (fix) | Commit `08db389`: fixes for verification defects 1, 2, 3, 5, 6 | 2026-11-27 | claude-opus-5-5 | n/a |
+| 6. Code review (fix round) | Commit `08db389` approved ("approve") | 2026-11-27 | n/a (requester) | n/a |
 
 ### Developer smoke runs (implementation stage, not verification)
 
@@ -69,3 +71,4 @@ These ran before `19587e8`, against an earlier draft of the skill. Each one was 
 - 2026-11-27: code review approved `19587e8` ("approved"); verification is next.
 - 2026-11-27: verification of `19587e8`: 12 PASS, 1 PARTIAL (AC11, evidence gap), 6 minor defects; waiting for the requester's decision.
 - 2026-11-27: requester chose "Fix first"; defects fixed in `08db389`; back to code review.
+- 2026-11-27: code review approved `08db389` ("approve"); verification round 2 started.
