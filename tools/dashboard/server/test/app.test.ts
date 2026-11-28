@@ -207,7 +207,13 @@ describe('dashboard app', () => {
 
   test('SPA routes serve index.html', async () => {
     const index = await fsp.readFile(path.join(appDir, 'index.html'));
-    for (const reqPath of ['/', '/work-items/002']) {
+    for (const reqPath of [
+      '/',
+      '/work-items/002',
+      '/view/002/verification/round-2/report.md',
+      '/view/002/status.md',
+      '/view/..%2F..%2FCLAUDE.md',
+    ]) {
       const res = await rawRequest(port, 'GET', reqPath);
       assert.equal(res.status, 200, reqPath);
       assert.deepEqual(res.body, index, reqPath);
@@ -217,7 +223,7 @@ describe('dashboard app', () => {
   });
 
   test('unknown paths are 404', async () => {
-    for (const reqPath of ['/work-items/002/extra', '/nope', '/api/nope']) {
+    for (const reqPath of ['/work-items/002/extra', '/nope', '/api/nope', '/view']) {
       const res = await rawRequest(port, 'GET', reqPath);
       assert.equal(res.status, 404, reqPath);
     }

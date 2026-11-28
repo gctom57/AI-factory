@@ -1,9 +1,9 @@
 // Data contract of GET /api/work-items. Types only (imported with `import type`).
 export type GateId = 'spec-review' | 'code-review' | 'verification' | 'product-review';
 export type Outcome = 'approved' | 'changes requested';
-/** Inline Markdown piece of an evidence cell. href: '/files/...' URL, http(s) URL, or null (always null for text/code). */
+/** Inline Markdown piece of an evidence cell. href: '/files/...' URL optionally ending in '#fragment' copied from the Markdown link, http(s) URL, or null (always null for text/code). */
 export interface Segment { kind: 'text' | 'code' | 'link'; text: string; href: string | null; }
-/** Ready-to-show cell. text may contain `code spans`. */
+/** Ready-to-show cell. text may contain `code spans`. href: '/files/...' URL optionally ending in '#fragment', http(s) URL, or null. */
 export interface Cell { text: string; href: string | null; }
 export interface GateDecision {
   label: string;            // 'spec-v3' or short hash 'b1b5c98'

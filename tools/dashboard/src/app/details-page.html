@@ -1,75 +1,48 @@
-<p><a routerLink="/">← All work items</a></p>
 @let s = state();
-@if (s.kind === 'loading') {
-  <p>Loading…</p>
-} @else if (s.kind === 'error') {
-  <p>Could not read the work items: {{ s.message }}</p>
-} @else if (s.kind === 'loaded') {
-  <p class="read-at">Read at {{ s.readAt }}</p>
-  @if (s.item; as item) {
-    <h1>{{ item.id }} — <app-inline-code [text]="item.title" /></h1>
-    <dl>
-      <dt>Stage</dt>
-      <dd>{{ item.stage }}</dd>
-      <dt>Next actor</dt>
-      <dd><app-inline-code [text]="item.nextActor" /></dd>
-      @if (item.statusHref) {
-        <dt>Status file</dt>
-        <dd><a [href]="item.statusHref">status.md</a></dd>
+<div class="page" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+  <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a routerLink="/">Work items</a></li><li aria-current="page">{{ s.id }}</li></ol></nav>
+  @if (s.kind === 'loading') {<p>Loading…</p>}
+  @else if (s.kind === 'error') {<p role="alert">Could not read the work items: {{ s.message }}</p>}
+  @else if (s.kind === 'loaded') {
+    @if (s.item; as item) {
+      <h1>{{ item.id }} — <app-inline-code [text]="item.title" /></h1>
+      <dl class="facts">
+        <dt>Stage</dt><dd>{{ item.stage }}</dd>
+        <dt>Next actor</dt><dd><app-inline-code [text]="item.nextActor" /></dd>
+        @if (item.statusHref) {<dt>Status file</dt><dd><a [href]="toView(item.statusHref)">status.md</a></dd>}
+        @if (item.note) {<dt>Note</dt><dd>{{ item.note }}</dd>}
+      </dl>
+      <h2>Review decisions</h2>
+      @for (gate of item.gates; track gate.id) {
+        <h3>{{ gate.name }}</h3>
+        @if (gate.decisions.length > 0) {
+          <ol class="decision-list">
+            @for (d of gate.decisions; track $index) {
+              <li><app-decision-chip [text]="d.text" [href]="toView(d.href)" [tone]="outcomeTone(d.outcome)" />@if (d.round !== null) {<span class="round">(round {{ d.round }})</span>}</li>
+            }
+          </ol>
+        } @else {
+          <p><app-decision-chip [text]="gate.summary.text" [href]="toView(gate.summary.href)" [tone]="decisionTone(gate.summary.text)" /></p>
+        }
       }
-      @if (item.note) {
-        <dt>Note</dt>
-        <dd>{{ item.note }}</dd>
-      }
-    </dl>
-
-    <h2>Review decisions</h2>
-    @for (gate of item.gates; track gate.id) {
-      <h3>{{ gate.name }}</h3>
-      @if (gate.decisions.length > 0) {
-        <ol>
-          @for (d of gate.decisions; track $index) {
-            <li>
-              <app-cell-link [cell]="{ text: d.text, href: d.href }" />
-              @if (d.round !== null) {
-                (round {{ d.round }})
-              }
-            </li>
-          }
-        </ol>
+      <h2 id="evidence">Evidence</h2>
+      @if (item.evidence.rows.length > 0) {
+        <div class="table-frame">
+          <table mat-table [dataSource]="item.evidence.rows" class="evidence-table">
+            <ng-container matColumnDef="stage"><th mat-header-cell *matHeaderCellDef>Stage</th><td mat-cell *matCellDef="let row">{{ row.stage }}</td></ng-container>
+            <ng-container matColumnDef="evidence"><th mat-header-cell *matHeaderCellDef>Evidence</th><td mat-cell *matCellDef="let row"><app-inline-segments [segments]="row.evidence" /></td></ng-container>
+            <ng-container matColumnDef="date"><th mat-header-cell *matHeaderCellDef>Date</th><td mat-cell *matCellDef="let row" class="nowrap">{{ row.date }}</td></ng-container>
+            <ng-container matColumnDef="model"><th mat-header-cell *matHeaderCellDef>Model</th><td mat-cell *matCellDef="let row">{{ row.model }}</td></ng-container>
+            <ng-container matColumnDef="workflowRevision"><th mat-header-cell *matHeaderCellDef>Workflow revision</th><td mat-cell *matCellDef="let row"><app-inline-code [text]="row.workflowRevision" /></td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="evidenceColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: evidenceColumns"></tr>
+          </table>
+        </div>
       } @else {
-        <p><app-cell-link [cell]="gate.summary" /></p>
+        <p>@if (toView(item.evidence.summary.href); as h) {<a [href]="h"><app-inline-code [text]="item.evidence.summary.text" /></a>} @else {<app-inline-code [text]="item.evidence.summary.text" />}</p>
       }
-    }
-
-    <h2>Evidence</h2>
-    @if (item.evidence.rows.length > 0) {
-      <table>
-        <thead>
-          <tr>
-            <th>Stage</th>
-            <th>Evidence</th>
-            <th>Date</th>
-            <th>Model</th>
-            <th>Workflow revision</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (row of item.evidence.rows; track $index) {
-            <tr>
-              <td>{{ row.stage }}</td>
-              <td><app-inline-segments [segments]="row.evidence" /></td>
-              <td>{{ row.date }}</td>
-              <td>{{ row.model }}</td>
-              <td>{{ row.workflowRevision }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
     } @else {
-      <p><app-cell-link [cell]="item.evidence.summary" /></p>
+      <p>Work item {{ s.id }} not found.</p>
     }
-  } @else {
-    <p>Work item {{ s.id }} not found.</p>
   }
-}
+</div>

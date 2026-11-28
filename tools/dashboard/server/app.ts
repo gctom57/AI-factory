@@ -124,7 +124,7 @@ export function createApp(options: AppOptions): Express {
     res.type('html');
     res.send(bytes);
   };
-  app.get(['/', '/work-items/:id'], sendIndex);
+  app.get(['/', '/work-items/:id', '/view/*path'], sendIndex);
 
   // Build output assets (JS, CSS, ...). Anything else is a 404.
   app.use(async (req: Request, res: Response) => {

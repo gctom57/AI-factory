@@ -1,43 +1,23 @@
-<h1>Work items</h1>
 @let s = state();
-@if (s.kind === 'loading') {
-  <p>Loading…</p>
-} @else if (s.kind === 'error') {
-  <p>Could not read the work items: {{ s.message }}</p>
-} @else if (s.kind === 'loaded') {
-  <p class="read-at">Read at {{ s.data.readAt }}</p>
-  <table>
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Title</th>
-        <th>Stage</th>
-        <th>Next actor</th>
-        <th>Spec review</th>
-        <th>Code review</th>
-        <th>Verification</th>
-        <th>Product review</th>
-        <th>Evidence</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (item of s.data.workItems; track item.id) {
-        <tr>
-          <td><a [routerLink]="['/work-items', item.id]">{{ item.id }}</a></td>
-          <td><app-inline-code [text]="item.title" /></td>
-          <td>
-            {{ item.stage }}
-            @if (item.note) {
-              <div class="note">{{ item.note }}</div>
-            }
-          </td>
-          <td><app-inline-code [text]="item.nextActorShort" /></td>
-          @for (gate of item.gates; track gate.id) {
-            <td><app-cell-link [cell]="gate.summary" /></td>
-          }
-          <td><app-cell-link [cell]="item.evidence.summary" /></td>
-        </tr>
-      }
-    </tbody>
-  </table>
-}
+<div class="page" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+  <h1>Overview</h1>
+  @if (s.kind === 'loading') {<p>Loading…</p>}
+  @else if (s.kind === 'error') {<p role="alert">Could not read the work items: {{ s.message }}</p>}
+  @else if (s.kind === 'loaded') {
+    <div class="table-frame">
+      <table mat-table [dataSource]="s.rows" class="overview-table">
+        <ng-container matColumnDef="id"><th mat-header-cell *matHeaderCellDef>#</th><td mat-cell *matCellDef="let row"><a [routerLink]="['/work-items', row.id]">{{ row.id }}</a></td></ng-container>
+        <ng-container matColumnDef="title"><th mat-header-cell *matHeaderCellDef>Title</th><td mat-cell *matCellDef="let row"><app-inline-code [text]="row.title" /></td></ng-container>
+        <ng-container matColumnDef="stage"><th mat-header-cell *matHeaderCellDef>Stage</th><td mat-cell *matCellDef="let row">{{ row.stage }}@if (row.note) {<div class="note">{{ row.note }}</div>}</td></ng-container>
+        <ng-container matColumnDef="nextActor"><th mat-header-cell *matHeaderCellDef>Next actor</th><td mat-cell *matCellDef="let row"><app-inline-code [text]="row.nextActorShort" /></td></ng-container>
+        <ng-container matColumnDef="specReview"><th mat-header-cell *matHeaderCellDef>Spec review</th><td mat-cell *matCellDef="let row"><app-decision-chip [text]="row.specReview.text" [href]="row.specReview.href" [tone]="row.specReview.tone" /></td></ng-container>
+        <ng-container matColumnDef="codeReview"><th mat-header-cell *matHeaderCellDef>Code review</th><td mat-cell *matCellDef="let row"><app-decision-chip [text]="row.codeReview.text" [href]="row.codeReview.href" [tone]="row.codeReview.tone" /></td></ng-container>
+        <ng-container matColumnDef="verification"><th mat-header-cell *matHeaderCellDef>Verification</th><td mat-cell *matCellDef="let row"><app-decision-chip [text]="row.verification.text" [href]="row.verification.href" [tone]="row.verification.tone" /></td></ng-container>
+        <ng-container matColumnDef="productReview"><th mat-header-cell *matHeaderCellDef>Product review</th><td mat-cell *matCellDef="let row"><app-decision-chip [text]="row.productReview.text" [href]="row.productReview.href" [tone]="row.productReview.tone" /></td></ng-container>
+        <ng-container matColumnDef="evidence"><th mat-header-cell *matHeaderCellDef>Evidence</th><td mat-cell *matCellDef="let row"><a [href]="row.evidence.href"><app-inline-code [text]="row.evidence.text" /></a></td></ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </div>
+  }
+</div>

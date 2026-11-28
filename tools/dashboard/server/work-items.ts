@@ -68,8 +68,12 @@ export function toFileUrl(workItemId: string, target: string): string | null {
     return null;
   }
   let t = target;
+  let fragment = '';
   const hash = t.indexOf('#');
-  if (hash >= 0) t = t.slice(0, hash);
+  if (hash >= 0) {
+    fragment = t.slice(hash + 1);
+    t = t.slice(0, hash);
+  }
   const q = t.indexOf('?');
   if (q >= 0) t = t.slice(0, q);
   if (t === '' || t.endsWith('/')) return null;
@@ -90,7 +94,12 @@ export function toFileUrl(workItemId: string, target: string): string | null {
     stack.push(seg);
   }
   if (stack.length === 0) return null;
-  return '/files/' + stack.map(encodeURIComponent).join('/');
+  return '/files/' + stack.map(encodeURIComponent).join('/') + (fragment !== '' ? '#' + fragment : '');
+}
+
+function withoutFragment(href: string): string {
+  const i = href.indexOf('#');
+  return i >= 0 ? href.slice(0, i) : href;
 }
 
 export function parseInline(text: string, workItemId: string): Segment[] {
@@ -357,7 +366,7 @@ async function buildItem(workItemsDir: string, id: string): Promise<WorkItem> {
       let key: [number, number] | null = null;
       rows.forEach((r, ri) => {
         r.evidence.forEach((s, si) => {
-          if (s.kind === 'link' && s.href === f.href) key = [ri, si];
+          if (s.kind === 'link' && s.href !== null && withoutFragment(s.href) === f.href) key = [ri, si];
         });
       });
       return { f, key: key as [number, number] | null };

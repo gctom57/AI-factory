@@ -70,12 +70,12 @@ describe('fixture snapshot (docs/work-items copy)', () => {
       }
     });
 
-    it('reports the evidence summary and strips anchors from links', () => {
+    it('reports the evidence summary and keeps anchors in links', () => {
       const w = byId(fixtureResponse, '001');
       assert.deepEqual(w.evidence.summary, { text: '14 rows; latest: 9. Ship', href: null });
       assert.equal(w.evidence.rows.length, 14);
       const row0Link = w.evidence.rows[0]?.evidence.find((s) => s.kind === 'link');
-      assert.deepEqual(row0Link, { kind: 'link', text: 'idea.md', href: '/files/001/idea.md' });
+      assert.deepEqual(row0Link, { kind: 'link', text: 'idea.md', href: '/files/001/idea.md#original-request' });
     });
 
     it('keeps run-A and run-B directory links with null href', () => {
@@ -409,7 +409,9 @@ describe('firstSentence', () => {
 
 describe('toFileUrl (work item 002)', () => {
   const cases: Array<[string, string | null]> = [
-    ['idea.md#triage', '/files/002/idea.md'],
+    ['idea.md#triage', '/files/002/idea.md#triage'],
+    ['a.md?x=1#frag', '/files/002/a.md#frag'],
+    ['idea.md#', '/files/002/idea.md'],
     ['feedback/x.md', '/files/002/feedback/x.md'],
     ['../001/status.md', '/files/001/status.md'],
     ['../../CLAUDE.md', null],
@@ -438,13 +440,61 @@ describe('formatReadAt', () => {
 });
 
 describe('parseInline', () => {
-  it('returns code, link and text segments with stripped anchors', () => {
+  it('returns code, link and text segments, keeping anchors', () => {
     assert.deepEqual(parseInline('see `x` and [a](idea.md#t)', '002'), [
       { kind: 'text', text: 'see ', href: null },
       { kind: 'code', text: 'x', href: null },
       { kind: 'text', text: ' and ', href: null },
-      { kind: 'link', text: 'a', href: '/files/002/idea.md' },
+      { kind: 'link', text: 'a', href: '/files/002/idea.md#t' },
     ]);
+  });
+});
+
+describe('evidence links with fragments still order gate decisions', () => {
+  let tmp = '';
+  let r: WorkItemsResponse;
+
+  before(async () => {
+    tmp = await mkdtemp(path.join(os.tmpdir(), 'dashboard-fragment-'));
+    const itemDir = path.join(tmp, '010');
+    await mkdir(path.join(itemDir, 'feedback'), { recursive: true });
+    await writeFile(path.join(itemDir, 'feedback', 'verification-aaaaaaa.md'), [
+      '# 010 — Verification of aaaaaaa', '',
+      '## Feedback (verbatim), 2026-11-25', '',
+      '- **Round:** 1',
+      '- **Outcome:** approved', '',
+      '> approved text', '',
+    ].join('\n'));
+    await writeFile(path.join(itemDir, 'feedback', 'verification-bbbbbbb.md'), [
+      '# 010 — Verification of bbbbbbb', '',
+      '## Feedback (verbatim), 2026-11-26', '',
+      '- **Round:** 1',
+      '- **Outcome:** changes requested', '',
+      '> changes text', '',
+    ].join('\n'));
+    await writeFile(path.join(itemDir, 'status.md'), [
+      '# Status', '',
+      '- **Title:** Fragment ordering case',
+      '- **Current stage:** 7. Verification',
+      '- **Next actor:** Claude.', '',
+      '## Evidence', '',
+      '| Stage | Evidence | Date | Model | Workflow revision |',
+      '|---|---|---|---|---|',
+      '| 7. Verification | [b](feedback/verification-bbbbbbb.md#round-1) | 2026-11-26 | claude-opus-5-5 | bbbbbbb |',
+      '| 7. Verification | [a](feedback/verification-aaaaaaa.md#round-1) | 2026-11-25 | claude-opus-5-5 | aaaaaaa |',
+      '',
+    ].join('\n'));
+    r = await readWorkItems(tmp, FIXTURE_NOW);
+  });
+
+  after(async () => {
+    if (tmp !== '') await rm(tmp, { recursive: true, force: true });
+  });
+
+  it('orders verification decisions by evidence order despite the fragments', () => {
+    const v = gateOf(byId(r, '010'), 'verification');
+    assert.deepEqual(v.decisions.map((d) => d.label), ['bbbbbbb', 'aaaaaaa']);
+    assert.deepEqual(v.summary.href, '/files/010/feedback/verification-aaaaaaa.md');
   });
 });
 
