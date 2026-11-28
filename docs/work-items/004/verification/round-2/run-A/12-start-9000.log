@@ -1,0 +1,21 @@
+
+> dashboard@0.0.0 start
+> npm run build && node --disable-warning=ExperimentalWarning server/main.ts --port 9000
+
+
+> dashboard@0.0.0 build
+> ng build && tsc -p tsconfig.server.json
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-DYUWPLEL.js    | main          | 391.50 kB |               115.93 kB
+styles-G2DRDK7Y.css | styles        |  13.57 kB |                 2.96 kB
+
+                    | Initial total | 405.07 kB |               118.89 kB
+
+Application bundle generation complete. [2.196 seconds] - 2026-11-28T16:41:23.159Z
+
+Output location: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-004-v2\repo\tools\dashboard\dist\dashboard
+
+Dashboard at http://127.0.0.1:9000/

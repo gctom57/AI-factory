@@ -1,0 +1,282 @@
+
+> dashboard@0.0.0 test
+> node --disable-warning=ExperimentalWarning --test "server/test/*.test.ts"
+
+▶ dashboard app
+  ✔ GET /api/work-items returns the payload without caching (15.08ms)
+  ✔ readAt uses the injected clock (4.4032ms)
+  ✔ API reads fresh data on every request (3.3564ms)
+  ✔ GET /files serves raw bytes as text/plain (2.5516ms)
+  ✔ traversal is refused: /files/../CLAUDE.md (1.1739ms)
+  ✔ traversal is refused: /files/../../CLAUDE.md (0.8438ms)
+  ✔ traversal is refused: /files/%2e%2e/CLAUDE.md (0.829ms)
+  ✔ traversal is refused: /files/%2E%2E%2FCLAUDE.md (0.7773ms)
+  ✔ traversal is refused: /files/..%5CCLAUDE.md (0.893ms)
+  ✔ traversal is refused: /files/..\CLAUDE.md (raw backslash) (0.8427ms)
+  ✔ traversal is refused: /files/002/..%2F..%2FCLAUDE.md (0.7005ms)
+  ✔ traversal is refused: /files/.%2e/CLAUDE.md (0.6003ms)
+  ✔ traversal is refused: /files/ + encoded absolute path (0.6318ms)
+  ✔ traversal is refused: /files/002/%00status.md (0.5884ms)
+  ✔ traversal is refused: /files//CLAUDE.md (0.6623ms)
+  ✔ traversal is refused: /files/002/ (0.7371ms)
+  ✔ traversal is refused: /files/002 (0.9777ms)
+  ✔ traversal is refused: /files/ (0.5845ms)
+  ✔ traversal is refused: /../CLAUDE.md (0.8437ms)
+  ✔ traversal is refused: /%2e%2e/CLAUDE.md (0.6677ms)
+  ✔ traversal is refused: /files/002/missing.md (0.8243ms)
+  ✔ non-GET methods are refused with 405 and nothing is written (5.7045ms)
+  ✔ SPA routes serve index.html (5.3386ms)
+  ✔ unknown paths are 404 (2.3465ms)
+  ✔ build assets are served with a JavaScript content type (1.4373ms)
+  ✔ GET / is 404 when the app is not built (1.6771ms)
+  ✔ server binds to 127.0.0.1 only (2035.3153ms)
+  ✔ resolveInside returns the real path of a file inside the root (0.8087ms)
+  ✔ resolveInside rejects a parent-directory segment (0.1441ms)
+  ✔ resolveInside rejects a missing root (0.4919ms)
+✔ dashboard app (2119.294ms)
+▶ stageNumber
+  ✔ reads the leading stage number (0.8074ms)
+✔ stageNumber (2.0192ms)
+▶ stationOf
+  ✔ maps stages to stations (0.3178ms)
+✔ stationOf (0.4825ms)
+▶ actorOf
+  ✔ reads who acts next (0.3295ms)
+✔ actorOf (0.5086ms)
+▶ nextStepText
+  ✔ strips the leading actor word and punctuation (0.4107ms)
+  ✔ leaves other actors unchanged (0.1418ms)
+✔ nextStepText (0.7987ms)
+▶ daysBetween
+  ✔ counts whole days (0.3802ms)
+  ✔ returns null for invalid dates (0.1267ms)
+✔ daysBetween (0.7919ms)
+▶ formatDays and waitInfo
+  ✔ formats durations (0.1789ms)
+  ✔ labels waits on you (0.9636ms)
+  ✔ labels waits on others (0.2354ms)
+✔ formatDays and waitInfo (1.5995ms)
+▶ shortDate
+  ✔ formats day and month (0.1967ms)
+✔ shortDate (0.3145ms)
+▶ gateStatus
+  ✔ reports in-progress at the gate stage, even after a prior decision (0.1974ms)
+  ✔ reports passed when the latest decision is approved (0.1067ms)
+  ✔ reports failed when the latest decision requests changes (0.1138ms)
+  ✔ reports not-recorded when evidence rows exist without a decision (0.1202ms)
+  ✔ reports not-started otherwise (0.1151ms)
+✔ gateStatus (0.9356ms)
+▶ gateStatusText
+  ✔ builds the failed text without backticks (0.2154ms)
+  ✔ builds the not-started text (0.0822ms)
+  ✔ builds the not-recorded text (0.1737ms)
+  ✔ adds the latest decision to an in-progress gate (0.1848ms)
+✔ gateStatusText (0.9722ms)
+▶ compareUrgency
+  ✔ orders waiting on you, then others, then shipped (0.3232ms)
+  ✔ orders shipped ties by date then descending number (0.1657ms)
+✔ compareUrgency (0.6695ms)
+▶ summarize
+  ✔ counts the summary values (0.2942ms)
+  ✔ raises withClaude by one for each further Claude item (0.1354ms)
+  ✔ reports no longest wait when nobody waits on you (0.1327ms)
+✔ summarize (0.7473ms)
+▶ stationCounts
+  ✔ counts every station in order (0.2913ms)
+✔ stationCounts (0.3721ms)
+▶ parseFilters and matchesFilters
+  ✔ turns invalid values into null (0.1994ms)
+  ✔ excludes shipped items from who filters (0.1538ms)
+  ✔ matches nothing for shipped stage plus who you (0.1187ms)
+✔ parseFilters and matchesFilters (0.6211ms)
+▶ gateEntries
+  ✔ keeps evidence before decisions on equal dates (0.3876ms)
+  ✔ sorts an earlier-dated decision first (0.3372ms)
+  ✔ puts null dates last (0.1975ms)
+✔ gateEntries (1.1612ms)
+▶ decisionTitle
+  ✔ uses the round when there is one (0.153ms)
+  ✔ uses the outcome when there is no round (0.0962ms)
+✔ decisionTitle (0.3696ms)
+▶ groupOtherStages
+  ✔ groups stages other than the gate stages (0.3199ms)
+✔ groupOtherStages (0.3973ms)
+▶ fileHrefToViewHref
+  ✔ maps a files href to a view href (0.948ms)
+  ✔ keeps the fragment (0.167ms)
+  ✔ maps null to null (0.1566ms)
+  ✔ leaves other hrefs unchanged (0.1311ms)
+✔ fileHrefToViewHref (3.1181ms)
+▶ isSpaHref
+  ✔ accepts in-app paths (0.2329ms)
+  ✔ rejects other hrefs (0.8874ms)
+✔ isSpaHref (1.3626ms)
+▶ filesHref and viewHref
+  ✔ encode each segment and join with slashes (0.2644ms)
+✔ filesHref and viewHref (0.4678ms)
+▶ isMarkdownPath
+  ✔ matches the .md extension case-insensitively (0.2604ms)
+  ✔ rejects other extensions (0.1721ms)
+✔ isMarkdownPath (0.6638ms)
+▶ workItemIdOf
+  ✔ returns the first segment when it is a three-digit id (0.3225ms)
+  ✔ returns null for other first segments and empty input (0.1521ms)
+✔ workItemIdOf (0.655ms)
+▶ parsePort
+  ✔ defaults to 8765 (1.0098ms)
+  ✔ accepts --port N (0.1927ms)
+  ✔ accepts --port=N (0.278ms)
+  ✔ rejects ["--port","abc"] (0.5815ms)
+  ✔ rejects ["--port","0"] (0.2028ms)
+  ✔ rejects ["--port","70000"] (0.1226ms)
+  ✔ rejects ["--port"] (0.1455ms)
+  ✔ error names the raw value or (missing) (0.5757ms)
+✔ parsePort (5.7741ms)
+▶ portInUseMessage
+  ✔ formats the message (0.2371ms)
+✔ portInUseMessage (0.4736ms)
+▶ main CLI
+  ✔ port in use (blocker host default) exits non-zero with message (279.8978ms)
+  ✔ port in use (blocker host 127.0.0.1) exits non-zero with message (251.8947ms)
+  ✔ invalid port exits 1 with message (242.7403ms)
+  ✔ serves the real repo, then stops on SIGINT (287.9333ms)
+✔ main CLI (1062.9282ms)
+▶ resolveContentLink
+  ✔ resolves relative links (1.5666ms)
+  ✔ links non-Markdown files to /files (0.272ms)
+  ✔ keeps http(s) links external (0.1891ms)
+  ✔ shows everything else as plain text (0.2896ms)
+✔ resolveContentLink (3.5925ms)
+▶ githubSlug
+  ✔ matches GitHub-style slugs (1.3492ms)
+✔ githubSlug (1.4631ms)
+▶ renderMarkdown
+  ✔ gives headings ids, unique for duplicates (2.9581ms)
+  ✔ renders tables inside a focusable region (1.6057ms)
+  ✔ numbers tables per render (0.438ms)
+  ✔ renders strikethrough (0.4123ms)
+  ✔ makes fenced code focusable (0.3349ms)
+  ✔ strips a BOM (0.6842ms)
+  ✔ shows raw HTML and images as text (AC5) (2.3369ms)
+  ✔ uses the escaped src when an image has no alt text (0.2062ms)
+  ✔ resolves links inside files (AC3) (1.6591ms)
+  ✔ renders the real round-2 report (AC1, read only) (5.8862ms)
+✔ renderMarkdown (17.2001ms)
+▶ decisionTone
+  ✔ reports approved summaries (1.2277ms)
+  ✔ reports changes requested summaries (0.217ms)
+  ✔ reports neutral summaries (0.2309ms)
+  ✔ reports unknown (0.1559ms)
+✔ decisionTone (3.3761ms)
+▶ outcomeTone
+  ✔ maps both outcomes (0.1831ms)
+✔ outcomeTone (1.2203ms)
+▶ splitInlineText
+  ✔ splits code, text and a date (1.4679ms)
+  ✔ splits trailing code (0.1947ms)
+  ✔ keeps an unbalanced backtick as text (0.2201ms)
+  ✔ handles a second code span and an unbalanced tail (0.2345ms)
+  ✔ returns no parts for empty text (0.2009ms)
+✔ splitInlineText (2.7901ms)
+▶ splitDates
+  ✔ splits a date with a time (0.2225ms)
+✔ splitDates (0.3774ms)
+▶ fixture snapshot (docs/work-items copy)
+  ✔ reports readAt and the three work item ids (1.0457ms)
+  ▶ 001
+    ✔ has title, stage and short next actor (0.2645ms)
+    ✔ records spec review decisions and summary (0.1976ms)
+    ✔ marks code review, verification and product review as not in a structured record (0.1369ms)
+    ✔ reports the evidence summary and keeps anchors in links (0.125ms)
+    ✔ keeps run-A and run-B directory links with null href (0.169ms)
+    ✔ has no link with a non-null href in the last evidence row (0.1795ms)
+  ✔ 001 (1.5326ms)
+  ▶ 002
+    ✔ has stage, short and full next actor (0.2286ms)
+    ✔ records spec decisions: two changes requested, then spec-v3 approved (0.1733ms)
+    ✔ records code review decisions by commit hash, in evidence order (0.2103ms)
+    ✔ records verification decisions: 74c272b changes requested, then b1b5c98 approved (0.1311ms)
+    ✔ records one product review decision (0.1178ms)
+    ✔ links every feedback decision to an existing file under feedback/ (0.8294ms)
+    ✔ reports 18 evidence rows, latest 9. Ship (0.0816ms)
+    ✔ links verification/report.md from row 10 (0-based) (0.1146ms)
+  ✔ 002 (2.3152ms)
+  ▶ 003
+    ✔ has the stage copied from the status snapshot (0.1077ms)
+    ✔ records three spec changes requested, then spec-v4 approved (0.1721ms)
+    ✔ reports none for code review, verification and product review (0.0967ms)
+    ✔ reports 10 evidence rows, latest 4. Spec review (0.0834ms)
+  ✔ 003 (0.6843ms)
+  ✔ readWorkItem returns the same item as the list for 002 (14.3577ms)
+✔ fixture snapshot (docs/work-items copy) (40.0053ms)
+▶ derived values (fixtures 001 and 002, fixed clock)
+  ✔ 002 is shipped on 27 Nov, has 15 History lines and all four gates passed (0.1364ms)
+  ✔ 001 has spec review passed, the other three gates not recorded, shipped 27 Nov (0.087ms)
+✔ derived values (fixtures 001 and 002, fixed clock) (0.3268ms)
+▶ ui fixtures at 2026-12-10 12:00
+  ✔ order lists 901 to 905 in id order (0.2298ms)
+  ✔ 901 waits on the requester for 3 days (late) in verification, with verification in progress (0.0956ms)
+  ✔ 902 waits on the requester since today, not late, in spec review (0.0792ms)
+  ✔ 903 is with Claude for 1 day in code review, code review in progress (0.0701ms)
+  ✔ 904 is with Claude for 2 days in implementation, code passed, verification failed (0.0745ms)
+  ✔ 905 is shipped on 1 Dec with no next step and no wait (0.0663ms)
+  ✔ 906 has the Other actor and keeps its next step unchanged (0.0663ms)
+  ✔ 907 keeps the long next step whole, with Claude as actor (0.0672ms)
+✔ ui fixtures at 2026-12-10 12:00 (11.8841ms)
+▶ History parsing edge cases
+  ✔ a History line without a leading date has date null and its whole text (0.2774ms)
+  ✔ a link in a dated History line is a link segment with a /files/ href (0.1502ms)
+  ✔ a star bullet is a History line too (0.1003ms)
+  ✔ a date without a colon is not a dated line (0.0965ms)
+  ✔ the wait counts from the last dated History line (1.861ms)
+✔ History parsing edge cases (9.3421ms)
+▶ synthetic work items
+  ✔ lists only 3-digit directories (0.1974ms)
+  ✔ 004 with idea.md only is unknown with note status.md missing (0.0885ms)
+  ✔ 005 with CRLF and BOM: title has no CR, next actor unknown, spec-v1 no decision yet (0.0926ms)
+  ✔ 006 with status.md as a directory has note status.md unreadable (0.061ms)
+  ✔ 007 with spec-v1 approved and spec-v2 newer reports both (0.0646ms)
+  ✔ 008 at stage 7 without feedback: code review not recorded, others none (0.0715ms)
+  ✔ 009 verification decisions are in round order and summary is the last round (0.0874ms)
+  ✔ 009 unlinked code review file shows its decision (0.066ms)
+✔ synthetic work items (21.7758ms)
+▶ firstSentence
+  ✔ returns the first sentence (0.2417ms)
+  ✔ ignores periods inside code spans (0.0833ms)
+  ✔ returns the whole text when there is no sentence end (0.0845ms)
+✔ firstSentence (0.6907ms)
+▶ toFileUrl (work item 002)
+  ✔ maps "idea.md#triage" to "/files/002/idea.md#triage" (0.2153ms)
+  ✔ maps "a.md?x=1#frag" to "/files/002/a.md#frag" (0.0579ms)
+  ✔ maps "idea.md#" to "/files/002/idea.md" (0.0678ms)
+  ✔ maps "feedback/x.md" to "/files/002/feedback/x.md" (0.0706ms)
+  ✔ maps "../001/status.md" to "/files/001/status.md" (0.0663ms)
+  ✔ maps "../../CLAUDE.md" to null (0.0624ms)
+  ✔ maps "verification/run-A/" to null (0.0656ms)
+  ✔ maps "/abs" to null (0.0545ms)
+  ✔ maps "#x" to null (0.0641ms)
+  ✔ maps "https://e.x/y" to "https://e.x/y" (0.0604ms)
+✔ toFileUrl (work item 002) (1.1466ms)
+▶ splitTableRow
+  ✔ keeps pipes inside code spans and unescapes \| (0.1096ms)
+✔ splitTableRow (0.1594ms)
+▶ formatReadAt
+  ✔ formats local date and time as YYYY-MM-DD HH:MM (0.0956ms)
+✔ formatReadAt (0.1561ms)
+▶ parseInline
+  ✔ returns code, link and text segments, keeping anchors (0.1381ms)
+✔ parseInline (0.2066ms)
+▶ evidence links with fragments still order gate decisions
+  ✔ orders verification decisions by evidence order despite the fragments (0.174ms)
+✔ evidence links with fragments still order gate decisions (10.5847ms)
+▶ real repository work items
+  ✔ lists 001, 002 and 003 in ascending order (15.3181ms)
+✔ real repository work items (15.4822ms)
+ℹ tests 176
+ℹ suites 47
+ℹ pass 176
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2459.3065

@@ -1,11 +1,11 @@
 # 004 — Status
 
 - **Title:** Dashboard UX/UI refresh and rendered Markdown
-- **Current stage:** 5. Implementation
-- **Next actor:** requester: try the dashboard (`npm start --prefix tools/dashboard`), then ask for the spec-v2 implementation to be committed for code review. Two manual checks remain (AC13 offline, AC14 clean clone).
-- **Candidate for code review:** `c8605d7` on `feature/004-dashboard-ux-refresh`, subject "Work item 004: implement dashboard UX/UI refresh" (39 files under `tools/dashboard/`). Its parent `ed46ac1` holds this work item's records.
-- **AC14 after commit:** fresh clone detached at `c8605d7`; `npm ci`, `npm start`, 9 pages, views and files fetched (all 200), server stopped; `git status --porcelain` printed nothing.
-- **Implementation state:** spec-v2 done in `tools/dashboard/`, uncommitted, on top of `c8605d7`. Angular Material and CDK removed; own stylesheet following the reference design; stage strip, filters, gate status columns, wait times, evidence page grouped by gate; markdown-it file view kept. `npm test` 176/176 pass; build clean (initial bundle 405 kB); `check:ui` 66/66 pass. Independent check against AC1–22: no criterion failed; UNVERIFIED pending manual checks: `npm start` with the network disconnected (AC13); clean `git status --porcelain` after install, start and stop on a fresh clone once committed (AC14).
+- **Current stage:** 8. Product review
+- **Next actor:** Claude: prepare commit 4c4d6b9 for the requester's product review
+- **Candidate for code review:** `4c4d6b9` on `feature/004-dashboard-ux-refresh`, subject "Work item 004: rebuild the dashboard to the reference design (spec-v2)" (35 files under `tools/dashboard/`). Its parent `129f7d4` holds this work item's records up to the spec-v2 implementation. Earlier candidate: `c8605d7` (spec-v1).
+- **AC14 after commit:** fresh clone detached at `4c4d6b9`; `npm ci`, `npm test` 176/176, `npm start -- --port 8799`, 9 pages, views, API and files fetched (all 200), server stopped by PID; `git status --porcelain` printed nothing. (For `c8605d7`: same check passed earlier.)
+- **Implementation state:** spec-v2 done in `tools/dashboard/`, committed as `4c4d6b9` on top of `c8605d7`. Angular Material and CDK removed; own stylesheet following the reference design; stage strip, filters, gate status columns, wait times, evidence page grouped by gate; markdown-it file view kept. `npm test` 176/176 pass; build clean (initial bundle 405 kB); `check:ui` 66/66 pass. Independent check against AC1–22: no criterion failed; UNVERIFIED pending manual checks: `npm start` with the network disconnected (AC13); AC14 clean-clone run since passed (see AC14 after commit).
 - **Branch:** `feature/004-dashboard-ux-refresh` (from `main` at `75754d2`, the 003 release merge). The 004 records are not committed yet.
 - **Latest revision:** [spec-v2.md](spec-v2.md)
 - **Approved revision:** spec-v1, see Approval
@@ -51,6 +51,10 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 3. Specification | [spec-v2.md](spec-v2.md) | 2026-11-28 | claude-opus-5-5 | 08db389 |
 | 4. Spec review | Approval of spec-v2 (see Approval) | 2026-11-28 | n/a (requester) | n/a |
 | 5. Implementation | spec-v2 in `tools/dashboard/` on `feature/004-dashboard-ux-refresh` (uncommitted, on top of `c8605d7`): `npm test` 176/176 pass; build clean, no budget warnings; `npm run check:ui` 66 passed, 0 failed (axe WCAG 2.2 AA light and dark on 4 routes, Tab focus, aria-pressed, 390px cards, stage strip, filters with reload and back, gate statuses, wait times, evidence page, no `mat-` elements, requests only to 127.0.0.1, no font files); independent check (separate verifier agent, read-only): no criterion failed, one wrapping gap fixed in 2 recovery cycles, AC13 offline run and AC14 clean-clone run unverified pending manual checks | 2026-11-28 | claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents | n/a (implements the dashboard change) |
+| 6. Code review | [feedback/code-review-4c4d6b9.md](feedback/code-review-4c4d6b9.md), round 1: commit `4c4d6b9`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 7. Verification | [verification/round-2/report.md](verification/round-2/report.md): 19 PASS, 3 PARTIAL (AC11 station label "Implementation" clipped at 390 and 800 px; AC13 network blocked by proxy, not disconnected; AC14 no Ctrl+C, two 003 preconditions not reproducible), 0 FAIL; candidate's own `check:ui` 65/66 at the commit (its AC9 check is broader than criterion 9); recommends requesting small changes. Run [A](verification/round-2/run-A/) in a fresh clone at the candidate, with its own today-dated fixtures, CDP DOM, interactions and screenshots | 2026-11-28 | claude-opus-5-5 (executor and checker: separate fresh subagents) | n/a (candidate `4c4d6b9`) |
+| 7. Verification | [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md), round 1: commit `4c4d6b9`, changes requested | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 7. Verification | [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md), round 2: commit `4c4d6b9`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 
 ## History
 
@@ -66,3 +70,8 @@ This approval accepts the revision's proposed defaults, including the proposed a
 - 2026-11-28: spec-v2 approved (`20b77e09`); spec review gate passed; implementation is next, on branch `feature/004-dashboard-ux-refresh`.
 - 2026-11-28: implementation of spec-v2 started at the requester's request, on `feature/004-dashboard-ux-refresh` from `c8605d7`.
 - 2026-11-28: spec-v2 implemented in `tools/dashboard/` (uncommitted); 176 tests and 66 browser checks pass; independent check found no failed criterion, two manual checks remain; waiting for the requester.
+- 2026-11-28: records and spec-v2 implementation committed at the requester's request (`129f7d4`, `4c4d6b9`); AC14 clean-clone check passed; waiting for code review.
+- 2026-11-28: code review of `4c4d6b9`, round 1: approved (recorded with /gate in [feedback/code-review-4c4d6b9.md](feedback/code-review-4c4d6b9.md)); stage 7. Verification.
+- 2026-11-28: verification of `4c4d6b9`: 19 PASS, 3 PARTIAL, 0 FAIL; checker recommends requesting small changes (clipped station label at narrow widths; `check:ui` AC9 check too broad); waiting for the requester's decision.
+- 2026-11-28: verification of `4c4d6b9`, round 1: changes requested (recorded with /gate in [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md)); stage 5. Implementation.
+- 2026-11-28: verification of `4c4d6b9`, round 2: approved (recorded with /gate in [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md)); stage 8. Product review.

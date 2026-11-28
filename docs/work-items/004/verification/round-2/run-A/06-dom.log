@@ -1,0 +1,2272 @@
+chrome PID started by this script: 11456; profile: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-004-v2\chrome-prof\cdp-4HFlK6
+browser: Chrome/158.0.8127.88
+
+== http://127.0.0.1:8765/  (DOM saved: 06-dom-overview.html, 15365 chars)
+{
+  "url": "/",
+  "documentTitle": "AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 1,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "overview",
+  "title": "AI Software Factory",
+  "summary": "Waiting on you: 1 of 1 open items. Longest wait: 004 in Implementation, today.",
+  "summaryLink": "/work-items/004",
+  "summaryWaitClass": "sf-wait",
+  "readAt": "Read at 2026-11-28 17:32",
+  "stationGroupLabel": "Stages. Press one to show only its items.",
+  "stations": [
+    {
+      "id": "specification",
+      "label": "Specification",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "spec-review",
+      "label": "Spec review",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "code-review",
+      "label": "Code review",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "product-review",
+      "label": "Product review",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "ship",
+      "label": "Ship",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped",
+      "count": "3",
+      "badge": "",
+      "pressed": "false"
+    }
+  ],
+  "filters": [
+    {
+      "text": "All 4",
+      "pressed": "true"
+    },
+    {
+      "text": "Waiting on you 1",
+      "pressed": "false"
+    },
+    {
+      "text": "With Claude 0",
+      "pressed": "false"
+    }
+  ],
+  "clearFilters": null,
+  "legend": [
+    "passed: Passed",
+    "failed: Failed",
+    "in-progress: In progress",
+    "not-recorded: Not recorded",
+    "not-started: Not started"
+  ],
+  "headers": [
+    "ID",
+    "Item",
+    "Stage",
+    "Next step",
+    "Spec review",
+    "Code review",
+    "Verification",
+    "Product review",
+    "Evidence"
+  ],
+  "rows": [
+    {
+      "id": "004",
+      "shippedClass": false,
+      "title": "Dashboard UX/UI refresh and rendered Markdown",
+      "titleHref": "/work-items/004",
+      "stage": "Implementation",
+      "stageTitleAttr": "5. Implementation",
+      "next": {
+        "full": "Youtry the dashboard (npm start --prefix tools/dashboard), then ask for the spec-v2 implementation to be committed for code reviewwaiting today",
+        "badge": "You",
+        "badgeActor": "you",
+        "badgeClass": "sf-who sf-who-you",
+        "text": "try the dashboard (npm start --prefix tools/dashboard), then ask for the spec-v2 implementation to be committed for code review",
+        "waits": [
+          {
+            "text": "waiting today",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/004#spec-review",
+          "title": "Spec review: Passed, spec-v2 approved, 2026-11-28",
+          "ariaLabel": "Spec review: Passed, spec-v2 approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/004#code-review",
+          "title": "Code review: Passed, c8605d7 approved, 2026-11-28",
+          "ariaLabel": "Code review: Passed, c8605d7 approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "failed",
+          "tag": "A",
+          "href": "/work-items/004#verification",
+          "title": "Verification: Failed, c8605d7 changes requested, 2026-11-28",
+          "ariaLabel": "Verification: Failed, c8605d7 changes requested, 2026-11-28",
+          "label": "Failed"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/004"
+      }
+    },
+    {
+      "id": "003",
+      "shippedClass": true,
+      "title": "Local work-item dashboard",
+      "titleHref": "/work-items/003",
+      "stage": "Shipped",
+      "stageTitleAttr": "10. Monitor",
+      "next": {
+        "full": "Shipped 28 Nov",
+        "badge": null,
+        "badgeActor": null,
+        "badgeClass": null,
+        "text": null,
+        "waits": [
+          {
+            "text": "Shipped 28 Nov",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#spec-review",
+          "title": "Spec review: Passed, spec-v4 approved, 2026-11-27",
+          "ariaLabel": "Spec review: Passed, spec-v4 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#code-review",
+          "title": "Code review: Passed, 9e5fa9a approved, 2026-11-28",
+          "ariaLabel": "Code review: Passed, 9e5fa9a approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#verification",
+          "title": "Verification: Passed, 9e5fa9a approved, 2026-11-28",
+          "ariaLabel": "Verification: Passed, 9e5fa9a approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "product-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#product-review",
+          "title": "Product review: Passed, 9e5fa9a approved, 2026-11-28",
+          "ariaLabel": "Product review: Passed, 9e5fa9a approved, 2026-11-28",
+          "label": "Passed"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/003"
+      }
+    },
+    {
+      "id": "002",
+      "shippedClass": true,
+      "title": "Gate feedback recorded on the work item, linked to commits",
+      "titleHref": "/work-items/002",
+      "stage": "Shipped",
+      "stageTitleAttr": "10. Monitor",
+      "next": {
+        "full": "Shipped 27 Nov",
+        "badge": null,
+        "badgeActor": null,
+        "badgeClass": null,
+        "text": null,
+        "waits": [
+          {
+            "text": "Shipped 27 Nov",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#spec-review",
+          "title": "Spec review: Passed, spec-v3 approved, 2026-11-27",
+          "ariaLabel": "Spec review: Passed, spec-v3 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#code-review",
+          "title": "Code review: Passed, b1b5c98 approved, 2026-11-27",
+          "ariaLabel": "Code review: Passed, b1b5c98 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#verification",
+          "title": "Verification: Passed, b1b5c98 approved, 2026-11-27",
+          "ariaLabel": "Verification: Passed, b1b5c98 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "product-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#product-review",
+          "title": "Product review: Passed, b1b5c98 approved, 2026-11-27",
+          "ariaLabel": "Product review: Passed, b1b5c98 approved, 2026-11-27",
+          "label": "Passed"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/002"
+      }
+    },
+    {
+      "id": "001",
+      "shippedClass": true,
+      "title": "/spec, request → reviewable specification",
+      "titleHref": "/work-items/001",
+      "stage": "Shipped",
+      "stageTitleAttr": "10. Monitor",
+      "next": {
+        "full": "Shipped 27 Nov",
+        "badge": null,
+        "badgeActor": null,
+        "badgeClass": null,
+        "text": null,
+        "waits": [
+          {
+            "text": "Shipped 27 Nov",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/001#spec-review",
+          "title": "Spec review: Passed, spec-v2 approved, 2026-11-27",
+          "ariaLabel": "Spec review: Passed, spec-v2 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/001#code-review",
+          "title": "Code review: Not recorded, no structured decision",
+          "ariaLabel": "Code review: Not recorded, no structured decision",
+          "label": "Not recorded"
+        },
+        {
+          "gate": "verification",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/001#verification",
+          "title": "Verification: Not recorded, no structured decision",
+          "ariaLabel": "Verification: Not recorded, no structured decision",
+          "label": "Not recorded"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/001#product-review",
+          "title": "Product review: Not recorded, no structured decision",
+          "ariaLabel": "Product review: Not recorded, no structured decision",
+          "label": "Not recorded"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/001"
+      }
+    }
+  ],
+  "noRowsMessage": null,
+  "footnote": "Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days."
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+  REQUEST GET http://127.0.0.1:8765/favicon.ico
+
+== http://127.0.0.1:8765/?stage=shipped  (DOM saved: 06-dom--stage-shipped.html, 12888 chars)
+{
+  "url": "/?stage=shipped",
+  "documentTitle": "AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 1,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "overview",
+  "title": "AI Software Factory",
+  "summary": "Waiting on you: 1 of 1 open items. Longest wait: 004 in Implementation, today.",
+  "summaryLink": "/work-items/004",
+  "summaryWaitClass": "sf-wait",
+  "readAt": "Read at 2026-11-28 17:32",
+  "stationGroupLabel": "Stages. Press one to show only its items.",
+  "stations": [
+    {
+      "id": "specification",
+      "label": "Specification",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "spec-review",
+      "label": "Spec review",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "code-review",
+      "label": "Code review",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "product-review",
+      "label": "Product review",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "ship",
+      "label": "Ship",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped",
+      "count": "3",
+      "badge": "",
+      "pressed": "true"
+    }
+  ],
+  "filters": [
+    {
+      "text": "All 4",
+      "pressed": "true"
+    },
+    {
+      "text": "Waiting on you 1",
+      "pressed": "false"
+    },
+    {
+      "text": "With Claude 0",
+      "pressed": "false"
+    }
+  ],
+  "clearFilters": "Clear filters",
+  "legend": [
+    "passed: Passed",
+    "failed: Failed",
+    "in-progress: In progress",
+    "not-recorded: Not recorded",
+    "not-started: Not started"
+  ],
+  "headers": [
+    "ID",
+    "Item",
+    "Stage",
+    "Next step",
+    "Spec review",
+    "Code review",
+    "Verification",
+    "Product review",
+    "Evidence"
+  ],
+  "rows": [
+    {
+      "id": "003",
+      "shippedClass": true,
+      "title": "Local work-item dashboard",
+      "titleHref": "/work-items/003",
+      "stage": "Shipped",
+      "stageTitleAttr": "10. Monitor",
+      "next": {
+        "full": "Shipped 28 Nov",
+        "badge": null,
+        "badgeActor": null,
+        "badgeClass": null,
+        "text": null,
+        "waits": [
+          {
+            "text": "Shipped 28 Nov",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#spec-review",
+          "title": "Spec review: Passed, spec-v4 approved, 2026-11-27",
+          "ariaLabel": "Spec review: Passed, spec-v4 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#code-review",
+          "title": "Code review: Passed, 9e5fa9a approved, 2026-11-28",
+          "ariaLabel": "Code review: Passed, 9e5fa9a approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#verification",
+          "title": "Verification: Passed, 9e5fa9a approved, 2026-11-28",
+          "ariaLabel": "Verification: Passed, 9e5fa9a approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "product-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/003#product-review",
+          "title": "Product review: Passed, 9e5fa9a approved, 2026-11-28",
+          "ariaLabel": "Product review: Passed, 9e5fa9a approved, 2026-11-28",
+          "label": "Passed"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/003"
+      }
+    },
+    {
+      "id": "002",
+      "shippedClass": true,
+      "title": "Gate feedback recorded on the work item, linked to commits",
+      "titleHref": "/work-items/002",
+      "stage": "Shipped",
+      "stageTitleAttr": "10. Monitor",
+      "next": {
+        "full": "Shipped 27 Nov",
+        "badge": null,
+        "badgeActor": null,
+        "badgeClass": null,
+        "text": null,
+        "waits": [
+          {
+            "text": "Shipped 27 Nov",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#spec-review",
+          "title": "Spec review: Passed, spec-v3 approved, 2026-11-27",
+          "ariaLabel": "Spec review: Passed, spec-v3 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#code-review",
+          "title": "Code review: Passed, b1b5c98 approved, 2026-11-27",
+          "ariaLabel": "Code review: Passed, b1b5c98 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#verification",
+          "title": "Verification: Passed, b1b5c98 approved, 2026-11-27",
+          "ariaLabel": "Verification: Passed, b1b5c98 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "product-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/002#product-review",
+          "title": "Product review: Passed, b1b5c98 approved, 2026-11-27",
+          "ariaLabel": "Product review: Passed, b1b5c98 approved, 2026-11-27",
+          "label": "Passed"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/002"
+      }
+    },
+    {
+      "id": "001",
+      "shippedClass": true,
+      "title": "/spec, request → reviewable specification",
+      "titleHref": "/work-items/001",
+      "stage": "Shipped",
+      "stageTitleAttr": "10. Monitor",
+      "next": {
+        "full": "Shipped 27 Nov",
+        "badge": null,
+        "badgeActor": null,
+        "badgeClass": null,
+        "text": null,
+        "waits": [
+          {
+            "text": "Shipped 27 Nov",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/001#spec-review",
+          "title": "Spec review: Passed, spec-v2 approved, 2026-11-27",
+          "ariaLabel": "Spec review: Passed, spec-v2 approved, 2026-11-27",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/001#code-review",
+          "title": "Code review: Not recorded, no structured decision",
+          "ariaLabel": "Code review: Not recorded, no structured decision",
+          "label": "Not recorded"
+        },
+        {
+          "gate": "verification",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/001#verification",
+          "title": "Verification: Not recorded, no structured decision",
+          "ariaLabel": "Verification: Not recorded, no structured decision",
+          "label": "Not recorded"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/001#product-review",
+          "title": "Product review: Not recorded, no structured decision",
+          "ariaLabel": "Product review: Not recorded, no structured decision",
+          "label": "Not recorded"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/001"
+      }
+    }
+  ],
+  "noRowsMessage": null,
+  "footnote": "Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days."
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/?stage=shipped
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+
+== http://127.0.0.1:8765/work-items/001  (DOM saved: 06-dom-work-items-001.html, 21258 chars)
+{
+  "url": "/work-items/001",
+  "documentTitle": "001 · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 50,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "evidence",
+  "back": {
+    "text": "← All items",
+    "href": "/"
+  },
+  "meta": "001Stage: Shipped",
+  "h1": "/spec, request → reviewable specification",
+  "nextStep": "Next step: requester. Use /spec on real requests. If a problem shows up, report it, and it becomes a new work item that links back to 001. Watch especially for the known minor issue below.Shipped 27 Nov",
+  "statusLink": {
+    "text": "status.md",
+    "href": "/view/001/status.md"
+  },
+  "readAt": "Read at 2026-11-28 17:32",
+  "notFound": [],
+  "cards": [
+    {
+      "id": "spec-review",
+      "heading": "Spec review",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Spec review: Passed, spec-v2 approved, 2026-11-27",
+      "statusLabel": "Passed",
+      "question": "Is the spec complete, testable and approved before any code is written?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "review-v1.md: changes requested, open questions answered",
+          "hrefs": [
+            "/view/001/review-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Approval of spec-v2 (above)",
+          "hrefs": [],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-27"
+        },
+        {
+          "kind": "decision",
+          "outcome": "changes requested",
+          "dot": "sf-dot sf-dot-failed",
+          "title": "Changes requested",
+          "hrefs": [
+            "/view/001/review-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v1",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-27 · Failed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Approved",
+          "hrefs": [
+            "/view/001/status.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v2",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-27 · Passed"
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "heading": "Code review",
+      "isTarget": false,
+      "status": "not-recorded",
+      "statusTag": "SPAN",
+      "statusTitle": "Code review: Not recorded, no structured decision",
+      "statusLabel": "Not recorded",
+      "question": "Does the change do what the spec says, safely and readably?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Commit 19587e8 approved (\"approved\")",
+          "hrefs": [],
+          "titleCode": [
+            "19587e8"
+          ],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "6. Code review · n/a (requester) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Commit 08db389 approved (\"approve\")",
+          "hrefs": [],
+          "titleCode": [
+            "08db389"
+          ],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "6. Code review (fix round) · n/a (requester) · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "heading": "Verification",
+      "isTarget": false,
+      "status": "not-recorded",
+      "statusTag": "SPAN",
+      "statusTitle": "Verification: Not recorded, no structured decision",
+      "statusLabel": "Not recorded",
+      "question": "Do the tests, checks and end-to-end runs pass on the change?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "verification/report.md; runs A and B: replies, environment, outputs",
+          "hrefs": [
+            "/view/001/verification/report.md"
+          ],
+          "titleCode": [],
+          "ref": "skill at 19587e8",
+          "refCode": [
+            "19587e8"
+          ],
+          "meta": "7. Verification · claude-opus-5-5 (executors and checker: separate fresh subagents) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "verification/round-2/report.md; runs A, B, C with a snapshot after every step",
+          "hrefs": [
+            "/view/001/verification/round-2/report.md"
+          ],
+          "titleCode": [],
+          "ref": "skill at 08db389",
+          "refCode": [
+            "08db389"
+          ],
+          "meta": "7. Verification (round 2) · claude-opus-5-5 (executors and checker: separate fresh subagents) · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "id": "product-review",
+      "heading": "Product review",
+      "isTarget": false,
+      "status": "not-recorded",
+      "statusTag": "SPAN",
+      "statusTitle": "Product review: Not recorded, no structured decision",
+      "statusLabel": "Not recorded",
+      "question": "Does the running result match what was asked for?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "product-review/: smoke tests 1 and 2 run by the requester in fresh projects; accepted (\"Accept\")",
+          "hrefs": [
+            "/view/001/product-review/README.md"
+          ],
+          "titleCode": [],
+          "ref": "skill at 08db389",
+          "refCode": [
+            "08db389"
+          ],
+          "meta": "8. Product review · claude-opus-5-5 (requester's sessions) · 2026-11-27"
+        }
+      ]
+    }
+  ],
+  "otherStages": [
+    {
+      "stage": "1",
+      "heading": "1. Intake",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "idea.md",
+          "hrefs": [
+            "/view/001/idea.md#original-request"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "1. Intake · n/a (written by requester) · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "2",
+      "heading": "2. Triage",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "idea.md",
+          "hrefs": [
+            "/view/001/idea.md#triage"
+          ],
+          "titleCode": [],
+          "ref": "manual (pre-/spec)",
+          "refCode": [
+            "/spec"
+          ],
+          "meta": "2. Triage · claude-opus-5-5 · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "3",
+      "heading": "3. Specification",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v1.md (commit edc105c)",
+          "hrefs": [
+            "/view/001/spec-v1.md"
+          ],
+          "titleCode": [
+            "edc105c"
+          ],
+          "ref": "manual (pre-/spec)",
+          "refCode": [
+            "/spec"
+          ],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v2.md",
+          "hrefs": [
+            "/view/001/spec-v2.md"
+          ],
+          "titleCode": [],
+          "ref": "manual (pre-/spec)",
+          "refCode": [
+            "/spec"
+          ],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "5",
+      "heading": "5. Implementation",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Commit 19587e8 on feature/001-spec-command; developer smoke runs (below)",
+          "hrefs": [],
+          "titleCode": [
+            "19587e8",
+            "feature/001-spec-command"
+          ],
+          "ref": "n/a (implements the workflow)",
+          "refCode": [],
+          "meta": "5. Implementation · claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Commit 08db389: fixes for verification defects 1, 2, 3, 5, 6",
+          "hrefs": [],
+          "titleCode": [
+            "08db389"
+          ],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "5. Implementation (fix) · claude-opus-5-5 · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "9",
+      "heading": "9. Ship",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Tag spec-v0.1.0 → 08db389; feature/001-spec-command merged into main (--no-ff)",
+          "hrefs": [],
+          "titleCode": [
+            "spec-v0.1.0",
+            "08db389",
+            "feature/001-spec-command",
+            "main",
+            "--no-ff"
+          ],
+          "ref": "skill at 08db389",
+          "refCode": [
+            "08db389"
+          ],
+          "meta": "9. Ship · n/a (requester approved) · 2026-11-27"
+        }
+      ]
+    }
+  ],
+  "historyCount": 13,
+  "history": [
+    "2026-11-27work item created; spec-v1 drafted.",
+    "2026-11-27initial commit edc105c.",
+    "2026-11-27review-v1 received (6 answers, no approval); spec-v2 drafted.",
+    "2026-11-27spec-v2 approved (4830d9fe); spec review gate passed; implementation is next.",
+    "2026-11-27approved spec committed on main (35596ce); branch feature/001-spec-command created; /spec implemented in 19587e8; waiting for code review.",
+    "2026-11-27code review approved 19587e8 (\"approved\"); verification is next.",
+    "2026-11-27verification of 19587e8: 12 PASS, 1 PARTIAL (AC11, evidence gap), 6 minor defects; waiting for the requester's decision.",
+    "2026-11-27requester chose \"Fix first\"; defects fixed in 08db389; back to code review.",
+    "2026-11-27code review approved 08db389 (\"approve\"); verification round 2 started.",
+    "2026-11-27verification round 2 of 08db389: 12 PASS, 1 PARTIAL (AC1, NNN+1 case not exercised this round), round-1 defects fixed, 1 new minor defect; waiting for the requester's decision.",
+    "2026-11-27requester chose product review (\"product review\"); fresh projects prepared at H:\\dev\\spec-product-review-001\\.",
+    "2026-11-27product review of 08db389 accepted (\"Accept\"); outputs saved in product-review/; ship is next, waiting for the requester to approve the tag and merge.",
+    "2026-11-27requester approved ship (tag spec-v0.1.0, merge commit); tagged 08db389; branch merged into main; monitoring started."
+  ],
+  "cardOrder": [
+    "spec-review",
+    "code-review",
+    "verification",
+    "product-review",
+    "other-stages",
+    "history"
+  ]
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/work-items/001
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+
+== http://127.0.0.1:8765/work-items/002  (DOM saved: 06-dom-work-items-002.html, 29532 chars)
+{
+  "url": "/work-items/002",
+  "documentTitle": "002 · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 87,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "evidence",
+  "back": {
+    "text": "← All items",
+    "href": "/"
+  },
+  "meta": "002Stage: Shipped",
+  "h1": "Gate feedback recorded on the work item, linked to commits",
+  "nextStep": "Next step: requester. Use /gate at real code-review, verification and product-review gates. If a problem shows up, report it, and it becomes a new work item that links back to 002. Watch especially for the known minor issues below.Shipped 27 Nov",
+  "statusLink": {
+    "text": "status.md",
+    "href": "/view/002/status.md"
+  },
+  "readAt": "Read at 2026-11-28 17:32",
+  "notFound": [],
+  "cards": [
+    {
+      "id": "spec-review",
+      "heading": "Spec review",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Spec review: Passed, spec-v3 approved, 2026-11-27",
+      "statusLabel": "Passed",
+      "question": "Is the spec complete, testable and approved before any code is written?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "review-v1.md: changes requested, open questions 1 to 4 answered",
+          "hrefs": [
+            "/view/002/review-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "review-v2.md: changes requested, three v2 defaults accepted or changed, one question asked",
+          "hrefs": [
+            "/view/002/review-v2.md"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Approval of spec-v3 (see Approval)",
+          "hrefs": [],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-27"
+        },
+        {
+          "kind": "decision",
+          "outcome": "changes requested",
+          "dot": "sf-dot sf-dot-failed",
+          "title": "Changes requested",
+          "hrefs": [
+            "/view/002/review-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v1",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-27 · Failed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "changes requested",
+          "dot": "sf-dot sf-dot-failed",
+          "title": "Changes requested",
+          "hrefs": [
+            "/view/002/review-v2.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v2",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-27 · Failed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Approved",
+          "hrefs": [
+            "/view/002/status.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v3",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-27 · Passed"
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "heading": "Code review",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Code review: Passed, b1b5c98 approved, 2026-11-27",
+      "statusLabel": "Passed",
+      "question": "Does the change do what the spec says, safely and readably?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/code-review-74c272b.md, round 1: commit 74c272b, approved",
+          "hrefs": [
+            "/view/002/feedback/code-review-74c272b.md"
+          ],
+          "titleCode": [
+            "74c272b"
+          ],
+          "ref": "74c272b",
+          "refCode": [],
+          "meta": "6. Code review · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/code-review-b1b5c98.md, round 1: commit b1b5c98, approved",
+          "hrefs": [
+            "/view/002/feedback/code-review-b1b5c98.md"
+          ],
+          "titleCode": [
+            "b1b5c98"
+          ],
+          "ref": "b1b5c98",
+          "refCode": [],
+          "meta": "6. Code review · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Round 1: approved",
+          "hrefs": [
+            "/view/002/feedback/code-review-74c272b.md"
+          ],
+          "titleCode": [],
+          "ref": "74c272b",
+          "refCode": [
+            "74c272b"
+          ],
+          "meta": "Decision · requester · 2026-11-27 · Passed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Round 1: approved",
+          "hrefs": [
+            "/view/002/feedback/code-review-b1b5c98.md"
+          ],
+          "titleCode": [],
+          "ref": "b1b5c98",
+          "refCode": [
+            "b1b5c98"
+          ],
+          "meta": "Decision · requester · 2026-11-27 · Passed"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "heading": "Verification",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Verification: Passed, b1b5c98 approved, 2026-11-27",
+      "statusLabel": "Passed",
+      "question": "Do the tests, checks and end-to-end runs pass on the change?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "verification/report.md: 16 PASS, 2 PARTIAL (AC8 ambiguous hash not exercised; AC13 branch/tag not captured), 0 FAIL; runs A and B with a snapshot after every step; trace",
+          "hrefs": [
+            "/view/002/verification/report.md",
+            "/view/002/verification/run-A/replies.md",
+            "/view/002/verification/run-B/replies.md",
+            "/view/002/verification/trace/answer.md"
+          ],
+          "titleCode": [],
+          "ref": "skill at 74c272b",
+          "refCode": [
+            "74c272b"
+          ],
+          "meta": "7. Verification · claude-opus-5-5 (executors, tracer and checker: separate fresh subagents) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/verification-74c272b.md, round 1: commit 74c272b, changes requested",
+          "hrefs": [
+            "/view/002/feedback/verification-74c272b.md"
+          ],
+          "titleCode": [
+            "74c272b"
+          ],
+          "ref": "74c272b",
+          "refCode": [],
+          "meta": "7. Verification · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "verification/round-2/report.md: 17 PASS, 1 PARTIAL (AC8 ambiguous hash not exercised), 0 FAIL; defect 2 fixed; 5 of 6 checklist gaps closed; run C with a snapshot after every step",
+          "hrefs": [
+            "/view/002/verification/round-2/report.md",
+            "/view/002/verification/round-2/run-C/replies.md"
+          ],
+          "titleCode": [],
+          "ref": "skill at b1b5c98",
+          "refCode": [
+            "b1b5c98"
+          ],
+          "meta": "7. Verification (round 2) · claude-opus-5-5 (executor and checker: separate fresh subagents) · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/verification-b1b5c98.md, round 1: commit b1b5c98, approved",
+          "hrefs": [
+            "/view/002/feedback/verification-b1b5c98.md"
+          ],
+          "titleCode": [
+            "b1b5c98"
+          ],
+          "ref": "b1b5c98",
+          "refCode": [],
+          "meta": "7. Verification · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "decision",
+          "outcome": "changes requested",
+          "dot": "sf-dot sf-dot-failed",
+          "title": "Round 1: changes requested",
+          "hrefs": [
+            "/view/002/feedback/verification-74c272b.md"
+          ],
+          "titleCode": [],
+          "ref": "74c272b",
+          "refCode": [
+            "74c272b"
+          ],
+          "meta": "Decision · requester · 2026-11-27 · Failed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Round 1: approved",
+          "hrefs": [
+            "/view/002/feedback/verification-b1b5c98.md"
+          ],
+          "titleCode": [],
+          "ref": "b1b5c98",
+          "refCode": [
+            "b1b5c98"
+          ],
+          "meta": "Decision · requester · 2026-11-27 · Passed"
+        }
+      ]
+    },
+    {
+      "id": "product-review",
+      "heading": "Product review",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Product review: Passed, b1b5c98 approved, 2026-11-27",
+      "statusLabel": "Passed",
+      "question": "Does the running result match what was asked for?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/product-review-b1b5c98.md, round 1: commit b1b5c98, approved",
+          "hrefs": [
+            "/view/002/feedback/product-review-b1b5c98.md"
+          ],
+          "titleCode": [
+            "b1b5c98"
+          ],
+          "ref": "b1b5c98",
+          "refCode": [],
+          "meta": "8. Product review · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Round 1: approved",
+          "hrefs": [
+            "/view/002/feedback/product-review-b1b5c98.md"
+          ],
+          "titleCode": [],
+          "ref": "b1b5c98",
+          "refCode": [
+            "b1b5c98"
+          ],
+          "meta": "Decision · requester · 2026-11-27 · Passed"
+        }
+      ]
+    }
+  ],
+  "otherStages": [
+    {
+      "stage": "1",
+      "heading": "1. Intake",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "idea.md",
+          "hrefs": [
+            "/view/002/idea.md#original-request"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "1. Intake · n/a (requester) · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "2",
+      "heading": "2. Triage",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "idea.md",
+          "hrefs": [
+            "/view/002/idea.md#triage"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "2. Triage · claude-opus-5-5 · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "3",
+      "heading": "3. Specification",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v1.md",
+          "hrefs": [
+            "/view/002/spec-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v2.md",
+          "hrefs": [
+            "/view/002/spec-v2.md"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v3.md",
+          "hrefs": [
+            "/view/002/spec-v3.md"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "5",
+      "heading": "5. Implementation",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Commit \"Work item 002: implement /gate\" on feature/002-gate-feedback: /gate skill and smoke tests; developer smoke run (below)",
+          "hrefs": [],
+          "titleCode": [
+            "feature/002-gate-feedback",
+            "/gate"
+          ],
+          "ref": "n/a (implements the workflow)",
+          "refCode": [],
+          "meta": "5. Implementation · claude-opus-5-5 · 2026-11-27"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Commit \"Work item 002: fix verification defect 2 and checklist gaps\": fixes for verification defect 2 and the checklist gaps (feedback/verification-74c272b.md). Developer check of smoke test 5 (read-only status.md, one fresh subagent, scratch project, outputs not kept): reply began \"Recording failed…\", named the orphaned feedback file, status.md byte-for-byte unchanged with earlier uncommitted lines intact, nothing restored",
+          "hrefs": [],
+          "titleCode": [
+            "status.md",
+            "status.md"
+          ],
+          "ref": "n/a (implements the workflow)",
+          "refCode": [],
+          "meta": "5. Implementation (fix) · claude-opus-5-5 · 2026-11-27"
+        }
+      ]
+    },
+    {
+      "stage": "9",
+      "heading": "9. Ship",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Tag gate-v0.1.0 → b1b5c98; feature/002-gate-feedback merged into main (--no-ff)",
+          "hrefs": [],
+          "titleCode": [
+            "gate-v0.1.0",
+            "b1b5c98",
+            "feature/002-gate-feedback",
+            "main",
+            "--no-ff"
+          ],
+          "ref": "skill at b1b5c98",
+          "refCode": [
+            "b1b5c98"
+          ],
+          "meta": "9. Ship · n/a (requester approved) · 2026-11-27"
+        }
+      ]
+    }
+  ],
+  "historyCount": 15,
+  "history": [
+    "2026-11-27work item created with /spec; spec-v1 drafted; waiting for the requester's spec review.",
+    "2026-11-27review-v1 received (answers to open questions 1 to 4, no approval); spec-v2 drafted; waiting for the requester's spec review.",
+    "2026-11-27review-v2 received (capitalization allowed, report rule and next-actor rule accepted, question about the commit-length rule; no approval); spec-v3 drafted with open question 5; waiting for the requester's spec review.",
+    "2026-11-27spec-v3 approved (1f06d4a0); spec review gate passed; implementation is next, on branch feature/002-gate-feedback.",
+    "2026-11-27approved spec committed on main (a903101); /gate implemented on feature/002-gate-feedback with smoke tests; developer smoke run done; waiting for code review.",
+    "2026-11-27code review of 74c272b, round 1: approved (recorded with /gate in feedback/code-review-74c272b.md); stage 7. Verification.",
+    "2026-11-27verification of 74c272b: 16 PASS, 2 PARTIAL, 0 FAIL; 5 minor defects or risks outside the criteria; waiting for the requester's decision.",
+    "2026-11-27verification of 74c272b, round 1: changes requested (recorded with /gate in feedback/verification-74c272b.md); stage 5. Implementation.",
+    "2026-11-27verification evidence committed (22bc2d9); defect 2 and the checklist gaps fixed; developer check of the failed-write rule passed; waiting for code review of the fix.",
+    "2026-11-27code review of b1b5c98, round 1: approved (recorded with /gate in feedback/code-review-b1b5c98.md); stage 7. Verification.",
+    "2026-11-27verification round 2 of b1b5c98: 17 PASS, 1 PARTIAL, 0 FAIL; defect 2 fixed; 4 new minor issues; waiting for the requester's decision.",
+    "2026-11-27verification of b1b5c98, round 1: approved (recorded with /gate in feedback/verification-b1b5c98.md); stage 8. Product review.",
+    "2026-11-27product review prepared at H:\\dev\\gate-product-review-002\\ for b1b5c98; waiting for the requester.",
+    "2026-11-27product review of b1b5c98, round 1: approved (recorded with /gate in feedback/product-review-b1b5c98.md); stage 9. Ship.",
+    "2026-11-27requester approved ship (tag gate-v0.1.0, merge commit); tagged b1b5c98; branch merged into main; monitoring started."
+  ],
+  "cardOrder": [
+    "spec-review",
+    "code-review",
+    "verification",
+    "product-review",
+    "other-stages",
+    "history"
+  ]
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/work-items/002
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+
+== http://127.0.0.1:8765/work-items/004  (DOM saved: 06-dom-work-items-004.html, 22946 chars)
+{
+  "url": "/work-items/004",
+  "documentTitle": "004 · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 52,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "evidence",
+  "back": {
+    "text": "← All items",
+    "href": "/"
+  },
+  "meta": "004Stage: Implementation",
+  "h1": "Dashboard UX/UI refresh and rendered Markdown",
+  "nextStep": "Next step: requester: try the dashboard (npm start --prefix tools/dashboard), then ask for the spec-v2 implementation to be committed for code review. Two manual checks remain (AC13 offline, AC14 clean clone).waiting today",
+  "statusLink": {
+    "text": "status.md",
+    "href": "/view/004/status.md"
+  },
+  "readAt": "Read at 2026-11-28 17:32",
+  "notFound": [],
+  "cards": [
+    {
+      "id": "spec-review",
+      "heading": "Spec review",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Spec review: Passed, spec-v2 approved, 2026-11-28",
+      "statusLabel": "Passed",
+      "question": "Is the spec complete, testable and approved before any code is written?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Approval of spec-v1 (see Approval)",
+          "hrefs": [],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-28"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "review-v1.md: changes requested",
+          "hrefs": [
+            "/view/004/review-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-28"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "Approval of spec-v2 (see Approval)",
+          "hrefs": [],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "4. Spec review · n/a (requester) · 2026-11-28"
+        },
+        {
+          "kind": "decision",
+          "outcome": "changes requested",
+          "dot": "sf-dot sf-dot-failed",
+          "title": "Changes requested",
+          "hrefs": [
+            "/view/004/review-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v1",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-28 · Failed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Approved",
+          "hrefs": [
+            "/view/004/status.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v1",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-28 · Passed"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Approved",
+          "hrefs": [
+            "/view/004/status.md"
+          ],
+          "titleCode": [],
+          "ref": "spec-v2",
+          "refCode": [],
+          "meta": "Decision · requester · 2026-11-28 · Passed"
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "heading": "Code review",
+      "isTarget": false,
+      "status": "passed",
+      "statusTag": "SPAN",
+      "statusTitle": "Code review: Passed, c8605d7 approved, 2026-11-28",
+      "statusLabel": "Passed",
+      "question": "Does the change do what the spec says, safely and readably?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/code-review-c8605d7.md, round 1: commit c8605d7, approved",
+          "hrefs": [
+            "/view/004/feedback/code-review-c8605d7.md"
+          ],
+          "titleCode": [
+            "c8605d7"
+          ],
+          "ref": "b1b5c98",
+          "refCode": [],
+          "meta": "6. Code review · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-28"
+        },
+        {
+          "kind": "decision",
+          "outcome": "approved",
+          "dot": "sf-dot sf-dot-passed",
+          "title": "Round 1: approved",
+          "hrefs": [
+            "/view/004/feedback/code-review-c8605d7.md"
+          ],
+          "titleCode": [],
+          "ref": "c8605d7",
+          "refCode": [
+            "c8605d7"
+          ],
+          "meta": "Decision · requester · 2026-11-28 · Passed"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "heading": "Verification",
+      "isTarget": false,
+      "status": "failed",
+      "statusTag": "SPAN",
+      "statusTitle": "Verification: Failed, c8605d7 changes requested, 2026-11-28",
+      "statusLabel": "Failed",
+      "question": "Do the tests, checks and end-to-end runs pass on the change?",
+      "emptyNote": null,
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "verification/report.md: 14 PASS, 2 PARTIAL (AC13 network blocked by proxy, not disconnected; AC14 no Ctrl+C or back button, and two 003 preconditions not reproducible with current data), 0 FAIL; 7 low-severity observations; recommends approval. Run A in a fresh clone at the candidate, with headless-Chrome DOM, CDP and screenshots",
+          "hrefs": [
+            "/view/004/verification/report.md"
+          ],
+          "titleCode": [],
+          "ref": "n/a (candidate c8605d7)",
+          "refCode": [
+            "c8605d7"
+          ],
+          "meta": "7. Verification · claude-opus-5-5 (executor and checker: separate fresh subagents) · 2026-11-28"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "feedback/verification-c8605d7.md, round 1: commit c8605d7, changes requested",
+          "hrefs": [
+            "/view/004/feedback/verification-c8605d7.md"
+          ],
+          "titleCode": [
+            "c8605d7"
+          ],
+          "ref": "b1b5c98",
+          "refCode": [],
+          "meta": "7. Verification · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-28"
+        },
+        {
+          "kind": "decision",
+          "outcome": "changes requested",
+          "dot": "sf-dot sf-dot-failed",
+          "title": "Round 1: changes requested",
+          "hrefs": [
+            "/view/004/feedback/verification-c8605d7.md"
+          ],
+          "titleCode": [],
+          "ref": "c8605d7",
+          "refCode": [
+            "c8605d7"
+          ],
+          "meta": "Decision · requester · 2026-11-28 · Failed"
+        }
+      ]
+    },
+    {
+      "id": "product-review",
+      "heading": "Product review",
+      "isTarget": false,
+      "status": "not-started",
+      "statusTag": "SPAN",
+      "statusTitle": "Product review: Not started",
+      "statusLabel": "Not started",
+      "question": "Does the running result match what was asked for?",
+      "emptyNote": "No evidence yet. This gate has not started.",
+      "entries": []
+    }
+  ],
+  "otherStages": [
+    {
+      "stage": "1",
+      "heading": "1. Intake",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "idea.md",
+          "hrefs": [
+            "/view/004/idea.md#original-request"
+          ],
+          "titleCode": [],
+          "ref": "n/a",
+          "refCode": [],
+          "meta": "1. Intake · n/a (requester) · 2026-11-28"
+        }
+      ]
+    },
+    {
+      "stage": "2",
+      "heading": "2. Triage",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "idea.md",
+          "hrefs": [
+            "/view/004/idea.md#triage"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "2. Triage · claude-opus-5-5 · 2026-11-28"
+        }
+      ]
+    },
+    {
+      "stage": "3",
+      "heading": "3. Specification",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v1.md",
+          "hrefs": [
+            "/view/004/spec-v1.md"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-28"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v2.md",
+          "hrefs": [
+            "/view/004/spec-v2.md"
+          ],
+          "titleCode": [],
+          "ref": "08db389",
+          "refCode": [],
+          "meta": "3. Specification · claude-opus-5-5 · 2026-11-28"
+        }
+      ]
+    },
+    {
+      "stage": "5",
+      "heading": "5. Implementation",
+      "entries": [
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "tools/dashboard/ on feature/004-dashboard-ux-refresh (uncommitted): npm test 125/125 pass; build clean, no budget warnings; npm run check:ui 32 passed, 0 failed (axe WCAG 2.2 AA light and dark, Tab focus, 390px, nowrap, chips, anchors, rendering, links, Raw bytes, unsafe-HTML fixture, text file, requests only to 127.0.0.1); server run on port 8799 (raw bytes identical, traversal 404, POST 405, port-in-use message); independent check (separate verifier agent, read-only): no defects, AC13 offline run and AC14 clean-tree run unverified pending manual checks",
+          "hrefs": [],
+          "titleCode": [
+            "tools/dashboard/",
+            "feature/004-dashboard-ux-refresh",
+            "npm test",
+            "npm run check:ui"
+          ],
+          "ref": "n/a (implements the dashboard change)",
+          "refCode": [],
+          "meta": "5. Implementation · claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents · 2026-11-28"
+        },
+        {
+          "kind": "evidence",
+          "outcome": null,
+          "dot": "sf-dot sf-dot-info",
+          "title": "spec-v2 in tools/dashboard/ on feature/004-dashboard-ux-refresh (uncommitted, on top of c8605d7): npm test 176/176 pass; build clean, no budget warnings; npm run check:ui 66 passed, 0 failed (axe WCAG 2.2 AA light and dark on 4 routes, Tab focus, aria-pressed, 390px cards, stage strip, filters with reload and back, gate statuses, wait times, evidence page, no mat- elements, requests only to 127.0.0.1, no font files); independent check (separate verifier agent, read-only): no criterion failed, one wrapping gap fixed in 2 recovery cycles, AC13 offline run and AC14 clean-clone run unverified pending manual checks",
+          "hrefs": [],
+          "titleCode": [
+            "tools/dashboard/",
+            "feature/004-dashboard-ux-refresh",
+            "c8605d7",
+            "npm test",
+            "npm run check:ui",
+            "mat-"
+          ],
+          "ref": "n/a (implements the dashboard change)",
+          "refCode": [],
+          "meta": "5. Implementation · claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents · 2026-11-28"
+        }
+      ]
+    }
+  ],
+  "historyCount": 12,
+  "history": [
+    "2026-11-28work item created with /spec; spec-v1 drafted; waiting for the requester's spec review.",
+    "2026-11-28spec-v1 approved (2c75bf00); spec review gate passed; implementation is next, on branch feature/004-dashboard-ux-refresh.",
+    "2026-11-28implementation started at the requester's request; branch feature/004-dashboard-ux-refresh created from main (75754d2).",
+    "2026-11-28dashboard refresh implemented in tools/dashboard/ (uncommitted); 125 tests and 32 browser checks pass; independent check found no defects, two manual checks remain; waiting for the requester.",
+    "2026-11-28records and implementation committed at the requester's request (ed46ac1, c8605d7); AC14 clean-tree check passed on a fresh clone; waiting for code review.",
+    "2026-11-28code review of c8605d7, round 1: approved (recorded with /gate in feedback/code-review-c8605d7.md); stage 7. Verification.",
+    "2026-11-28verification of c8605d7: 14 PASS, 2 PARTIAL, 0 FAIL; checker recommends approval; waiting for the requester's decision.",
+    "2026-11-28verification of c8605d7, round 1: changes requested (recorded with /gate in feedback/verification-c8605d7.md); stage 5. Implementation.",
+    "2026-11-28requester's feedback on spec-v1 saved in review-v1.md (make the dashboard look and work like their reference page); spec-v2 drafted; the spec-v1 approval does not carry over; waiting for the requester's spec review.",
+    "2026-11-28spec-v2 approved (20b77e09); spec review gate passed; implementation is next, on branch feature/004-dashboard-ux-refresh.",
+    "2026-11-28implementation of spec-v2 started at the requester's request, on feature/004-dashboard-ux-refresh from c8605d7.",
+    "2026-11-28spec-v2 implemented in tools/dashboard/ (uncommitted); 176 tests and 66 browser checks pass; independent check found no failed criterion, two manual checks remain; waiting for the requester."
+  ],
+  "cardOrder": [
+    "spec-review",
+    "code-review",
+    "verification",
+    "product-review",
+    "other-stages",
+    "history"
+  ]
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/work-items/004
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+
+== http://127.0.0.1:8765/view/001/idea.md  (DOM saved: 06-dom-view-001-idea-md.html, 5208 chars)
+{
+  "url": "/view/001/idea.md",
+  "documentTitle": "001/idea.md · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 2,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "file",
+  "breadcrumb": [
+    {
+      "text": "AI Software Factory",
+      "href": "/",
+      "current": null
+    },
+    {
+      "text": "001",
+      "href": "/work-items/001",
+      "current": null
+    },
+    {
+      "text": "idea.md",
+      "href": null,
+      "current": "page"
+    }
+  ],
+  "raw": {
+    "text": "Raw",
+    "href": "/files/001/idea.md"
+  },
+  "article": true,
+  "count_h1": 1,
+  "count_h2": 2,
+  "count_h3": 3,
+  "count_h4": 0,
+  "count_table": 0,
+  "count_thead": 0,
+  "count_th": 0,
+  "count_td": 0,
+  "count_code": 3,
+  "count_pre": 0,
+  "count_blockquote": 1,
+  "count_a": 1,
+  "count_img": 0,
+  "count_script": 0,
+  "firstHeading": "001 — Idea",
+  "headings": [
+    "H1#001--idea 001 — Idea",
+    "H2#original-request Original request",
+    "H2#triage Triage",
+    "H3#user-problem User problem",
+    "H3#smallest-demonstrable-outcome Smallest demonstrable outcome",
+    "H3#decisions-that-affect-this-outcome Decisions that affect this outcome"
+  ],
+  "textHasPipeDashes": false,
+  "textHasDoubleStar": false,
+  "firstTableBorder": null,
+  "codeFont": "ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+  "firstBlockquote": "As a requester, I want to turn a product idea or bug report into a specification I can review, correct, and approve before implementation.",
+  "textPre": false,
+  "alert": null
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/view/001/idea.md
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/files/001/idea.md
+
+== http://127.0.0.1:8765/view/002/status.md  (DOM saved: 06-dom-view-002-status-md.html, 16742 chars)
+{
+  "url": "/view/002/status.md",
+  "documentTitle": "002/status.md · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 87,
+  "hashDateMatchesOnMoreThanOneLine": [
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    },
+    {
+      "text": "2026-11-27",
+      "lines": 2,
+      "parent": "td."
+    }
+  ],
+  "page": "file",
+  "breadcrumb": [
+    {
+      "text": "AI Software Factory",
+      "href": "/",
+      "current": null
+    },
+    {
+      "text": "002",
+      "href": "/work-items/002",
+      "current": null
+    },
+    {
+      "text": "status.md",
+      "href": null,
+      "current": "page"
+    }
+  ],
+  "raw": {
+    "text": "Raw",
+    "href": "/files/002/status.md"
+  },
+  "article": true,
+  "count_h1": 1,
+  "count_h2": 3,
+  "count_h3": 1,
+  "count_h4": 0,
+  "count_table": 2,
+  "count_thead": 2,
+  "count_th": 7,
+  "count_td": 100,
+  "count_code": 99,
+  "count_pre": 0,
+  "count_blockquote": 0,
+  "count_a": 26,
+  "count_img": 0,
+  "count_script": 0,
+  "firstHeading": "002 — Status",
+  "headings": [
+    "H1#002--status 002 — Status",
+    "H2#approval Approval",
+    "H2#evidence Evidence",
+    "H3#developer-smoke-run-implementation-stage-not-verification Developer smoke run (implementation stage, not verification)",
+    "H2#history History"
+  ],
+  "textHasPipeDashes": false,
+  "textHasDoubleStar": false,
+  "firstTableBorder": "1px solid",
+  "codeFont": "ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+  "firstBlockquote": null,
+  "textPre": false,
+  "alert": null
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/view/002/status.md
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/files/002/status.md
+
+== http://127.0.0.1:8765/view/002/verification/round-2/report.md  (DOM saved: 06-dom-view-002-verification-round-2-report-md.html, 23195 chars)
+{
+  "url": "/view/002/verification/round-2/report.md",
+  "documentTitle": "002/verification/round-2/report.md · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 23,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "file",
+  "breadcrumb": [
+    {
+      "text": "AI Software Factory",
+      "href": "/",
+      "current": null
+    },
+    {
+      "text": "002",
+      "href": "/work-items/002",
+      "current": null
+    },
+    {
+      "text": "verification/round-2/report.md",
+      "href": null,
+      "current": "page"
+    }
+  ],
+  "raw": {
+    "text": "Raw",
+    "href": "/files/002/verification/round-2/report.md"
+  },
+  "article": true,
+  "count_h1": 1,
+  "count_h2": 8,
+  "count_h3": 0,
+  "count_h4": 0,
+  "count_table": 3,
+  "count_thead": 3,
+  "count_th": 11,
+  "count_td": 60,
+  "count_code": 118,
+  "count_pre": 0,
+  "count_blockquote": 1,
+  "count_a": 0,
+  "count_img": 0,
+  "count_script": 0,
+  "firstHeading": "Work item 002: Verification report, round 2",
+  "headings": [
+    "H1#work-item-002-verification-report-round-2 Work item 002: Verification report, round 2",
+    "H2#1-integrity 1. Integrity",
+    "H2#2-regression-scope 2. Regression scope",
+    "H2#3-defect-2 3. Defect 2",
+    "H2#4-checklist-gaps-round-1-section-3-against-testssmokegatereadmemd-at-b1b5c98 4. Checklist gaps (round-1 section 3) against tests/smoke/gate/README.md at b1b5c98",
+    "H2#5-acceptance-criteria 5. Acceptance criteria",
+    "H2#6-new-defects-and-risks 6. New defects and risks",
+    "H2#7-limitations 7. Limitations",
+    "H2#8-overall 8. Overall"
+  ],
+  "textHasPipeDashes": false,
+  "textHasDoubleStar": false,
+  "firstTableBorder": "1px solid",
+  "codeFont": "ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+  "firstBlockquote": "Written by the independent checker subagent. The orchestrating session saves it as-is, because the harness doesn't let subagents write files.",
+  "textPre": false,
+  "alert": null
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/view/002/verification/round-2/report.md
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/files/002/verification/round-2/report.md
+
+== http://127.0.0.1:8765/view/003/verification/run-A/02-test.log  (DOM saved: 06-dom-view-003-verification-run-A-02-test-log.html, 8514 chars)
+{
+  "url": "/view/003/verification/run-A/02-test.log",
+  "documentTitle": "003/verification/run-A/02-test.log · AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 2,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "file",
+  "breadcrumb": [
+    {
+      "text": "AI Software Factory",
+      "href": "/",
+      "current": null
+    },
+    {
+      "text": "003",
+      "href": "/work-items/003",
+      "current": null
+    },
+    {
+      "text": "verification/run-A/02-test.log",
+      "href": null,
+      "current": "page"
+    }
+  ],
+  "raw": {
+    "text": "Raw",
+    "href": "/files/003/verification/run-A/02-test.log"
+  },
+  "article": false,
+  "textPre": true,
+  "preFont": "ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+  "preChildElements": 0,
+  "alert": null,
+  "preVsDisk": {
+    "diskBytes": 6615,
+    "diskHasCRLF": true,
+    "preLength": 6369,
+    "equalAfterNormalising": true,
+    "equalRaw": true,
+    "equalIgnoringOneTrailingNewline": true
+  },
+  "preTextFirst200": "$ cd C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo && npm test --prefix tools/dashboard\r\n\r\n> dashboard@0.0.0 test\r\n> node --"
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/view/003/verification/run-A/02-test.log
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/files/003/verification/run-A/02-test.log
+chrome PID 11456 still running after Browser.close: false

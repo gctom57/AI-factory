@@ -1,0 +1,87 @@
+
+> dashboard@0.0.0 check:ui
+> npm run build && node --disable-warning=ExperimentalWarning scripts/check-ui.ts
+
+
+> dashboard@0.0.0 build
+> ng build && tsc -p tsconfig.server.json
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-DYUWPLEL.js    | main          | 391.50 kB |               115.93 kB
+styles-G2DRDK7Y.css | styles        |  13.57 kB |                 2.96 kB
+
+                    | Initial total | 405.07 kB |               118.89 kB
+
+Application bundle generation complete. [2.935 seconds] - 2026-11-28T16:37:25.443Z
+
+Output location: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-004-v2\repo\tools\dashboard\dist\dashboard
+
+PASS AC12 axe WCAG 2.2 AA / (light)
+PASS AC12 axe WCAG 2.2 AA /?stage=shipped (light)
+PASS AC12 axe WCAG 2.2 AA /work-items/002 (light)
+PASS AC12 axe WCAG 2.2 AA /view/002/verification/round-2/report.md (light)
+PASS AC12 axe WCAG 2.2 AA / (dark)
+PASS AC12 axe WCAG 2.2 AA /?stage=shipped (dark)
+PASS AC12 axe WCAG 2.2 AA /work-items/002 (dark)
+PASS AC12 axe WCAG 2.2 AA /view/002/verification/round-2/report.md (dark)
+PASS AC12 Tab reaches every link and button with a visible outline /
+PASS AC12 Tab reaches every link and button with a visible outline /work-items/002
+PASS AC12 Tab reaches every link and button with a visible outline /view/002/verification/round-2/report.md
+PASS AC12 stage and who buttons expose aria-pressed on /
+PASS AC15 no MAT- elements on /
+PASS AC15 no MAT- elements on /?stage=shipped
+PASS AC15 no MAT- elements on /work-items/002
+PASS AC15 no MAT- elements on /view/002/verification/round-2/report.md
+PASS AC15 package.json and package-lock.json list no Angular Material or CDK
+PASS AC10 dark background and light text /
+PASS AC10 dark background and light text /work-items/002
+PASS AC10 dark background and light text /view/002/verification/round-2/report.md
+PASS AC10 five gate statuses distinguishable by shape in dark mode (order /)
+PASS AC10 you and claude markers differ in dark mode (order /)
+PASS AC10 pressed and unpressed filter buttons differ in dark mode (order /)
+PASS AC11 no horizontal page scroll at 390px real /
+PASS AC11 no horizontal page scroll at 390px real /work-items/002
+PASS AC11 no horizontal page scroll at 390px real /view/002/status.md
+PASS AC11 no horizontal page scroll at 390px fixture /
+PASS AC11 rows are cards and stage strip wraps to two lines at 390px (real /)
+PASS AC11 rows are table rows at 1366px (real /)
+FAIL AC9 hashes and dates not split at 1366px /: split across lines: npm start --prefix tools/dashboard
+PASS AC9 hashes and dates not split at 1366px /work-items/002
+PASS AC9 workflow revision shown as code without backticks on /work-items/002
+PASS AC9 long next step wraps without clipping at 1366px (fixture / 907)
+PASS AC9 long next step wraps without clipping at 390px (fixture / 907)
+PASS AC7 gate column headings on real /
+PASS AC7 002 all passed and 001 spec passed, others not recorded, as links (real /)
+PASS AC7 not-started marks are plain spans (real /)
+PASS AC7 gate status shapes differ in light mode (real /)
+PASS AC7 in-progress, failed and not-started cells (order /)
+PASS AC8 every row links All evidence to its evidence page (real /)
+PASS AC8 clicking 002 verification status opens its card at the top, highlighted (real /)
+PASS AC17 stage strip labels and counts (real /)
+PASS AC17 "on you" counts per station (order /)
+PASS AC18 shipped filter toggles on and off (real /)
+PASS AC18 shipped plus waiting-on-you shows the empty note, Clear filters resets (real /)
+PASS AC18 filter survives a reload (real /?stage=shipped)
+PASS AC18 browser Back restores the previous filter (real /)
+PASS AC18 With Claude filter lists only 907 (fixture /)
+PASS AC19 actor markers and next steps (order / and fixture /)
+PASS AC19 shipped 001 shows only its shipped date (real /)
+PASS AC20 waits and late colouring (order /)
+PASS AC21 header and links of /work-items/002 (real)
+PASS AC21 gate cards of /work-items/002 (real)
+PASS AC21 verification card entries of /work-items/002 (real)
+PASS AC21 other stages and history of /work-items/002 (real)
+PASS AC21 code review card of /work-items/001 is Not recorded with 2 evidence entries (real)
+PASS AC22 urgency order and summary sentence (order /)
+PASS AC2 001 evidence links idea.md#triage to /view
+PASS AC2 /view/001/idea.md#triage opens with Triage at the top
+PASS AC1 report.md rendered as HTML
+PASS AC3 clicking a link in status.md opens the report in /view
+PASS AC3 link outside docs/work-items shows as plain text (fixture)
+PASS AC4 Raw link returns the same bytes as the file on disk
+PASS AC5 unsafe.md shows script and img as text (fixture)
+PASS AC6 run-A/02-test.log shown unchanged in pre.text-file
+PASS AC13 requests go only to 127.0.0.1 and no font files are fetched
+65 passed, 1 failed

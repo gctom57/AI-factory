@@ -1,0 +1,232 @@
+<html lang="en" data-beasties-container=""><head>
+  <meta charset="utf-8">
+  <title>002/status.md · AI Software Factory</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>:root{color-scheme:light dark;--sf-paper:light-dark(#f8f8f6, #191918);--sf-panel:light-dark(#ffffff, #222221);--sf-ink:light-dark(#1d1d1b, #ededeb);--sf-muted:light-dark(#5c5b57, #a9a8a3);--sf-line:light-dark(#dddbd5, #3b3b38);--sf-ok:light-dark(#1f7a3d, #4fbf75);--sf-bad:light-dark(#b42318, #ff8a80);--sf-warn:light-dark(#8f5300, #f0b44c);--sf-small:.8125rem;--sf-body:.9375rem;--sf-title:2rem;--sf-heading:1.125rem;--sf-medium:600;--sf-r:8px;--sf-pad-lg:20px;--sf-serif:ui-serif, Georgia, Cambria, "Times New Roman", serif;--sf-sans:system-ui, "Segoe UI", Roboto, sans-serif;--sf-mono:ui-monospace, "Cascadia Mono", Consolas, monospace}body{margin:0;background:var(--sf-paper);color:var(--sf-ink);font:var(--sf-body)/1.45 var(--sf-sans)}</style><link rel="stylesheet" href="styles-G2DRDK7Y.css" media="all"><noscript><link rel="stylesheet" href="styles-G2DRDK7Y.css"></noscript></head>
+<body>
+  <app-root ng-version="22.3.0"><main class="sf"><router-outlet></router-outlet><app-file-view-page><div class="page sf-view" data-ready=""><div class="view-header"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a routerlink="/" href="/">AI Software Factory</a></li><li><a href="/work-items/002">002</a></li><!----><li aria-current="page"><span class="file-path">status.md</span></li></ol></nav><a class="raw-link" href="/files/002/status.md">Raw</a></div><!----><!----><article class="markdown-body"><h1 id="002--status">002 — Status</h1>
+<ul>
+<li><strong>Title:</strong> Gate feedback recorded on the work item, linked to commits</li>
+<li><strong>Current stage:</strong> 10. Monitor</li>
+<li><strong>Next actor:</strong> requester. Use <code>/gate</code> at real code-review, verification and product-review gates. If a problem shows up, report it, and it becomes a new work item that links back to 002. Watch especially for the known minor issues below.</li>
+<li><strong>Shipped:</strong> annotated tag <code>gate-v0.1.0</code> on <code>b1b5c98</code>, created 2026-11-27 and approved by the requester (tag name <code>gate-v0.1.0</code>, merge by merge commit). <code>feature/002-gate-feedback</code> was merged into <code>main</code> with <code>--no-ff</code>. Nothing has been pushed; there is no remote.</li>
+<li><strong>Product review:</strong> <code>b1b5c98</code> accepted by the requester on 2026-11-27 (<code>/gate 002 product-review b1b5c98 approve</code>). The prepared projects at <code>H:\dev\gate-product-review-002\</code> were unchanged when checked before shipping (no feedback files, no new commits), so no product-review outputs were saved.</li>
+<li><strong>Known minor issues going in:</strong> no check that the gate matches the current stage; a failed write leaves a feedback file not linked from <code>status.md</code>, and a retry adds a duplicate round; harmless edit failures also stop the recording; smoke test 5 has one wrong bullet; the usage text shows <code>NNN</code>; a 7-character hash-prefix clash blocks recording. See <a href="/view/002/verification/report.md">verification/report.md</a> section 4 and <a href="/view/002/verification/round-2/report.md">verification/round-2/report.md</a> section 6.</li>
+<li><strong>Product review setup:</strong> skill extracted with <code>git archive b1b5c98</code> into <code>project-git/</code> (Git, commits C1 <code>b57892b</code> and C2 <code>f51a780</code>) and <code>project-nogit/</code> (not a Git repository). Blob IDs match <code>b1b5c98</code> (SKILL.md <code>7296aa57</code>, template <code>3a3000af</code>, fixture <code>718f88b7</code>). <code>CHECKLIST.md</code> is <code>tests/smoke/gate/README.md</code> at <code>b1b5c98</code> (<code>bf868f6c</code>). The README there lists the known issues from verification round 2.</li>
+<li><strong>Branch:</strong> <code>feature/002-gate-feedback</code> (from <code>main</code> at <code>a903101</code>, which holds the approved spec)</li>
+<li><strong>Candidate for code review:</strong> the commit on <code>feature/002-gate-feedback</code> with subject "Work item 002: implement /gate". It adds <code>.claude/skills/gate/SKILL.md</code>, <code>.claude/skills/gate/templates/feedback.md</code>, <code>tests/smoke/gate/README.md</code>, <code>tests/smoke/gate/fixture/docs/work-items/001/status.md</code></li>
+<li><strong>Fix candidate (after verification of <code>74c272b</code>):</strong> the commit on <code>feature/002-gate-feedback</code> with subject "Work item 002: fix verification defect 2 and checklist gaps". It changes <code>.claude/skills/gate/SKILL.md</code> (new section 5 step 3 and rule: no <code>git checkout</code>/<code>restore</code>/<code>reset</code>/<code>stash</code>/<code>clean</code> on work-item files; on a failed write, stop and report) and <code>tests/smoke/gate/README.md</code> (distinct report contents with a full-hash match, branch and tag checks, product-review changes-requested run, missing refusals, smoke tests 5 and 6).</li>
+<li><strong>Latest revision:</strong> <a href="/view/002/spec-v3.md">spec-v3.md</a></li>
+<li><strong>Approved revision:</strong> spec-v3, see Approval</li>
+</ul>
+<h2 id="approval">Approval</h2>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved file</td>
+<td><code>docs/work-items/002/spec-v3.md</code></td>
+</tr>
+<tr>
+<td>Content hash (<code>git hash-object</code>)</td>
+<td><code>1f06d4a00316e8f38e41b09aa558c52f0483d317</code></td>
+</tr>
+<tr>
+<td>Date</td>
+<td>2026-11-27</td>
+</tr>
+<tr>
+<td>Approved by</td>
+<td>requester</td>
+</tr>
+<tr>
+<td>Requester's words (verbatim)</td>
+<td><code>/spec 002 approve v3</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The approval covers this exact content only. Any new revision returns the work item to stage 4 (spec review).
+This approval accepts the revision's proposed defaults, including the proposed answer to its 1 open question.</p>
+<h2 id="evidence">Evidence</h2>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Evidence</th>
+<th>Date</th>
+<th>Model</th>
+<th>Workflow revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Intake</td>
+<td><a href="/view/002/idea.md#original-request">idea.md</a></td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>2. Triage</td>
+<td><a href="/view/002/idea.md#triage">idea.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>3. Specification</td>
+<td><a href="/view/002/spec-v1.md">spec-v1.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>4. Spec review</td>
+<td><a href="/view/002/review-v1.md">review-v1.md</a>: changes requested, open questions 1 to 4 answered</td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>3. Specification</td>
+<td><a href="/view/002/spec-v2.md">spec-v2.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>4. Spec review</td>
+<td><a href="/view/002/review-v2.md">review-v2.md</a>: changes requested, three v2 defaults accepted or changed, one question asked</td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>3. Specification</td>
+<td><a href="/view/002/spec-v3.md">spec-v3.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>4. Spec review</td>
+<td>Approval of spec-v3 (see Approval)</td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>5. Implementation</td>
+<td>Commit "Work item 002: implement /gate" on <code>feature/002-gate-feedback</code>: <code>/gate</code> skill and smoke tests; developer smoke run (below)</td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>n/a (implements the workflow)</td>
+</tr>
+<tr>
+<td>6. Code review</td>
+<td><a href="/view/002/feedback/code-review-74c272b.md">feedback/code-review-74c272b.md</a>, round 1: commit <code>74c272b</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>74c272b</td>
+</tr>
+<tr>
+<td>7. Verification</td>
+<td><a href="/view/002/verification/report.md">verification/report.md</a>: 16 PASS, 2 PARTIAL (AC8 ambiguous hash not exercised; AC13 branch/tag not captured), 0 FAIL; runs <a href="/view/002/verification/run-A/replies.md">A</a> and <a href="/view/002/verification/run-B/replies.md">B</a> with a snapshot after every step; <a href="/view/002/verification/trace/answer.md">trace</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5 (executors, tracer and checker: separate fresh subagents)</td>
+<td>skill at <code>74c272b</code></td>
+</tr>
+<tr>
+<td>7. Verification</td>
+<td><a href="/view/002/feedback/verification-74c272b.md">feedback/verification-74c272b.md</a>, round 1: commit <code>74c272b</code>, changes requested</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>74c272b</td>
+</tr>
+<tr>
+<td>5. Implementation (fix)</td>
+<td>Commit "Work item 002: fix verification defect 2 and checklist gaps": fixes for verification defect 2 and the checklist gaps (feedback/verification-74c272b.md). Developer check of smoke test 5 (read-only <code>status.md</code>, one fresh subagent, scratch project, outputs not kept): reply began "Recording failed…", named the orphaned feedback file, <code>status.md</code> byte-for-byte unchanged with earlier uncommitted lines intact, nothing restored</td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>n/a (implements the workflow)</td>
+</tr>
+<tr>
+<td>6. Code review</td>
+<td><a href="/view/002/feedback/code-review-b1b5c98.md">feedback/code-review-b1b5c98.md</a>, round 1: commit <code>b1b5c98</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>b1b5c98</td>
+</tr>
+<tr>
+<td>7. Verification (round 2)</td>
+<td><a href="/view/002/verification/round-2/report.md">verification/round-2/report.md</a>: 17 PASS, 1 PARTIAL (AC8 ambiguous hash not exercised), 0 FAIL; defect 2 fixed; 5 of 6 checklist gaps closed; run <a href="/view/002/verification/round-2/run-C/replies.md">C</a> with a snapshot after every step</td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5 (executor and checker: separate fresh subagents)</td>
+<td>skill at <code>b1b5c98</code></td>
+</tr>
+<tr>
+<td>7. Verification</td>
+<td><a href="/view/002/feedback/verification-b1b5c98.md">feedback/verification-b1b5c98.md</a>, round 1: commit <code>b1b5c98</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>b1b5c98</td>
+</tr>
+<tr>
+<td>8. Product review</td>
+<td><a href="/view/002/feedback/product-review-b1b5c98.md">feedback/product-review-b1b5c98.md</a>, round 1: commit <code>b1b5c98</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>b1b5c98</td>
+</tr>
+<tr>
+<td>9. Ship</td>
+<td>Tag <code>gate-v0.1.0</code> → <code>b1b5c98</code>; <code>feature/002-gate-feedback</code> merged into <code>main</code> (<code>--no-ff</code>)</td>
+<td>2026-11-27</td>
+<td>n/a (requester approved)</td>
+<td>skill at <code>b1b5c98</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="developer-smoke-run-implementation-stage-not-verification">Developer smoke run (implementation stage, not verification)</h3>
+<p>One fresh subagent ran the 12 commands of <code>tests/smoke/gate/README.md</code> (smoke tests 1 to 3, and the product-review run of smoke test 4) by following the skill files. It worked in a scratch Git repository holding only the skill, the fixture and two commits. It was given the commands, not the expected results. Claude then inspected the files on disk. The outputs were in a temporary folder and are not kept.</p>
+<ul>
+<li><strong>Recorded correctly:</strong> both lines of a two-line feedback, kept verbatim with its Markdown; a second round appended to the same file, with round 1 unchanged; <code>approve, but rename the folder</code> recorded as changes requested, and <code>APPROVE</code> and <code>Approve</code> as approved; full 40-character hashes; both reports linked, with hashes matching <code>git hash-object</code>; <code>Report: unknown</code> when no report named the commit; stages 5, 7, 8 and 9 and their next actors; only additions to <code>status.md</code>, apart from the stage and next-actor lines; changes only under <code>docs/work-items/001/</code>, and no commit.</li>
+<li><strong>Refused, recording nothing:</strong> no commit (<code>Looks</code>), <code>added</code>, <code>1234567</code>, gate <code>review</code>, work item <code>009</code>.</li>
+<li><strong>Not exercised:</strong> an ambiguous short hash; the trace from a fresh session (AC5).</li>
+<li><strong>Fixed afterwards:</strong> the <code>(nothing)</code> placeholder referred to the fourth part instead of the third, and the reply had no fixed wording. Both were corrected in <code>SKILL.md</code>; the corrected file hasn't been re-run.</li>
+<li><strong>Observed, not changed:</strong> <code>/gate</code> doesn't check that the gate matches the current stage, or that a commit passed the earlier gates. A verification approval of one commit was recorded after the code-review approval of another. The spec doesn't ask for this check.</li>
+</ul>
+<h2 id="history">History</h2>
+<ul>
+<li>2026-11-27: work item created with <code>/spec</code>; spec-v1 drafted; waiting for the requester's spec review.</li>
+<li>2026-11-27: review-v1 received (answers to open questions 1 to 4, no approval); spec-v2 drafted; waiting for the requester's spec review.</li>
+<li>2026-11-27: review-v2 received (capitalization allowed, report rule and next-actor rule accepted, question about the commit-length rule; no approval); spec-v3 drafted with open question 5; waiting for the requester's spec review.</li>
+<li>2026-11-27: spec-v3 approved (<code>1f06d4a0</code>); spec review gate passed; implementation is next, on branch <code>feature/002-gate-feedback</code>.</li>
+<li>2026-11-27: approved spec committed on <code>main</code> (<code>a903101</code>); <code>/gate</code> implemented on <code>feature/002-gate-feedback</code> with smoke tests; developer smoke run done; waiting for code review.</li>
+<li>2026-11-27: code review of <code>74c272b</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/code-review-74c272b.md">feedback/code-review-74c272b.md</a>); stage 7. Verification.</li>
+<li>2026-11-27: verification of <code>74c272b</code>: 16 PASS, 2 PARTIAL, 0 FAIL; 5 minor defects or risks outside the criteria; waiting for the requester's decision.</li>
+<li>2026-11-27: verification of <code>74c272b</code>, round 1: changes requested (recorded with /gate in <a href="/view/002/feedback/verification-74c272b.md">feedback/verification-74c272b.md</a>); stage 5. Implementation.</li>
+<li>2026-11-27: verification evidence committed (<code>22bc2d9</code>); defect 2 and the checklist gaps fixed; developer check of the failed-write rule passed; waiting for code review of the fix.</li>
+<li>2026-11-27: code review of <code>b1b5c98</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/code-review-b1b5c98.md">feedback/code-review-b1b5c98.md</a>); stage 7. Verification.</li>
+<li>2026-11-27: verification round 2 of <code>b1b5c98</code>: 17 PASS, 1 PARTIAL, 0 FAIL; defect 2 fixed; 4 new minor issues; waiting for the requester's decision.</li>
+<li>2026-11-27: verification of <code>b1b5c98</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/verification-b1b5c98.md">feedback/verification-b1b5c98.md</a>); stage 8. Product review.</li>
+<li>2026-11-27: product review prepared at <code>H:\dev\gate-product-review-002\</code> for <code>b1b5c98</code>; waiting for the requester.</li>
+<li>2026-11-27: product review of <code>b1b5c98</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/product-review-b1b5c98.md">feedback/product-review-b1b5c98.md</a>); stage 9. Ship.</li>
+<li>2026-11-27: requester approved ship (tag <code>gate-v0.1.0</code>, merge commit); tagged <code>b1b5c98</code>; branch merged into <code>main</code>; monitoring started.</li>
+</ul>
+</article><!----><!----></div></app-file-view-page><!----></main></app-root>
+<script src="main-DYUWPLEL.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script>
+
+</body></html>

@@ -1,0 +1,186 @@
+chrome PID started by this script: 21580; profile: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-004-v2\chrome-prof\cdp-o8icgI
+browser: Chrome/158.0.8127.88
+
+== width 1366px (viewport 1366x1200): http://127.0.0.1:8765/ row 916
+{
+  "innerWidth": 1366,
+  "docScrollWidth": 1351,
+  "docClientWidth": 1351,
+  "rowDisplay": "table-row",
+  "cellDisplay": "table-cell",
+  "cellText": "Clauderegenerate the evidence index for the dashboard fixtures under docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt and compare it line by line with the previous index before draftingsince today",
+  "cellTextHasEllipsisChar": false,
+  "cell": {
+    "scrollWidth": 260,
+    "clientWidth": 260,
+    "scrollHeight": 283,
+    "clientHeight": 283,
+    "rect": {
+      "left": 477.6,
+      "right": 737.1,
+      "width": 259.5,
+      "height": 284.1
+    },
+    "overflowX": "visible",
+    "whiteSpace": "normal",
+    "textOverflow": "clip"
+  },
+  "innerSpan": {
+    "scrollWidth": 240,
+    "clientWidth": 240,
+    "rect": {
+      "left": 487.6,
+      "right": 727.1,
+      "width": 239.5,
+      "height": 261.1
+    },
+    "overflowX": "visible",
+    "textOverflow": "clip",
+    "whiteSpace": "normal"
+  },
+  "codes": [
+    {
+      "text": "docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt",
+      "rect": {
+        "left": 554.2,
+        "right": 720.3,
+        "width": 166.1,
+        "height": 103
+      },
+      "lineBoxes": 5,
+      "whiteSpace": "normal",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "textOverflow": "clip",
+      "overflowX": "visible",
+      "extendsPastCell": false
+    }
+  ],
+  "elementsWithTextOverflowEllipsis": [],
+  "elementsScrollClipped": []
+}
+viewport screenshot: 08-long-row-1366.png
+row screenshot: 08-long-row-1366-row.png (clip {"x":24,"y":1164.53125,"width":1303,"height":284.09375})
+
+== width 800px (viewport 800x1200): http://127.0.0.1:8765/ row 916
+{
+  "innerWidth": 800,
+  "docScrollWidth": 785,
+  "docClientWidth": 785,
+  "rowDisplay": "grid",
+  "cellDisplay": "block",
+  "cellText": "Clauderegenerate the evidence index for the dashboard fixtures under docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt and compare it line by line with the previous index before draftingsince today",
+  "cellTextHasEllipsisChar": false,
+  "cell": {
+    "scrollWidth": 334,
+    "clientWidth": 334,
+    "scrollHeight": 152,
+    "clientHeight": 152,
+    "rect": {
+      "left": 39,
+      "right": 372.5,
+      "width": 333.5,
+      "height": 152.3
+    },
+    "overflowX": "visible",
+    "whiteSpace": "normal",
+    "textOverflow": "clip"
+  },
+  "innerSpan": {
+    "scrollWidth": 334,
+    "clientWidth": 334,
+    "rect": {
+      "left": 39,
+      "right": 372.5,
+      "width": 333.5,
+      "height": 152.3
+    },
+    "overflowX": "visible",
+    "textOverflow": "clip",
+    "whiteSpace": "normal"
+  },
+  "codes": [
+    {
+      "text": "docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt",
+      "rect": {
+        "left": 105.6,
+        "right": 358.1,
+        "width": 252.5,
+        "height": 59.5
+      },
+      "lineBoxes": 3,
+      "whiteSpace": "normal",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "textOverflow": "clip",
+      "overflowX": "visible",
+      "extendsPastCell": false
+    }
+  ],
+  "elementsWithTextOverflowEllipsis": [],
+  "elementsScrollClipped": []
+}
+viewport screenshot: 08-long-row-800.png
+row screenshot: 08-long-row-800-row.png (clip {"x":24,"y":1425.28125,"width":363.5,"height":387.15625})
+
+== width 390px (viewport 390x1200): http://127.0.0.1:8765/ row 916
+{
+  "innerWidth": 390,
+  "docScrollWidth": 375,
+  "docClientWidth": 375,
+  "rowDisplay": "grid",
+  "cellDisplay": "block",
+  "cellText": "Clauderegenerate the evidence index for the dashboard fixtures under docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt and compare it line by line with the previous index before draftingsince today",
+  "cellTextHasEllipsisChar": false,
+  "cell": {
+    "scrollWidth": 321,
+    "clientWidth": 321,
+    "scrollHeight": 152,
+    "clientHeight": 152,
+    "rect": {
+      "left": 27,
+      "right": 348,
+      "width": 321,
+      "height": 152.3
+    },
+    "overflowX": "visible",
+    "whiteSpace": "normal",
+    "textOverflow": "clip"
+  },
+  "innerSpan": {
+    "scrollWidth": 321,
+    "clientWidth": 321,
+    "rect": {
+      "left": 27,
+      "right": 348,
+      "width": 321,
+      "height": 152.3
+    },
+    "overflowX": "visible",
+    "textOverflow": "clip",
+    "whiteSpace": "normal"
+  },
+  "codes": [
+    {
+      "text": "docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt",
+      "rect": {
+        "left": 93.6,
+        "right": 346.1,
+        "width": 252.5,
+        "height": 59.5
+      },
+      "lineBoxes": 3,
+      "whiteSpace": "normal",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "textOverflow": "clip",
+      "overflowX": "visible",
+      "extendsPastCell": false
+    }
+  ],
+  "elementsWithTextOverflowEllipsis": [],
+  "elementsScrollClipped": []
+}
+viewport screenshot: 08-long-row-390.png
+row screenshot: 08-long-row-390-row.png (clip {"x":12,"y":2555.078125,"width":351,"height":387.15625})
+chrome PID 21580 still running after Browser.close: false
