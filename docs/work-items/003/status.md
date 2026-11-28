@@ -1,8 +1,11 @@
 # 003 — Status
 
 - **Title:** Local work-item dashboard
-- **Current stage:** 9. Ship
-- **Next actor:** requester: approve the release of commit 9e5fa9a
+- **Current stage:** 10. Monitor
+- **Next actor:** requester. Use the dashboard with `npm start --prefix tools/dashboard`. If a problem shows up, report it, and it becomes a new work item that links back to 003. The known minor issues are listed below.
+- **Shipped:** annotated tag `dashboard-v0.1.0` on `9e5fa9a`, created 2026-11-28 after the requester approved the release ("approve the release"). The tag name and merge commit follow 002's release. `feature/003-work-item-dashboard` was merged into `main` with `--no-ff`. Nothing has been pushed; there is no remote.
+- **Known minor issues going in:** overview evidence cells are plain text when a work item's last evidence row has no link (001 and 002 today); raw backticks in the details page's *Workflow revision* column; wrapping in gate and date cells at narrow widths; npm warns during install that some install scripts (esbuild, lmdb, msgpackr-extract) aren't covered by `allowScripts`. See [verification/report.md](verification/report.md).
+- **Product review outcome:** the clone at `H:\dev\dashboard-product-review-003\repo\` was unchanged when checked before shipping (clean `git status`, still at `9e5fa9a`), so no product-review outputs were saved.
 - **Candidate for code review:** the commit on `feature/003-work-item-dashboard` with subject "Work item 003: implement local dashboard". It adds `tools/dashboard/` and the root `.gitignore`.
 - **Branch:** `feature/003-work-item-dashboard` (from `main` at `0e7575f`, which holds the approved spec)
 - **Implementation state:** `tools/dashboard/` (Angular 22.3 front end, Express 5.3 server in TypeScript, 85 tests) and the root `.gitignore`. Independent check against AC1–18: no defects; 14 PASS, 4 UNVERIFIED pending manual checks: the pages in a browser, including the back button (AC15); Ctrl+C stops the server (AC15); a run with the network off (AC12); a clean `git status` after install, start and stop once the lockfile is committed (AC11).
@@ -43,6 +46,7 @@ This approval accepts the revision's proposed defaults.
 | 7. Verification | [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md), round 1: commit `9e5fa9a`, changes requested | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 | 7. Verification | [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md), round 2: commit `9e5fa9a`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 | 8. Product review | [feedback/product-review-9e5fa9a.md](feedback/product-review-9e5fa9a.md), round 1: commit `9e5fa9a`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 9. Ship | Tag `dashboard-v0.1.0` → `9e5fa9a`; `feature/003-work-item-dashboard` merged into `main` (`--no-ff`) | 2026-11-28 | n/a (requester approved) | n/a (dashboard at `9e5fa9a`) |
 
 ## History
 
@@ -61,3 +65,4 @@ This approval accepts the revision's proposed defaults.
 - 2026-11-28: verification of `9e5fa9a`, round 2: approved (recorded with /gate in [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md)); stage 8. Product review.
 - 2026-11-28: product review prepared for `9e5fa9a` (checklist and clone at `H:\dev\dashboard-product-review-003\`); waiting for the requester.
 - 2026-11-28: product review of `9e5fa9a`, round 1: approved (recorded with /gate in [feedback/product-review-9e5fa9a.md](feedback/product-review-9e5fa9a.md)); stage 9. Ship.
+- 2026-11-28: requester approved the release ("approve the release"); tagged `9e5fa9a` as `dashboard-v0.1.0`; branch merged into `main`; monitoring started.
