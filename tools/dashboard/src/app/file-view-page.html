@@ -1,8 +1,8 @@
 @let s = state();
-<div class="page" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+<div class="page sf-view" [attr.data-ready]="s.kind === 'loading' ? null : ''">
   <div class="view-header">
     <nav aria-label="Breadcrumb"><ol class="breadcrumb">
-      <li><a routerLink="/">Work items</a></li>
+      <li><a routerLink="/">AI Software Factory</a></li>
       @if (workItemId(); as id) {<li><a [routerLink]="['/work-items', id]">{{ id }}</a></li>}
       <li aria-current="page"><span class="file-path">{{ displayPath() }}</span></li>
     </ol></nav>

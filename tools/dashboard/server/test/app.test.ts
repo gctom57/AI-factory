@@ -126,6 +126,21 @@ describe('dashboard app', () => {
     assert.match(body.readAt, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
   });
 
+  test('readAt uses the injected clock', async () => {
+    const dated = await startServer(
+      createApp({ workItemsDir, appDir, now: () => new Date(2026, 0, 5, 9, 7) }),
+      0,
+    );
+    try {
+      const datedPort = (dated.address() as AddressInfo).port;
+      const res = await rawRequest(datedPort, 'GET', '/api/work-items');
+      const body = JSON.parse(res.body.toString('utf8')) as { readAt: string };
+      assert.equal(body.readAt, '2026-01-05 09:07');
+    } finally {
+      await new Promise<void>((resolve) => dated.close(() => resolve()));
+    }
+  });
+
   test('API reads fresh data on every request', async () => {
     const statusPath = path.join(workItemsDir, '002', 'status.md');
     const original = await fsp.readFile(statusPath, 'utf8');

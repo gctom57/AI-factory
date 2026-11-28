@@ -2,8 +2,12 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type {
-  Cell, EvidenceRow, Gate, GateDecision, GateId, Outcome, Segment, WorkItem, WorkItemsResponse,
+  Cell, EvidenceRow, Gate, GateDecision, GateId, GateStatus, HistoryLine, Outcome, Segment, WorkItem, WorkItemsResponse,
 } from '../shared/api-types.ts';
+import {
+  actorOf, daysBetween, gateStatus, gateStatusText, localDate, nextStepText, shortDate, stageNumber,
+  stationLabelOf, stationOf, waitInfo,
+} from '../shared/derive.ts';
 
 const UNKNOWN = 'unknown';
 const DATE_RE = /\d{4}-\d{2}-\d{2}/;
@@ -13,6 +17,12 @@ const GATE_DEFS: Array<{ id: GateId; name: Gate['name']; number: number }> = [
   { id: 'verification', name: 'Verification', number: 7 },
   { id: 'product-review', name: 'Product review', number: 8 },
 ];
+/** A gate before its derived status fields are added. */
+type GateBase = Omit<Gate, 'status' | 'statusText'>;
+
+function gateNumberOf(id: GateId): number {
+  return GATE_DEFS.find((d) => d.id === id)?.number ?? -1;
+}
 
 function pad(n: number): string {
   return String(n).padStart(2, '0');
@@ -232,13 +242,23 @@ function parseStatusLines(lines: string[], workItemId: string) {
       }
     }
   }
-  return { title, stage, nextActor, approvals, evidence };
+  const history: HistoryLine[] = [];
+  for (const l of sectionLines(lines, 'History') ?? []) {
+    const m = /^\s*[-*]\s+(.*)$/.exec(l);
+    if (!m) continue;
+    const inner = m[1] ?? '';
+    const d = /^(\d{4}-\d{2}-\d{2}):\s*(.*)$/.exec(inner);
+    if (d) history.push({ date: d[1] ?? null, text: parseInline(d[2] ?? '', workItemId) });
+    else history.push({ date: null, text: parseInline(inner, workItemId) });
+  }
+  return { title, stage, nextActor, approvals, evidence, history };
 }
 
 export function parseStatus(text: string, workItemId: string): {
   title: string; stage: string; nextActor: string;
   approvals: Array<{ revision: number; date: string | null }>;
   evidence: EvidenceRow[] | null;
+  history: HistoryLine[];
 } {
   return parseStatusLines(splitLines(text), workItemId);
 }
@@ -247,9 +267,26 @@ function unknownItem(id: string, note: WorkItem['note']): WorkItem {
   return {
     id, title: UNKNOWN, stage: UNKNOWN, nextActor: UNKNOWN, nextActorShort: UNKNOWN,
     note, statusHref: null,
-    gates: GATE_DEFS.map((g) => ({ id: g.id, name: g.name, summary: { text: UNKNOWN, href: null }, decisions: [] })),
+    gates: GATE_DEFS.map((g) => ({
+      id: g.id, name: g.name, summary: { text: UNKNOWN, href: null }, decisions: [],
+      status: 'not-started' as GateStatus, statusText: gateStatusText(g.name, 'not-started', null),
+    })),
     evidence: { summary: { text: UNKNOWN, href: null }, rows: [] },
+    station: null, stationLabel: UNKNOWN, actor: 'other', nextStep: UNKNOWN,
+    wait: null, shipped: null, history: [],
   };
+}
+
+/** Adds the gate status and its accessible text, from the latest decision and the current stage. */
+function withStatus(g: GateBase, gateNumber: number, stageNo: number | null, rows: readonly EvidenceRow[]): Gate {
+  const latest = g.decisions.at(-1) ?? null;
+  const status = gateStatus({
+    gateStage: gateNumber,
+    currentStage: stageNo,
+    latestOutcome: latest ? latest.outcome : null,
+    hasEvidenceRows: rows.some((r) => stageNumber(r.stage) === gateNumber),
+  });
+  return { ...g, status, statusText: gateStatusText(g.name, status, latest ? latest.text : null) };
 }
 
 function decisionText(label: string, outcome: Outcome, date: string | null): string {
@@ -267,7 +304,7 @@ async function safeReaddir(dir: string): Promise<string[]> {
 async function buildSpecReviewGate(
   itemDir: string, id: string, statusHref: string,
   approvals: Array<{ revision: number; date: string | null }>,
-): Promise<Gate> {
+): Promise<GateBase> {
   const names = await safeReaddir(itemDir);
   let latest: number | null = null;
   const reviewKs: number[] = [];
@@ -321,7 +358,7 @@ async function buildSpecReviewGate(
   return { id: 'spec-review', name: 'Spec review', summary, decisions: plain };
 }
 
-async function buildItem(workItemsDir: string, id: string): Promise<WorkItem> {
+async function buildItem(workItemsDir: string, id: string, today: string): Promise<WorkItem> {
   const itemDir = path.join(workItemsDir, id);
   let raw: string;
   try {
@@ -358,8 +395,12 @@ async function buildItem(workItemsDir: string, id: string): Promise<WorkItem> {
   }
   const anyFeedback = byGate.size > 0;
   const stageNum = /^(\d+)\./.exec(p.stage);
+  const stageNo = stageNumber(p.stage);
 
-  const gates: Gate[] = [await buildSpecReviewGate(itemDir, id, statusHref, p.approvals)];
+  const gates: Gate[] = [withStatus(
+    await buildSpecReviewGate(itemDir, id, statusHref, p.approvals),
+    gateNumberOf('spec-review'), stageNo, rows,
+  )];
   for (const def of GATE_DEFS.slice(1)) {
     const files = byGate.get(def.id) ?? [];
     const keyed = files.map((f) => {
@@ -404,31 +445,64 @@ async function buildItem(workItemsDir: string, id: string): Promise<WorkItem> {
     } else {
       summary = { text: 'none', href: null };
     }
-    gates.push({ id: def.id, name: def.name, summary, decisions });
+    gates.push(withStatus({ id: def.id, name: def.name, summary, decisions }, def.number, stageNo, rows));
+  }
+
+  // station, actor and next step
+  const station = stationOf(p.stage);
+  const actor = actorOf(p.nextActor);
+  const nextActorShort = p.nextActor === UNKNOWN ? UNKNOWN : firstSentence(p.nextActor) || UNKNOWN;
+  const nextStep = p.nextActor === UNKNOWN ? UNKNOWN : nextStepText(nextActorShort, actor);
+
+  // last dated History line
+  let lastDate: string | null = null;
+  for (const h of p.history) if (h.date !== null) lastDate = h.date;
+
+  // shipped date: last Ship evidence row with a date, otherwise the last History date
+  let shipped: WorkItem['shipped'] = null;
+  if (station === 'shipped') {
+    let shipDate = lastDate;
+    for (const r of rows) {
+      if (stageNumber(r.stage) !== 9) continue;
+      const d = DATE_RE.exec(r.date);
+      if (d) shipDate = d[0];
+    }
+    shipped = { date: shipDate, label: shipDate !== null ? `Shipped ${shortDate(shipDate)}` : 'Shipped' };
+  }
+
+  // wait since the last dated History line, for open items only
+  let wait: WorkItem['wait'] = null;
+  if (station !== 'shipped' && lastDate !== null) {
+    const days = daysBetween(lastDate, today);
+    if (days !== null) wait = waitInfo(actor, days);
   }
 
   return {
     id, title: p.title, stage: p.stage, nextActor: p.nextActor,
-    nextActorShort: p.nextActor === UNKNOWN ? UNKNOWN : firstSentence(p.nextActor) || UNKNOWN,
+    nextActorShort,
     note: null, statusHref, gates,
     evidence: { summary: evSummary, rows },
+    station, stationLabel: station ? stationLabelOf(station) : p.stage,
+    actor, nextStep, wait, shipped, history: p.history,
   };
 }
 
-async function buildItemSafe(workItemsDir: string, id: string): Promise<WorkItem> {
+async function buildItemSafe(workItemsDir: string, id: string, today: string): Promise<WorkItem> {
   try {
-    return await buildItem(workItemsDir, id);
+    return await buildItem(workItemsDir, id, today);
   } catch {
     return unknownItem(id, 'status.md unreadable');
   }
 }
 
-export async function readWorkItem(workItemsDir: string, id: string): Promise<WorkItem> {
-  return buildItemSafe(workItemsDir, id);
+export async function readWorkItem(workItemsDir: string, id: string, now?: Date): Promise<WorkItem> {
+  return buildItemSafe(workItemsDir, id, localDate(now ?? new Date()));
 }
 
 export async function readWorkItems(workItemsDir: string, now?: Date): Promise<WorkItemsResponse> {
-  const readAt = formatReadAt(now ?? new Date());
+  const at = now ?? new Date();
+  const readAt = formatReadAt(at);
+  const today = localDate(at);
   let entries;
   try {
     entries = await readdir(workItemsDir, { withFileTypes: true });
@@ -437,6 +511,6 @@ export async function readWorkItems(workItemsDir: string, now?: Date): Promise<W
   }
   const ids = entries.filter((e) => e.isDirectory() && /^\d{3}$/.test(e.name)).map((e) => e.name).sort();
   const workItems: WorkItem[] = [];
-  for (const id of ids) workItems.push(await buildItemSafe(workItemsDir, id));
+  for (const id of ids) workItems.push(await buildItemSafe(workItemsDir, id, today));
   return { readAt, workItems };
 }

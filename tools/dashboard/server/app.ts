@@ -8,6 +8,7 @@ import { readWorkItems } from './work-items.ts';
 export interface AppOptions {
   workItemsDir: string;
   appDir: string;
+  now?: () => Date;
 }
 
 function isInside(root: string, candidate: string): boolean {
@@ -81,7 +82,7 @@ export function createApp(options: AppOptions): Express {
   });
 
   app.get('/api/work-items', async (_req: Request, res: Response) => {
-    const payload = await readWorkItems(workItemsDir);
+    const payload = await readWorkItems(workItemsDir, options.now?.());
     res.set('Cache-Control', 'no-store');
     res.json(payload);
   });

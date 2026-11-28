@@ -6,7 +6,6 @@ import { catchError, concat, map, of, switchMap } from 'rxjs';
 import { filesHref, isMarkdownPath, workItemIdOf } from '../../shared/links';
 import { renderMarkdown } from '../../shared/markdown';
 import { scrollToRouteFragmentWhenReady } from './fragment-scroll';
-import { HeaderState } from './header-state';
 import { WorkItemsService, describeError } from './work-items.service';
 
 type ViewState =
@@ -35,7 +34,6 @@ export class FileViewPage {
   });
 
   constructor() {
-    inject(HeaderState).readAt.set(null);
     this.route.url
       .pipe(
         map((u) => u.map((s) => s.path)),
@@ -61,7 +59,7 @@ export class FileViewPage {
       )
       .subscribe((s) => {
         this.state.set(s);
-        this.title.setTitle(`${s.segments.join('/')} · Work items`);
+        this.title.setTitle(`${s.segments.join('/')} · AI Software Factory`);
       });
     scrollToRouteFragmentWhenReady(() => this.state().kind !== 'loading');
   }

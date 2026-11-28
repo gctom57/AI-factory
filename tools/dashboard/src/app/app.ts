@@ -1,18 +1,15 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
-import { MatToolbarModule } from '@angular/material/toolbar';
+import { Router, RouterOutlet } from '@angular/router';
 import { isSpaHref } from '../../shared/links';
-import { HeaderState } from './header-state';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, MatToolbarModule],
+  imports: [RouterOutlet],
   selector: 'app-root',
   host: { '(click)': 'onClick($event)' },
-  template: `<header class="app-header"><mat-toolbar class="app-toolbar"><a class="brand" routerLink="/">Work items</a><span class="toolbar-spacer"></span>@if (readAt(); as r) {<span class="read-at">Read at <span class="nowrap">{{ r }}</span></span>}</mat-toolbar></header><main class="app-main"><router-outlet /></main>`,
+  template: `<main class="sf"><router-outlet /></main>`,
 })
 export class App {
   private readonly router = inject(Router);
-  protected readonly readAt = inject(HeaderState).readAt;
 
   /** Turns clean left-clicks on in-app links (including links inside innerHTML) into router navigations. */
   protected onClick(event: MouseEvent): void {
