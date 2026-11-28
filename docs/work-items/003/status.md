@@ -1,11 +1,12 @@
 # 003 — Status
 
 - **Title:** Local work-item dashboard
-- **Current stage:** 6. Code review
-- **Next actor:** requester: review the candidate commit, then record the decision with `/gate 003 code-review <commit> <feedback>`. The four manual checks below are still open.
+- **Current stage:** 9. Ship
+- **Next actor:** requester: approve the release of commit 9e5fa9a
 - **Candidate for code review:** the commit on `feature/003-work-item-dashboard` with subject "Work item 003: implement local dashboard". It adds `tools/dashboard/` and the root `.gitignore`.
 - **Branch:** `feature/003-work-item-dashboard` (from `main` at `0e7575f`, which holds the approved spec)
 - **Implementation state:** `tools/dashboard/` (Angular 22.3 front end, Express 5.3 server in TypeScript, 85 tests) and the root `.gitignore`. Independent check against AC1–18: no defects; 14 PASS, 4 UNVERIFIED pending manual checks: the pages in a browser, including the back button (AC15); Ctrl+C stops the server (AC15); a run with the network off (AC12); a clean `git status` after install, start and stop once the lockfile is committed (AC11).
+- **Product review setup:** `H:\dev\dashboard-product-review-003\CHECKLIST.md`. Parts A to C (pages, back button, Ctrl+C, offline) run in this repository, whose `tools/dashboard/` matches `9e5fa9a` (tree `bd70a64f`) and has dependencies installed. Part D (AC4, a scratch work item 004) runs in a clone at `H:\dev\dashboard-product-review-003\repo\`, detached at `9e5fa9a`, with `npm ci` and a build done; `git status` there is clean. Before handover, the API in this repository showed 003 at `8. Product review`, code review and verification `9e5fa9a` approved, and 003's evidence cell linked to `feedback/verification-9e5fa9a.md`.
 - **Latest revision:** [spec-v4.md](spec-v4.md)
 - **Approved revision:** spec-v4, see Approval
 
@@ -37,6 +38,11 @@ This approval accepts the revision's proposed defaults.
 | 3. Specification | [spec-v4.md](spec-v4.md) | 2026-11-27 | claude-opus-5-5 | 08db389 |
 | 4. Spec review | Approval of spec-v4 (see Approval) | 2026-11-27 | n/a (requester) | n/a |
 | 5. Implementation | `tools/dashboard/` in commit "Work item 003: implement local dashboard" on `feature/003-work-item-dashboard`: `npm test` 85/85 pass; build clean; `npm start` end-to-end run (API values for 001 to 003, `/files` bytes identical, traversal 404, POST 405, port-in-use message, `--port 9000`); independent check (separate verifier agent, read-only): no defects, AC11, AC12 and AC15 unverified pending manual checks | 2026-11-28 | claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents | n/a (implements the dashboard) |
+| 6. Code review | [feedback/code-review-9e5fa9a.md](feedback/code-review-9e5fa9a.md), round 1: commit `9e5fa9a`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 7. Verification | [verification/report.md](verification/report.md): 15 PASS, 3 PARTIAL (AC4 precondition not reproducible with current data; AC12 network blocked by proxy, not disconnected; AC15 Ctrl+C and back button not exercised), 0 FAIL; 4 low-severity observations; recommends approval. Run [A](verification/run-A/) in a fresh clone at the candidate, with headless-Chrome DOM and screenshots | 2026-11-28 | claude-opus-5-5 (executor and checker: separate fresh subagents) | n/a (candidate `9e5fa9a`) |
+| 7. Verification | [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md), round 1: commit `9e5fa9a`, changes requested | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 7. Verification | [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md), round 2: commit `9e5fa9a`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 8. Product review | [feedback/product-review-9e5fa9a.md](feedback/product-review-9e5fa9a.md), round 1: commit `9e5fa9a`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 
 ## History
 
@@ -49,3 +55,9 @@ This approval accepts the revision's proposed defaults.
 - 2026-11-28: implementation resumed at the requester's request.
 - 2026-11-28: dashboard implemented in `tools/dashboard/` (uncommitted); 85 tests pass; end-to-end run passed; independent check found no defects, four manual checks remain; waiting for the requester.
 - 2026-11-28: implementation committed at the requester's request ("Work item 003: implement local dashboard"); waiting for code review.
+- 2026-11-28: code review of `9e5fa9a`, round 1: approved (recorded with /gate in [feedback/code-review-9e5fa9a.md](feedback/code-review-9e5fa9a.md)); stage 7. Verification.
+- 2026-11-28: verification of `9e5fa9a`: 15 PASS, 3 PARTIAL, 0 FAIL; checker recommends approval; waiting for the requester's decision.
+- 2026-11-28: verification of `9e5fa9a`, round 1: changes requested (recorded with /gate in [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md)); stage 5. Implementation.
+- 2026-11-28: verification of `9e5fa9a`, round 2: approved (recorded with /gate in [feedback/verification-9e5fa9a.md](feedback/verification-9e5fa9a.md)); stage 8. Product review.
+- 2026-11-28: product review prepared for `9e5fa9a` (checklist and clone at `H:\dev\dashboard-product-review-003\`); waiting for the requester.
+- 2026-11-28: product review of `9e5fa9a`, round 1: approved (recorded with /gate in [feedback/product-review-9e5fa9a.md](feedback/product-review-9e5fa9a.md)); stage 9. Ship.

@@ -1,0 +1,46 @@
+# Step 3: start (outbound network blocked as far as possible)
+
+Command (run from R, in background, started 2026-11-28 08:09:39 +0100):
+  cd C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo
+  nohup env -u NO_PROXY -u no_proxy HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 http_proxy=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 npm_config_offline=true npm start --prefix tools/dashboard < /dev/null > 03-start.raw.log 2>&1 &
+  then polled the log once per second for 'Dashboard at', up to 180 s
+
+## Output (03-start.raw.log, last written 08:09:48.557 +0100)
+
+> dashboard@0.0.0 start
+> npm run build && node --disable-warning=ExperimentalWarning server/main.ts
+
+
+> dashboard@0.0.0 build
+> ng build && tsc -p tsconfig.server.json
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-S5H3SAWY.js    | main          | 242.15 kB |                65.87 kB
+styles-LVIHAROX.css | styles        | 686 bytes |               686 bytes
+
+                    | Initial total | 242.83 kB |                66.56 kB
+
+Application bundle generation complete. [2.827 seconds] - 2026-11-28T07:09:45.565Z
+
+Output location: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\repo\tools\dashboard\dist\dashboard
+
+Port 8765 is in use; try --port <another port>
+
+## Result
+- 'Dashboard at' did NOT appear within the 180 s poll window (polling ran 08:09:39 -> ~08:12:39).
+- The process printed 'Port 8765 is in use; try --port <another port>' about 9 s after start and exited.
+- Exit code of npm start: not captured (backgrounded with nohup; process had exited by the time it was checked). No node process from this run remained afterwards.
+- No prompt or question appeared in the log.
+
+## Pre-existing listener on 8765 (not started by this run)
+$ netstat -ano | grep -E "127\.0\.0\.1:8765 .*LISTENING"
+  TCP    127.0.0.1:8765         0.0.0.0:0              LISTENING       20176
+exit code: 0
+Process info for PID 20176 (from tasklist / Get-CimInstance Win32_Process, run at ~08:12):
+  image: node.exe, user DESKTOP-B735B3Q\gctom
+  CommandLine: node  --disable-warning=ExperimentalWarning server/main.ts
+  ParentProcessId: 14592
+  CreationDate: 28/11/2026 08:07:15 (before R/run-A were created at ~08:08)
+This process was NOT killed or contacted.

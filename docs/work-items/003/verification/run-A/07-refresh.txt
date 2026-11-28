@@ -1,0 +1,36 @@
+# Step 7: change and refresh
+
+$ cp R/docs/work-items/003/status.md O/07-status-backup.md
+exit code: 0
+
+Line endings in status.md: CRLF lines=51, total lines=51
+$ grep -n 'Current stage' R/docs/work-items/003/status.md
+4:- **Current stage:** 6. Code review
+
+$ curl --path-as-is -s http://127.0.0.1:8765/api/work-items  -> 003 (before)
+{"readAt":"2026-11-28 08:16","stage":"6. Code review"}
+exit code: 0
+
+$ node -e (replace the whole '- **Current stage:** ...' line, keeping each line's ending)
+replacements: 1
+exit code: 0
+$ grep -n 'Current stage' (after edit)
+4:- **Current stage:** 5. Implementation (not started)$
+Line endings after edit: CRLF lines=51, total lines=51
+$ git -C R diff --stat
+ docs/work-items/003/status.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ curl --path-as-is -s http://127.0.0.1:8765/api/work-items  -> 003 (after edit, no restart)
+{"readAt":"2026-11-28 08:16","stage":"5. Implementation (not started)"}
+exit code: 0
+
+$ cp O/07-status-backup.md R/docs/work-items/003/status.md
+exit code: 0
+$ git -C R status --porcelain
+exit code: 0
+
+Note: Git Bash grep strips the CR when printing, so the 'cat -A' view of line 4 above shows no ^M. The CRLF count (51/51) after the edit shows line 4 kept its CRLF. Byte check of the same transformation applied to a scratch copy of the backup:
+$ node -e (apply the same replace to O/07-status-backup.md in memory; print JSON of line 4 with its ending)
+"- **Current stage:** 5. Implementation (not started)\r\n"
+exit code: 0

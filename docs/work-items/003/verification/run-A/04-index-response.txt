@@ -1,0 +1,29 @@
+$ curl --path-as-is -s -i http://127.0.0.1:8765/
+HTTP/1.1 200 OK
+Cache-Control: no-cache
+Content-Type: text/html; charset=utf-8
+Content-Length: 833
+ETag: W/"341-CllV8opqBkgGJrETP7Pn7FJ/jTc"
+Date: Sat, 28 Nov 2026 07:14:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>Work-item dashboard</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:1rem 1.5rem;color:#1d1d1f}</style><link rel="stylesheet" href="styles-LVIHAROX.css" media="print" data-beasties-media="all"><noscript><link rel="stylesheet" href="styles-LVIHAROX.css"></noscript></head>
+<body>
+  <app-root></app-root>
+<script src="main-S5H3SAWY.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body>
+</html>
+
+exit code: 0
+
+Note: the 'exit code: 0' above is the exit code of an intervening 'echo', not of curl (recording mistake). Re-run to capture curl's exit code (headers only, body discarded):
+$ curl --path-as-is -s -i -o /dev/null http://127.0.0.1:8765/; echo $?
+exit code: 0

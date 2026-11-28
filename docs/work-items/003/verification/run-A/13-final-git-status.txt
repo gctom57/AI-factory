@@ -1,0 +1,8 @@
+$ git -C R status --porcelain
+exit code: 0
+
+$ git -C R status --porcelain --ignored | grep -E 'node_modules|dist|\.angular'
+!! tools/dashboard/.angular/
+!! tools/dashboard/dist/
+!! tools/dashboard/node_modules/
+exit code: 0

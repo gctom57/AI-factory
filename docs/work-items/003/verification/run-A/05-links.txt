@@ -1,0 +1,71 @@
+Command: node 05-links.mjs 04-api.json <R>/docs/work-items 05-links.txt (server http://127.0.0.1:8765)
+
+href | source | status | content-type | byte-identical to disk
+/files/001/status.md | 001 statusHref | 200 | text/plain; charset=utf-8 | yes
+/files/001/status.md | 001 gate spec-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/001/review-v1.md | 001 gate spec-review decisions[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/status.md | 001 gate spec-review decisions[1] | 200 | text/plain; charset=utf-8 | yes
+/files/001/status.md | 001 gate code-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/001/status.md | 001 gate verification summary | 200 | text/plain; charset=utf-8 | yes
+/files/001/status.md | 001 gate product-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/001/idea.md | 001 evidence.rows[0].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/idea.md | 001 evidence.rows[1].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/spec-v1.md | 001 evidence.rows[2].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/review-v1.md | 001 evidence.rows[3].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/spec-v2.md | 001 evidence.rows[4].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/verification/report.md | 001 evidence.rows[8].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/verification/round-2/report.md | 001 evidence.rows[11].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/001/product-review/README.md | 001 evidence.rows[12].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/status.md | 002 statusHref | 200 | text/plain; charset=utf-8 | yes
+/files/002/status.md | 002 gate spec-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/002/review-v1.md | 002 gate spec-review decisions[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/review-v2.md | 002 gate spec-review decisions[1] | 200 | text/plain; charset=utf-8 | yes
+/files/002/status.md | 002 gate spec-review decisions[2] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/code-review-b1b5c98.md | 002 gate code-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/code-review-74c272b.md | 002 gate code-review decisions[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/code-review-b1b5c98.md | 002 gate code-review decisions[1] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/verification-b1b5c98.md | 002 gate verification summary | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/verification-74c272b.md | 002 gate verification decisions[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/verification-b1b5c98.md | 002 gate verification decisions[1] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/product-review-b1b5c98.md | 002 gate product-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/product-review-b1b5c98.md | 002 gate product-review decisions[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/idea.md | 002 evidence.rows[0].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/idea.md | 002 evidence.rows[1].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/spec-v1.md | 002 evidence.rows[2].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/review-v1.md | 002 evidence.rows[3].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/spec-v2.md | 002 evidence.rows[4].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/review-v2.md | 002 evidence.rows[5].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/spec-v3.md | 002 evidence.rows[6].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/code-review-74c272b.md | 002 evidence.rows[9].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/verification/report.md | 002 evidence.rows[10].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/verification/run-A/replies.md | 002 evidence.rows[10].evidence[2] | 200 | text/plain; charset=utf-8 | yes
+/files/002/verification/run-B/replies.md | 002 evidence.rows[10].evidence[4] | 200 | text/plain; charset=utf-8 | yes
+/files/002/verification/trace/answer.md | 002 evidence.rows[10].evidence[6] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/verification-74c272b.md | 002 evidence.rows[11].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/code-review-b1b5c98.md | 002 evidence.rows[13].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/verification/round-2/report.md | 002 evidence.rows[14].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/verification/round-2/run-C/replies.md | 002 evidence.rows[14].evidence[2] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/verification-b1b5c98.md | 002 evidence.rows[15].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/002/feedback/product-review-b1b5c98.md | 002 evidence.rows[16].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/status.md | 003 statusHref | 200 | text/plain; charset=utf-8 | yes
+/files/003/status.md | 003 gate spec-review summary | 200 | text/plain; charset=utf-8 | yes
+/files/003/review-v1.md | 003 gate spec-review decisions[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/review-v2.md | 003 gate spec-review decisions[1] | 200 | text/plain; charset=utf-8 | yes
+/files/003/review-v3.md | 003 gate spec-review decisions[2] | 200 | text/plain; charset=utf-8 | yes
+/files/003/status.md | 003 gate spec-review decisions[3] | 200 | text/plain; charset=utf-8 | yes
+/files/003/idea.md | 003 evidence.rows[0].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/idea.md | 003 evidence.rows[1].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/spec-v1.md | 003 evidence.rows[2].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/review-v1.md | 003 evidence.rows[3].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/spec-v2.md | 003 evidence.rows[4].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/review-v2.md | 003 evidence.rows[5].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/spec-v3.md | 003 evidence.rows[6].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/review-v3.md | 003 evidence.rows[7].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+/files/003/spec-v4.md | 003 evidence.rows[8].evidence[0] | 200 | text/plain; charset=utf-8 | yes
+
+Total hrefs collected: 61
+Unique hrefs: 35
+HTTP 200: 61
+Non-200: 0
+Not byte-identical (incl. missing): 0
+exit 0
