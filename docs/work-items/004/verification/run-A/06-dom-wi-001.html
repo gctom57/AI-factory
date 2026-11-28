@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" data-beasties-container=""><head>
+  <meta charset="utf-8">
+  <title>001 · Work items</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>html{color-scheme:light dark;--mat-sys-background:light-dark(#faf9fd, #121316);--mat-sys-error:light-dark(#ba1a1a, #ffb4ab);--mat-sys-error-container:light-dark(#ffdad6, #93000a);--mat-sys-inverse-on-surface:light-dark(#f2f0f4, #2f3033);--mat-sys-inverse-primary:light-dark(#abc7ff, #005cbb);--mat-sys-inverse-surface:light-dark(#2f3033, #e3e2e6);--mat-sys-on-background:light-dark(#1a1b1f, #e3e2e6);--mat-sys-on-error:light-dark(#ffffff, #690005);--mat-sys-on-error-container:light-dark(#93000a, #ffdad6);--mat-sys-on-primary:light-dark(#ffffff, #002f65);--mat-sys-on-primary-container:light-dark(#00458f, #d7e3ff);--mat-sys-on-primary-fixed:light-dark(#001b3f, #001b3f);--mat-sys-on-primary-fixed-variant:light-dark(#00458f, #00458f);--mat-sys-on-secondary:light-dark(#ffffff, #283041);--mat-sys-on-secondary-container:light-dark(#3e4759, #dae2f9);--mat-sys-on-secondary-fixed:light-dark(#131c2b, #131c2b);--mat-sys-on-secondary-fixed-variant:light-dark(#3e4759, #3e4759);--mat-sys-on-surface:light-dark(#1a1b1f, #e3e2e6);--mat-sys-on-surface-variant:light-dark(#44474e, #e0e2ec);--mat-sys-on-tertiary:light-dark(#ffffff, #0001ac);--mat-sys-on-tertiary-container:light-dark(#0000ef, #e0e0ff);--mat-sys-on-tertiary-fixed:light-dark(#00006e, #00006e);--mat-sys-on-tertiary-fixed-variant:light-dark(#0000ef, #0000ef);--mat-sys-outline:light-dark(#74777f, #8e9099);--mat-sys-outline-variant:light-dark(#c4c6d0, #44474e);--mat-sys-primary:light-dark(#005cbb, #abc7ff);--mat-sys-primary-container:light-dark(#d7e3ff, #00458f);--mat-sys-primary-fixed:light-dark(#d7e3ff, #d7e3ff);--mat-sys-primary-fixed-dim:light-dark(#abc7ff, #abc7ff);--mat-sys-scrim:light-dark(#000000, #000000);--mat-sys-secondary:light-dark(#565e71, #bec6dc);--mat-sys-secondary-container:light-dark(#dae2f9, #3e4759);--mat-sys-secondary-fixed:light-dark(#dae2f9, #dae2f9);--mat-sys-secondary-fixed-dim:light-dark(#bec6dc, #bec6dc);--mat-sys-shadow:light-dark(#000000, #000000);--mat-sys-surface:light-dark(#faf9fd, #121316);--mat-sys-surface-bright:light-dark(#faf9fd, #38393c);--mat-sys-surface-container:light-dark(#efedf0, #1f2022);--mat-sys-surface-container-high:light-dark(#e9e7eb, #292a2c);--mat-sys-surface-container-highest:light-dark(#e3e2e6, #343537);--mat-sys-surface-container-low:light-dark(#f4f3f6, #1a1b1f);--mat-sys-surface-container-lowest:light-dark(#ffffff, #0d0e11);--mat-sys-surface-dim:light-dark(#dbd9dd, #121316);--mat-sys-surface-tint:light-dark(#005cbb, #abc7ff);--mat-sys-surface-variant:light-dark(#e0e2ec, #44474e);--mat-sys-tertiary:light-dark(#343dff, #bec2ff);--mat-sys-tertiary-container:light-dark(#e0e0ff, #0000ef);--mat-sys-tertiary-fixed:light-dark(#e0e0ff, #e0e0ff);--mat-sys-tertiary-fixed-dim:light-dark(#bec2ff, #bec2ff);--mat-sys-neutral-variant20:#2d3038;--mat-sys-neutral10:#1a1b1f;--mat-sys-level0:0px 0px 0px 0px rgba(0, 0, 0, .2), 0px 0px 0px 0px rgba(0, 0, 0, .14), 0px 0px 0px 0px rgba(0, 0, 0, .12);--mat-sys-level1:0px 2px 1px -1px rgba(0, 0, 0, .2), 0px 1px 1px 0px rgba(0, 0, 0, .14), 0px 1px 3px 0px rgba(0, 0, 0, .12);--mat-sys-level2:0px 3px 3px -2px rgba(0, 0, 0, .2), 0px 3px 4px 0px rgba(0, 0, 0, .14), 0px 1px 8px 0px rgba(0, 0, 0, .12);--mat-sys-level3:0px 3px 5px -1px rgba(0, 0, 0, .2), 0px 6px 10px 0px rgba(0, 0, 0, .14), 0px 1px 18px 0px rgba(0, 0, 0, .12);--mat-sys-level4:0px 5px 5px -3px rgba(0, 0, 0, .2), 0px 8px 10px 1px rgba(0, 0, 0, .14), 0px 3px 14px 2px rgba(0, 0, 0, .12);--mat-sys-level5:0px 7px 8px -4px rgba(0, 0, 0, .2), 0px 12px 17px 2px rgba(0, 0, 0, .14), 0px 5px 22px 4px rgba(0, 0, 0, .12);--mat-sys-body-large:400 1rem / 1.5rem system-ui, Segoe UI, sans-serif;--mat-sys-body-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-body-large-line-height:1.5rem;--mat-sys-body-large-size:1rem;--mat-sys-body-large-tracking:.031rem;--mat-sys-body-large-weight:400;--mat-sys-body-medium:400 .875rem / 1.25rem system-ui, Segoe UI, sans-serif;--mat-sys-body-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-body-medium-line-height:1.25rem;--mat-sys-body-medium-size:.875rem;--mat-sys-body-medium-tracking:.016rem;--mat-sys-body-medium-weight:400;--mat-sys-body-small:400 .75rem / 1rem system-ui, Segoe UI, sans-serif;--mat-sys-body-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-body-small-line-height:1rem;--mat-sys-body-small-size:.75rem;--mat-sys-body-small-tracking:.025rem;--mat-sys-body-small-weight:400;--mat-sys-display-large:400 3.562rem / 4rem system-ui, Segoe UI, sans-serif;--mat-sys-display-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-display-large-line-height:4rem;--mat-sys-display-large-size:3.562rem;--mat-sys-display-large-tracking:-.016rem;--mat-sys-display-large-weight:400;--mat-sys-display-medium:400 2.812rem / 3.25rem system-ui, Segoe UI, sans-serif;--mat-sys-display-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-display-medium-line-height:3.25rem;--mat-sys-display-medium-size:2.812rem;--mat-sys-display-medium-tracking:0;--mat-sys-display-medium-weight:400;--mat-sys-display-small:400 2.25rem / 2.75rem system-ui, Segoe UI, sans-serif;--mat-sys-display-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-display-small-line-height:2.75rem;--mat-sys-display-small-size:2.25rem;--mat-sys-display-small-tracking:0;--mat-sys-display-small-weight:400;--mat-sys-headline-large:400 2rem / 2.5rem system-ui, Segoe UI, sans-serif;--mat-sys-headline-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-headline-large-line-height:2.5rem;--mat-sys-headline-large-size:2rem;--mat-sys-headline-large-tracking:0;--mat-sys-headline-large-weight:400;--mat-sys-headline-medium:400 1.75rem / 2.25rem system-ui, Segoe UI, sans-serif;--mat-sys-headline-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-headline-medium-line-height:2.25rem;--mat-sys-headline-medium-size:1.75rem;--mat-sys-headline-medium-tracking:0;--mat-sys-headline-medium-weight:400;--mat-sys-headline-small:400 1.5rem / 2rem system-ui, Segoe UI, sans-serif;--mat-sys-headline-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-headline-small-line-height:2rem;--mat-sys-headline-small-size:1.5rem;--mat-sys-headline-small-tracking:0;--mat-sys-headline-small-weight:400;--mat-sys-label-large:500 .875rem / 1.25rem system-ui, Segoe UI, sans-serif;--mat-sys-label-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-label-large-line-height:1.25rem;--mat-sys-label-large-size:.875rem;--mat-sys-label-large-tracking:.006rem;--mat-sys-label-large-weight:500;--mat-sys-label-large-weight-prominent:700;--mat-sys-label-medium:500 .75rem / 1rem system-ui, Segoe UI, sans-serif;--mat-sys-label-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-label-medium-line-height:1rem;--mat-sys-label-medium-size:.75rem;--mat-sys-label-medium-tracking:.031rem;--mat-sys-label-medium-weight:500;--mat-sys-label-medium-weight-prominent:700;--mat-sys-label-small:500 .688rem / 1rem system-ui, Segoe UI, sans-serif;--mat-sys-label-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-label-small-line-height:1rem;--mat-sys-label-small-size:.688rem;--mat-sys-label-small-tracking:.031rem;--mat-sys-label-small-weight:500;--mat-sys-title-large:400 1.375rem / 1.75rem system-ui, Segoe UI, sans-serif;--mat-sys-title-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-title-large-line-height:1.75rem;--mat-sys-title-large-size:1.375rem;--mat-sys-title-large-tracking:0;--mat-sys-title-large-weight:400;--mat-sys-title-medium:500 1rem / 1.5rem system-ui, Segoe UI, sans-serif;--mat-sys-title-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-title-medium-line-height:1.5rem;--mat-sys-title-medium-size:1rem;--mat-sys-title-medium-tracking:.009rem;--mat-sys-title-medium-weight:500;--mat-sys-title-small:500 .875rem / 1.25rem system-ui, Segoe UI, sans-serif;--mat-sys-title-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-title-small-line-height:1.25rem;--mat-sys-title-small-size:.875rem;--mat-sys-title-small-tracking:.006rem;--mat-sys-title-small-weight:500;--mat-sys-corner-extra-large:28px;--mat-sys-corner-extra-large-top:28px 28px 0 0;--mat-sys-corner-extra-small:4px;--mat-sys-corner-extra-small-top:4px 4px 0 0;--mat-sys-corner-full:9999px;--mat-sys-corner-large:16px;--mat-sys-corner-large-end:0 16px 16px 0;--mat-sys-corner-large-start:16px 0 0 16px;--mat-sys-corner-large-top:16px 16px 0 0;--mat-sys-corner-medium:12px;--mat-sys-corner-none:0;--mat-sys-corner-small:8px;--mat-sys-dragged-state-layer-opacity:.16;--mat-sys-focus-state-layer-opacity:.12;--mat-sys-hover-state-layer-opacity:.08;--mat-sys-pressed-state-layer-opacity:.12;--mat-toolbar-container-background-color:var(--mat-sys-surface-container);--mat-toolbar-container-text-color:var(--mat-sys-on-surface)}body{margin:0;background:var(--mat-sys-surface);color:var(--mat-sys-on-surface);font:var(--mat-sys-body-medium)}</style><link rel="stylesheet" href="styles-3AN7ZIAV.css" media="all"><noscript><link rel="stylesheet" href="styles-3AN7ZIAV.css"></noscript><style>.mat-toolbar {
+  background: var(--mat-toolbar-container-background-color, var(--mat-sys-surface));
+  color: var(--mat-toolbar-container-text-color, var(--mat-sys-on-surface));
+}
+.mat-toolbar, .mat-toolbar h1, .mat-toolbar h2, .mat-toolbar h3, .mat-toolbar h4, .mat-toolbar h5, .mat-toolbar h6 {
+  font-family: var(--mat-toolbar-title-text-font, var(--mat-sys-title-large-font));
+  font-size: var(--mat-toolbar-title-text-size, var(--mat-sys-title-large-size));
+  line-height: var(--mat-toolbar-title-text-line-height, var(--mat-sys-title-large-line-height));
+  font-weight: var(--mat-toolbar-title-text-weight, var(--mat-sys-title-large-weight));
+  letter-spacing: var(--mat-toolbar-title-text-tracking, var(--mat-sys-title-large-tracking));
+  margin: 0;
+}
+@media (forced-colors: active) {
+  .mat-toolbar {
+    outline: solid 1px;
+  }
+}
+.mat-toolbar .mat-form-field-underline,
+.mat-toolbar .mat-form-field-ripple,
+.mat-toolbar .mat-focused .mat-form-field-ripple {
+  background-color: currentColor;
+}
+.mat-toolbar .mat-form-field-label,
+.mat-toolbar .mat-focused .mat-form-field-label,
+.mat-toolbar .mat-select-value,
+.mat-toolbar .mat-select-arrow,
+.mat-toolbar .mat-form-field.mat-focused .mat-select-arrow {
+  color: inherit;
+}
+.mat-toolbar .mat-input-element {
+  caret-color: currentColor;
+}
+.mat-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  --mat-button-text-label-text-color: var(--mat-toolbar-container-text-color, var(--mat-sys-on-surface));
+  --mat-button-outlined-label-text-color: var(--mat-toolbar-container-text-color, var(--mat-sys-on-surface));
+}
+
+.mat-toolbar-row, .mat-toolbar-single-row {
+  display: flex;
+  box-sizing: border-box;
+  padding: 0 16px;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+  height: var(--mat-toolbar-standard-height, 64px);
+}
+@media (max-width: 599px) {
+  .mat-toolbar-row, .mat-toolbar-single-row {
+    height: var(--mat-toolbar-mobile-height, 56px);
+  }
+}
+
+.mat-toolbar-multiple-rows {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  min-height: var(--mat-toolbar-standard-height, 64px);
+}
+@media (max-width: 599px) {
+  .mat-toolbar-multiple-rows {
+    min-height: var(--mat-toolbar-mobile-height, 56px);
+  }
+}
+</style><style>.mat-mdc-table-sticky {
+  position: sticky !important;
+}
+
+mat-table {
+  display: block;
+}
+
+mat-header-row {
+  min-height: var(--mat-table-header-container-height, 56px);
+}
+
+mat-row {
+  min-height: var(--mat-table-row-item-container-height, 52px);
+}
+
+mat-footer-row {
+  min-height: var(--mat-table-footer-container-height, 52px);
+}
+
+mat-row, mat-header-row, mat-footer-row {
+  display: flex;
+  border-width: 0;
+  border-bottom-width: 1px;
+  border-style: solid;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+mat-cell:first-of-type, mat-header-cell:first-of-type, mat-footer-cell:first-of-type {
+  padding-left: 24px;
+}
+[dir=rtl] mat-cell:first-of-type:not(:only-of-type), [dir=rtl] mat-header-cell:first-of-type:not(:only-of-type), [dir=rtl] mat-footer-cell:first-of-type:not(:only-of-type) {
+  padding-left: 0;
+  padding-right: 24px;
+}
+mat-cell:last-of-type, mat-header-cell:last-of-type, mat-footer-cell:last-of-type {
+  padding-right: 24px;
+}
+[dir=rtl] mat-cell:last-of-type:not(:only-of-type), [dir=rtl] mat-header-cell:last-of-type:not(:only-of-type), [dir=rtl] mat-footer-cell:last-of-type:not(:only-of-type) {
+  padding-right: 0;
+  padding-left: 24px;
+}
+
+mat-cell, mat-header-cell, mat-footer-cell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  word-wrap: break-word;
+  min-height: inherit;
+}
+
+.mat-mdc-table {
+  min-width: 100%;
+  border: 0;
+  border-spacing: 0;
+  table-layout: auto;
+  white-space: normal;
+  background-color: var(--mat-table-background-color, var(--mat-sys-surface));
+}
+
+.mat-table-fixed-layout {
+  table-layout: fixed;
+}
+
+.mdc-data-table__cell {
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+}
+
+.mdc-data-table__cell,
+.mdc-data-table__header-cell {
+  padding: 0 16px;
+}
+
+.mat-mdc-header-row {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  height: var(--mat-table-header-container-height, 56px);
+  color: var(--mat-table-header-headline-color, var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87)));
+  font-family: var(--mat-table-header-headline-font, var(--mat-sys-title-small-font, Roboto, sans-serif));
+  line-height: var(--mat-table-header-headline-line-height, var(--mat-sys-title-small-line-height));
+  font-size: var(--mat-table-header-headline-size, var(--mat-sys-title-small-size, 14px));
+  font-weight: var(--mat-table-header-headline-weight, var(--mat-sys-title-small-weight, 500));
+}
+
+.mat-mdc-row {
+  height: var(--mat-table-row-item-container-height, 52px);
+  color: var(--mat-table-row-item-label-text-color, var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87)));
+}
+
+.mat-mdc-row,
+.mdc-data-table__content {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--mat-table-row-item-label-text-font, var(--mat-sys-body-medium-font, Roboto, sans-serif));
+  line-height: var(--mat-table-row-item-label-text-line-height, var(--mat-sys-body-medium-line-height));
+  font-size: var(--mat-table-row-item-label-text-size, var(--mat-sys-body-medium-size, 14px));
+  font-weight: var(--mat-table-row-item-label-text-weight, var(--mat-sys-body-medium-weight));
+}
+
+.mat-mdc-footer-row {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  height: var(--mat-table-footer-container-height, 52px);
+  color: var(--mat-table-row-item-label-text-color, var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87)));
+  font-family: var(--mat-table-footer-supporting-text-font, var(--mat-sys-body-medium-font, Roboto, sans-serif));
+  line-height: var(--mat-table-footer-supporting-text-line-height, var(--mat-sys-body-medium-line-height));
+  font-size: var(--mat-table-footer-supporting-text-size, var(--mat-sys-body-medium-size, 14px));
+  font-weight: var(--mat-table-footer-supporting-text-weight, var(--mat-sys-body-medium-weight));
+  letter-spacing: var(--mat-table-footer-supporting-text-tracking, var(--mat-sys-body-medium-tracking));
+}
+
+.mat-mdc-header-cell {
+  border-bottom-color: var(--mat-table-row-item-outline-color, var(--mat-sys-outline, rgba(0, 0, 0, 0.12)));
+  border-bottom-width: var(--mat-table-row-item-outline-width, 1px);
+  border-bottom-style: solid;
+  letter-spacing: var(--mat-table-header-headline-tracking, var(--mat-sys-title-small-tracking));
+  font-weight: inherit;
+  line-height: inherit;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  outline: none;
+  text-align: start;
+}
+.mdc-data-table__row:last-child > .mat-mdc-header-cell {
+  border-bottom: none;
+}
+
+.mat-mdc-cell {
+  border-bottom-color: var(--mat-table-row-item-outline-color, var(--mat-sys-outline, rgba(0, 0, 0, 0.12)));
+  border-bottom-width: var(--mat-table-row-item-outline-width, 1px);
+  border-bottom-style: solid;
+  letter-spacing: var(--mat-table-row-item-label-text-tracking, var(--mat-sys-body-medium-tracking));
+  line-height: inherit;
+}
+.mdc-data-table__row:last-child > .mat-mdc-cell {
+  border-bottom: none;
+}
+
+.mat-mdc-footer-cell {
+  letter-spacing: var(--mat-table-row-item-label-text-tracking, var(--mat-sys-body-medium-tracking));
+}
+
+mat-row.mat-mdc-row,
+mat-header-row.mat-mdc-header-row,
+mat-footer-row.mat-mdc-footer-row {
+  border-bottom: none;
+}
+
+.mat-mdc-table tbody,
+.mat-mdc-table tfoot,
+.mat-mdc-table thead,
+.mat-mdc-cell,
+.mat-mdc-footer-cell,
+.mat-mdc-header-row,
+.mat-mdc-row,
+.mat-mdc-footer-row,
+.mat-mdc-table .mat-mdc-header-cell {
+  background: inherit;
+}
+
+.mat-mdc-table mat-header-row.mat-mdc-header-row,
+.mat-mdc-table mat-row.mat-mdc-row,
+.mat-mdc-table mat-footer-row.mat-mdc-footer-cell {
+  height: unset;
+}
+
+mat-header-cell.mat-mdc-header-cell,
+mat-cell.mat-mdc-cell,
+mat-footer-cell.mat-mdc-footer-cell {
+  align-self: stretch;
+}
+</style><style>.mat-mdc-chip-set {
+  display: flex;
+}
+.mat-mdc-chip-set:focus {
+  outline: none;
+}
+.mat-mdc-chip-set .mdc-evolution-chip-set__chips {
+  min-width: 100%;
+  margin-left: -8px;
+  margin-right: 0;
+}
+.mat-mdc-chip-set .mdc-evolution-chip {
+  margin: 8px 0 8px 8px;
+}
+[dir=rtl] .mat-mdc-chip-set .mdc-evolution-chip-set__chips {
+  margin-left: 0;
+  margin-right: -8px;
+}
+[dir=rtl] .mat-mdc-chip-set .mdc-evolution-chip {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+.mdc-evolution-chip-set__chips {
+  display: flex;
+  flex-flow: wrap;
+  min-width: 0;
+}
+
+.mat-mdc-chip-set-stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mat-mdc-chip-set-stacked .mat-mdc-chip {
+  width: 100%;
+}
+.mat-mdc-chip-set-stacked .mdc-evolution-chip__graphic {
+  flex-grow: 0;
+}
+.mat-mdc-chip-set-stacked .mdc-evolution-chip__action--primary {
+  flex-basis: 100%;
+  justify-content: start;
+}
+
+input.mat-mdc-chip-input {
+  flex: 1 0 150px;
+  margin-left: 8px;
+}
+[dir=rtl] input.mat-mdc-chip-input {
+  margin-left: 0;
+  margin-right: 8px;
+}
+.mat-mdc-form-field:not(.mat-form-field-hide-placeholder) input.mat-mdc-chip-input::placeholder {
+  opacity: 1;
+}
+.mat-mdc-form-field:not(.mat-form-field-hide-placeholder) input.mat-mdc-chip-input::-moz-placeholder {
+  opacity: 1;
+}
+.mat-mdc-form-field:not(.mat-form-field-hide-placeholder) input.mat-mdc-chip-input::-webkit-input-placeholder {
+  opacity: 1;
+}
+.mat-mdc-form-field:not(.mat-form-field-hide-placeholder) input.mat-mdc-chip-input:-ms-input-placeholder {
+  opacity: 1;
+}
+.mat-mdc-chip-set + input.mat-mdc-chip-input {
+  margin-left: 0;
+  margin-right: 0;
+}
+</style><style>.mdc-evolution-chip,
+.mdc-evolution-chip__cell,
+.mdc-evolution-chip__action {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mdc-evolution-chip {
+  position: relative;
+  max-width: 100%;
+}
+
+.mat-mdc-chip-touch-target {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 48px;
+  transform: translateY(-50%);
+  display: var(--mat-chip-touch-target-display, block);
+  pointer-events: auto;
+}
+
+.mdc-evolution-chip__cell,
+.mdc-evolution-chip__action {
+  height: 100%;
+}
+
+.mdc-evolution-chip__cell--primary {
+  flex-basis: 100%;
+  overflow-x: hidden;
+}
+
+.mdc-evolution-chip__cell--trailing {
+  flex: 1 0 auto;
+}
+
+.mdc-evolution-chip__action {
+  align-items: center;
+  background: none;
+  border: none;
+  box-sizing: content-box;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  outline: none;
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.mdc-evolution-chip__action--presentational {
+  cursor: auto;
+}
+
+.mdc-evolution-chip--disabled,
+.mdc-evolution-chip__action:disabled {
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .mdc-evolution-chip--disabled,
+  .mdc-evolution-chip__action:disabled {
+    forced-color-adjust: none;
+  }
+}
+
+.mdc-evolution-chip__action--primary {
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: inherit;
+  overflow-x: hidden;
+}
+.mat-mdc-standard-chip .mdc-evolution-chip__action--primary::before {
+  border-width: var(--mat-chip-outline-width, 1px);
+  border-radius: var(--mat-chip-container-shape-radius, 8px);
+  box-sizing: border-box;
+  content: "";
+  height: 100%;
+  left: 0;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+  border-style: solid;
+}
+.mat-mdc-standard-chip .mdc-evolution-chip__action--primary {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 12px;
+}
+[dir=rtl] .mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__action--primary {
+  padding-left: 12px;
+  padding-right: 0;
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before {
+  border-color: var(--mat-chip-outline-color, var(--mat-sys-outline));
+}
+.mdc-evolution-chip__action--primary:not(.mdc-evolution-chip__action--presentational):not(.mdc-ripple-upgraded):focus::before {
+  border-color: var(--mat-chip-focus-outline-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled .mdc-evolution-chip__action--primary::before {
+  border-color: var(--mat-chip-disabled-outline-color, color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--selected .mdc-evolution-chip__action--primary::before {
+  border-width: var(--mat-chip-flat-selected-outline-width, 0);
+}
+.mat-mdc-basic-chip .mdc-evolution-chip__action--primary {
+  font: inherit;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 12px;
+}
+[dir=rtl] .mat-mdc-standard-chip.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__action--primary {
+  padding-left: 12px;
+  padding-right: 0;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 12px;
+  padding-right: 0;
+}
+[dir=rtl] .mat-mdc-standard-chip.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 12px;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-leading-action.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 0;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 0;
+}
+[dir=rtl] .mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 0;
+}
+.mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 12px;
+}
+[dir=rtl] .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__action--primary {
+  padding-left: 12px;
+  padding-right: 0;
+}
+.mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 0;
+}
+[dir=rtl] .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--primary {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mdc-evolution-chip__action--secondary {
+  position: relative;
+  overflow: visible;
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--secondary {
+  color: var(--mat-chip-with-trailing-icon-trailing-icon-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled .mdc-evolution-chip__action--secondary {
+  color: var(--mat-chip-with-trailing-icon-disabled-trailing-icon-color, var(--mat-sys-on-surface));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--secondary, .mat-mdc-standard-chip.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__action--secondary {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--secondary, .mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__action--secondary {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--secondary, .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__action--secondary {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+[dir=rtl] .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__action--secondary, [dir=rtl] .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__action--secondary {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.mdc-evolution-chip__text-label {
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mat-mdc-standard-chip .mdc-evolution-chip__text-label {
+  font-family: var(--mat-chip-label-text-font, var(--mat-sys-label-large-font));
+  line-height: var(--mat-chip-label-text-line-height, var(--mat-sys-label-large-line-height));
+  font-size: var(--mat-chip-label-text-size, var(--mat-sys-label-large-size));
+  font-weight: var(--mat-chip-label-text-weight, var(--mat-sys-label-large-weight));
+  letter-spacing: var(--mat-chip-label-text-tracking, var(--mat-sys-label-large-tracking));
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: var(--mat-chip-label-text-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--selected:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: var(--mat-chip-selected-label-text-color, var(--mat-sys-on-secondary-container));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled .mdc-evolution-chip__text-label, .mat-mdc-standard-chip.mdc-evolution-chip--selected.mdc-evolution-chip--disabled .mdc-evolution-chip__text-label {
+  color: var(--mat-chip-disabled-label-text-color, color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent));
+}
+
+.mdc-evolution-chip__graphic {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  position: relative;
+  flex: 1 0 auto;
+}
+.mat-mdc-standard-chip .mdc-evolution-chip__graphic {
+  width: var(--mat-chip-with-avatar-avatar-size, 24px);
+  height: var(--mat-chip-with-avatar-avatar-size, 24px);
+  font-size: var(--mat-chip-with-avatar-avatar-size, 24px);
+}
+.mdc-evolution-chip--selecting .mdc-evolution-chip__graphic {
+  transition: width 150ms 0ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mdc-evolution-chip--selectable:not(.mdc-evolution-chip--selected):not(.mdc-evolution-chip--with-primary-icon) .mdc-evolution-chip__graphic {
+  width: 0;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__graphic {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__graphic {
+  padding-left: 4px;
+  padding-right: 8px;
+}
+[dir=rtl] .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic .mdc-evolution-chip__graphic {
+  padding-left: 8px;
+  padding-right: 4px;
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__graphic {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__graphic {
+  padding-left: 4px;
+  padding-right: 8px;
+}
+[dir=rtl] .mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-trailing-action .mdc-evolution-chip__graphic {
+  padding-left: 8px;
+  padding-right: 4px;
+}
+.mdc-evolution-chip--with-avatar.mdc-evolution-chip--with-primary-graphic.mdc-evolution-chip--with-leading-action .mdc-evolution-chip__graphic {
+  padding-left: 0;
+}
+
+.mdc-evolution-chip__checkmark {
+  position: absolute;
+  opacity: 0;
+  top: 50%;
+  left: 50%;
+  height: 20px;
+  width: 20px;
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__checkmark {
+  color: var(--mat-chip-with-icon-selected-icon-color, var(--mat-sys-on-secondary-container));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled .mdc-evolution-chip__checkmark {
+  color: var(--mat-chip-with-icon-disabled-icon-color, var(--mat-sys-on-surface));
+}
+.mdc-evolution-chip--selecting .mdc-evolution-chip__checkmark {
+  transition: transform 150ms 0ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate(-75%, -50%);
+}
+.mdc-evolution-chip--selected .mdc-evolution-chip__checkmark {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.mdc-evolution-chip__checkmark-svg {
+  display: block;
+}
+
+.mdc-evolution-chip__checkmark-path {
+  stroke-width: 2px;
+  stroke-dasharray: 29.7833385;
+  stroke-dashoffset: 29.7833385;
+  stroke: currentColor;
+}
+.mdc-evolution-chip--selecting .mdc-evolution-chip__checkmark-path {
+  transition: stroke-dashoffset 150ms 45ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mdc-evolution-chip--selected .mdc-evolution-chip__checkmark-path {
+  stroke-dashoffset: 0;
+}
+@media (forced-colors: active) {
+  .mdc-evolution-chip__checkmark-path {
+    stroke: CanvasText !important;
+  }
+}
+
+.mat-mdc-standard-chip .mdc-evolution-chip__icon--trailing {
+  height: 18px;
+  width: 18px;
+  font-size: 18px;
+}
+.mdc-evolution-chip--disabled .mdc-evolution-chip__icon--trailing.mat-mdc-chip-remove {
+  opacity: calc(var(--mat-chip-trailing-action-opacity, 1) * var(--mat-chip-with-trailing-icon-disabled-trailing-icon-opacity, 0.38));
+}
+.mdc-evolution-chip--disabled .mdc-evolution-chip__icon--trailing.mat-mdc-chip-remove:focus {
+  opacity: calc(var(--mat-chip-trailing-action-focus-opacity, 1) * var(--mat-chip-with-trailing-icon-disabled-trailing-icon-opacity, 0.38));
+}
+
+.mat-mdc-standard-chip {
+  border-radius: var(--mat-chip-container-shape-radius, 8px);
+  height: var(--mat-chip-container-height, 32px);
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
+  background-color: var(--mat-chip-elevated-container-color, transparent);
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled {
+  background-color: var(--mat-chip-elevated-disabled-container-color);
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--selected:not(.mdc-evolution-chip--disabled) {
+  background-color: var(--mat-chip-elevated-selected-container-color, var(--mat-sys-secondary-container));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--selected.mdc-evolution-chip--disabled {
+  background-color: var(--mat-chip-flat-disabled-selected-container-color, color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent));
+}
+@media (forced-colors: active) {
+  .mat-mdc-standard-chip {
+    outline: solid 1px;
+  }
+}
+
+.mat-mdc-standard-chip .mdc-evolution-chip__icon--primary {
+  width: var(--mat-chip-with-icon-icon-size, 18px);
+  height: var(--mat-chip-with-icon-icon-size, 18px);
+  font-size: var(--mat-chip-with-icon-icon-size, 18px);
+}
+.mdc-evolution-chip--selected .mdc-evolution-chip__icon--primary {
+  opacity: 0;
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__icon--primary {
+  color: var(--mat-chip-with-icon-icon-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled .mdc-evolution-chip__icon--primary {
+  color: var(--mat-chip-with-icon-disabled-icon-color, var(--mat-sys-on-surface));
+}
+
+.mat-mdc-chip-highlighted {
+  --mat-chip-with-icon-icon-color: var(--mat-chip-with-icon-selected-icon-color, var(--mat-sys-on-secondary-container));
+  --mat-chip-elevated-container-color: var(--mat-chip-elevated-selected-container-color, var(--mat-sys-secondary-container));
+  --mat-chip-label-text-color: var(--mat-chip-selected-label-text-color, var(--mat-sys-on-secondary-container));
+  --mat-chip-outline-width: var(--mat-chip-flat-selected-outline-width, 0);
+}
+
+.mat-mdc-chip-focus-overlay {
+  background: var(--mat-chip-focus-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-chip-selected .mat-mdc-chip-focus-overlay, .mat-mdc-chip-highlighted .mat-mdc-chip-focus-overlay {
+  background: var(--mat-chip-selected-focus-state-layer-color, var(--mat-sys-on-secondary-container));
+}
+.mat-mdc-chip:hover .mat-mdc-chip-focus-overlay {
+  background: var(--mat-chip-hover-state-layer-color, var(--mat-sys-on-surface-variant));
+  opacity: var(--mat-chip-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity));
+}
+.mat-mdc-chip-focus-overlay .mat-mdc-chip-selected:hover, .mat-mdc-chip-highlighted:hover .mat-mdc-chip-focus-overlay {
+  background: var(--mat-chip-selected-hover-state-layer-color, var(--mat-sys-on-secondary-container));
+  opacity: var(--mat-chip-selected-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity));
+}
+.mat-mdc-chip.cdk-focused .mat-mdc-chip-focus-overlay {
+  background: var(--mat-chip-focus-state-layer-color, var(--mat-sys-on-surface-variant));
+  opacity: var(--mat-chip-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+.mat-mdc-chip-selected.cdk-focused .mat-mdc-chip-focus-overlay, .mat-mdc-chip-highlighted.cdk-focused .mat-mdc-chip-focus-overlay {
+  background: var(--mat-chip-selected-focus-state-layer-color, var(--mat-sys-on-secondary-container));
+  opacity: var(--mat-chip-selected-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+
+.mdc-evolution-chip--disabled:not(.mdc-evolution-chip--selected) .mat-mdc-chip-avatar {
+  opacity: var(--mat-chip-with-avatar-disabled-avatar-opacity, 0.38);
+}
+
+.mdc-evolution-chip--disabled:not(.mdc-evolution-chip--selected) .mat-mdc-chip-leading-icon {
+  opacity: var(--mat-chip-with-icon-disabled-icon-opacity, 0.38);
+}
+
+.mdc-evolution-chip--disabled .mdc-evolution-chip__icon--trailing {
+  opacity: var(--mat-chip-with-trailing-icon-disabled-trailing-icon-opacity, 0.38);
+}
+
+.mdc-evolution-chip--disabled.mdc-evolution-chip--selected .mdc-evolution-chip__checkmark {
+  opacity: var(--mat-chip-with-icon-disabled-icon-opacity, 0.38);
+}
+
+.mat-mdc-standard-chip.mdc-evolution-chip--disabled {
+  opacity: var(--mat-chip-disabled-container-opacity, 1);
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--selected .mdc-evolution-chip__icon--trailing, .mat-mdc-standard-chip.mat-mdc-chip-highlighted .mdc-evolution-chip__icon--trailing {
+  color: var(--mat-chip-selected-trailing-icon-color, var(--mat-sys-on-secondary-container));
+}
+.mat-mdc-standard-chip.mdc-evolution-chip--selected.mdc-evolution-chip--disabled .mdc-evolution-chip__icon--trailing, .mat-mdc-standard-chip.mat-mdc-chip-highlighted.mdc-evolution-chip--disabled .mdc-evolution-chip__icon--trailing {
+  color: var(--mat-chip-selected-disabled-trailing-icon-color, var(--mat-sys-on-surface));
+}
+
+.mat-mdc-chip-edit, .mat-mdc-chip-remove {
+  opacity: var(--mat-chip-trailing-action-opacity, 1);
+}
+.mat-mdc-chip-edit:focus, .mat-mdc-chip-remove:focus {
+  opacity: var(--mat-chip-trailing-action-focus-opacity, 1);
+}
+.mat-mdc-chip-edit::after, .mat-mdc-chip-remove::after {
+  background-color: var(--mat-chip-trailing-action-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-chip-edit:hover::after, .mat-mdc-chip-remove:hover::after {
+  opacity: calc(var(--mat-chip-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity)) + var(--mat-chip-trailing-action-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity)));
+}
+.mat-mdc-chip-edit:focus::after, .mat-mdc-chip-remove:focus::after {
+  opacity: calc(var(--mat-chip-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity)) + var(--mat-chip-trailing-action-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity)));
+}
+
+.mat-mdc-chip-selected .mat-mdc-chip-remove::after,
+.mat-mdc-chip-highlighted .mat-mdc-chip-remove::after {
+  background-color: var(--mat-chip-selected-trailing-action-state-layer-color, var(--mat-sys-on-secondary-container));
+}
+
+.mat-mdc-chip.cdk-focused .mat-mdc-chip-edit:focus::after, .mat-mdc-chip.cdk-focused .mat-mdc-chip-remove:focus::after {
+  opacity: calc(var(--mat-chip-selected-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity)) + var(--mat-chip-trailing-action-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity)));
+}
+.mat-mdc-chip.cdk-focused .mat-mdc-chip-edit:hover::after, .mat-mdc-chip.cdk-focused .mat-mdc-chip-remove:hover::after {
+  opacity: calc(var(--mat-chip-selected-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity)) + var(--mat-chip-trailing-action-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity)));
+}
+
+.mat-mdc-standard-chip {
+  -webkit-tap-highlight-color: transparent;
+}
+.mat-mdc-standard-chip .mat-mdc-chip-graphic,
+.mat-mdc-standard-chip .mat-mdc-chip-leading-icon,
+.mat-mdc-standard-chip .mat-mdc-chip-trailing-icon {
+  box-sizing: content-box;
+}
+.mat-mdc-standard-chip._mat-animation-noopable,
+.mat-mdc-standard-chip._mat-animation-noopable .mdc-evolution-chip__graphic,
+.mat-mdc-standard-chip._mat-animation-noopable .mdc-evolution-chip__checkmark,
+.mat-mdc-standard-chip._mat-animation-noopable .mdc-evolution-chip__checkmark-path {
+  transition-duration: 1ms;
+  animation-duration: 1ms;
+}
+
+.mat-mdc-chip-focus-overlay {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 150ms linear;
+}
+._mat-animation-noopable .mat-mdc-chip-focus-overlay {
+  transition: none;
+}
+.mat-mdc-basic-chip .mat-mdc-chip-focus-overlay {
+  display: none;
+}
+
+.mat-mdc-chip .mat-ripple.mat-mdc-chip-ripple {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.mat-mdc-chip-avatar {
+  text-align: center;
+  line-height: 1;
+  color: var(--mat-chip-with-icon-icon-color, currentColor);
+}
+.mat-mdc-standard-chip .mat-mdc-chip-avatar {
+  border-radius: var(--mat-chip-with-avatar-avatar-shape-radius, 24px);
+}
+
+.mat-mdc-chip {
+  position: relative;
+  z-index: 0;
+}
+
+.mat-mdc-chip-action-label {
+  text-align: left;
+  z-index: 1;
+}
+[dir=rtl] .mat-mdc-chip-action-label {
+  text-align: right;
+}
+.mat-mdc-chip.mdc-evolution-chip--with-trailing-action .mat-mdc-chip-action-label {
+  position: relative;
+}
+.mat-mdc-chip-action-label .mat-mdc-chip-primary-focus-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.mat-mdc-chip-action-label .mat-focus-indicator::before {
+  margin: calc(calc(var(--mat-focus-indicator-border-width, 3px) + 2px) * -1);
+}
+
+.mat-mdc-chip-edit::before, .mat-mdc-chip-remove::before {
+  margin: calc(var(--mat-focus-indicator-border-width, 3px) * -1);
+  left: 8px;
+  right: 8px;
+}
+.mat-mdc-chip-edit::after, .mat-mdc-chip-remove::after {
+  content: "";
+  display: block;
+  opacity: 0;
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 5px;
+  right: 5px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: -12px;
+  background-clip: content-box;
+}
+.mat-mdc-chip-edit .mat-icon, .mat-mdc-chip-remove .mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  box-sizing: content-box;
+}
+
+.mat-chip-edit-input {
+  cursor: text;
+  display: inline-block;
+  color: inherit;
+  outline: 0;
+}
+
+@media (forced-colors: active) {
+  .mat-mdc-chip-selected:not(.mat-mdc-chip-multiple) {
+    outline-width: 3px;
+  }
+}
+
+.mat-mdc-chip-action:focus-visible .mat-focus-indicator::before {
+  content: "";
+}
+
+.mdc-evolution-chip__icon, .mat-mdc-chip-edit .mat-icon, .mat-mdc-chip-remove .mat-icon {
+  min-height: fit-content;
+}
+
+img.mdc-evolution-chip__icon {
+  min-height: 0;
+}
+</style><style type="text/css"></style><style>.mat-focus-indicator {
+  position: relative;
+}
+.mat-focus-indicator::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: var(--mat-focus-indicator-display, none);
+  border-width: var(--mat-focus-indicator-border-width, 3px);
+  border-style: var(--mat-focus-indicator-border-style, solid);
+  border-color: var(--mat-focus-indicator-border-color, transparent);
+  border-radius: var(--mat-focus-indicator-border-radius, 4px);
+}
+.mat-focus-indicator:focus-visible::before {
+  content: "";
+}
+
+@media (forced-colors: active) {
+  html {
+    --mat-focus-indicator-display: block;
+    --mat-focus-indicator-fallback-border-style: none;
+  }
+}
+</style><style>.cdk-visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
+  outline: 0;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  left: 0;
+}
+[dir=rtl] .cdk-visually-hidden {
+  left: auto;
+  right: 0;
+}
+</style></head>
+<body>
+  <app-root ng-version="22.3.0"><header class="app-header"><mat-toolbar class="mat-toolbar app-toolbar mat-toolbar-single-row"><a routerlink="/" class="brand" href="/">Work items</a><span class="toolbar-spacer"></span><span class="read-at">Read at <span class="nowrap">2026-11-28 13:47</span></span><!----></mat-toolbar></header><main class="app-main"><router-outlet></router-outlet><app-details-page><div class="page" data-ready=""><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a routerlink="/" href="/">Work items</a></li><li aria-current="page">001</li></ol></nav><!----><!----><h1>001 — <app-inline-code><code>/spec</code><!----><!----><!----><!----><!---->, request → reviewable specification<!----><!----></app-inline-code></h1><dl class="facts"><dt>Stage</dt><dd>10. Monitor</dd><dt>Next actor</dt><dd><app-inline-code><!----><!---->requester. Use <!----><code>/spec</code><!----><!----><!----><!----><!----> on real requests. If a problem shows up, report it, and it becomes a new work item that links back to 001. Watch especially for the known minor issue below.<!----><!----></app-inline-code></dd><dt>Status file</dt><dd><a href="/view/001/status.md">status.md</a></dd><!----><!----></dl><h2>Review decisions</h2><h3>Spec review</h3><ol class="decision-list"><li><app-decision-chip><mat-chip-set class="mat-mdc-chip-set mdc-evolution-chip-set" role="presentation"><div role="presentation" class="mdc-evolution-chip-set__chips"><mat-chip class="mat-mdc-chip decision-chip mat-primary mdc-evolution-chip mat-mdc-standard-chip" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-chip-ripple" mat-ripple-loader-disabled="" data-tone="changes" id="mat-mdc-chip-0"><span class="mat-mdc-chip-focus-overlay"></span><span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--primary"><span matchipcontent="" class="mat-mdc-chip-action mdc-evolution-chip__action mdc-evolution-chip__action--presentational mdc-evolution-chip__action--primary" aria-disabled="false"><!----><span class="mdc-evolution-chip__text-label mat-mdc-chip-action-label"><a class="chip-link" href="/view/001/review-v1.md"><app-inline-code><!----><!---->spec-v1 changes requested, <!----><!----><span class="nowrap">2026-11-27</span><!----><!----><!----></app-inline-code></a><!----><!----><span class="mat-mdc-chip-primary-focus-indicator mat-focus-indicator"></span></span><span class="mat-mdc-chip-touch-target"></span></span></span><!----></mat-chip></div></mat-chip-set></app-decision-chip><!----></li><li><app-decision-chip><mat-chip-set class="mat-mdc-chip-set mdc-evolution-chip-set" role="presentation"><div role="presentation" class="mdc-evolution-chip-set__chips"><mat-chip class="mat-mdc-chip decision-chip mat-primary mdc-evolution-chip mat-mdc-standard-chip" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-chip-ripple" mat-ripple-loader-disabled="" data-tone="approved" id="mat-mdc-chip-1"><span class="mat-mdc-chip-focus-overlay"></span><span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--primary"><span matchipcontent="" class="mat-mdc-chip-action mdc-evolution-chip__action mdc-evolution-chip__action--presentational mdc-evolution-chip__action--primary" aria-disabled="false"><!----><span class="mdc-evolution-chip__text-label mat-mdc-chip-action-label"><a class="chip-link" href="/view/001/status.md"><app-inline-code><!----><!---->spec-v2 approved, <!----><!----><span class="nowrap">2026-11-27</span><!----><!----><!----></app-inline-code></a><!----><!----><span class="mat-mdc-chip-primary-focus-indicator mat-focus-indicator"></span></span><span class="mat-mdc-chip-touch-target"></span></span></span><!----></mat-chip></div></mat-chip-set></app-decision-chip><!----></li><!----></ol><!----><!----><h3>Code review</h3><!----><p><app-decision-chip><mat-chip-set class="mat-mdc-chip-set mdc-evolution-chip-set" role="presentation"><div role="presentation" class="mdc-evolution-chip-set__chips"><mat-chip class="mat-mdc-chip decision-chip mat-primary mdc-evolution-chip mat-mdc-standard-chip" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-chip-ripple" mat-ripple-loader-disabled="" data-tone="neutral" id="mat-mdc-chip-2"><span class="mat-mdc-chip-focus-overlay"></span><span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--primary"><span matchipcontent="" class="mat-mdc-chip-action mdc-evolution-chip__action mdc-evolution-chip__action--presentational mdc-evolution-chip__action--primary" aria-disabled="false"><!----><span class="mdc-evolution-chip__text-label mat-mdc-chip-action-label"><a class="chip-link" href="/view/001/status.md"><app-inline-code><!----><!---->not in a structured record<!----><!----></app-inline-code></a><!----><!----><span class="mat-mdc-chip-primary-focus-indicator mat-focus-indicator"></span></span><span class="mat-mdc-chip-touch-target"></span></span></span><!----></mat-chip></div></mat-chip-set></app-decision-chip></p><!----><h3>Verification</h3><!----><p><app-decision-chip><mat-chip-set class="mat-mdc-chip-set mdc-evolution-chip-set" role="presentation"><div role="presentation" class="mdc-evolution-chip-set__chips"><mat-chip class="mat-mdc-chip decision-chip mat-primary mdc-evolution-chip mat-mdc-standard-chip" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-chip-ripple" mat-ripple-loader-disabled="" data-tone="neutral" id="mat-mdc-chip-3"><span class="mat-mdc-chip-focus-overlay"></span><span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--primary"><span matchipcontent="" class="mat-mdc-chip-action mdc-evolution-chip__action mdc-evolution-chip__action--presentational mdc-evolution-chip__action--primary" aria-disabled="false"><!----><span class="mdc-evolution-chip__text-label mat-mdc-chip-action-label"><a class="chip-link" href="/view/001/status.md"><app-inline-code><!----><!---->not in a structured record<!----><!----></app-inline-code></a><!----><!----><span class="mat-mdc-chip-primary-focus-indicator mat-focus-indicator"></span></span><span class="mat-mdc-chip-touch-target"></span></span></span><!----></mat-chip></div></mat-chip-set></app-decision-chip></p><!----><h3>Product review</h3><!----><p><app-decision-chip><mat-chip-set class="mat-mdc-chip-set mdc-evolution-chip-set" role="presentation"><div role="presentation" class="mdc-evolution-chip-set__chips"><mat-chip class="mat-mdc-chip decision-chip mat-primary mdc-evolution-chip mat-mdc-standard-chip" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-chip-ripple" mat-ripple-loader-disabled="" data-tone="neutral" id="mat-mdc-chip-4"><span class="mat-mdc-chip-focus-overlay"></span><span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--primary"><span matchipcontent="" class="mat-mdc-chip-action mdc-evolution-chip__action mdc-evolution-chip__action--presentational mdc-evolution-chip__action--primary" aria-disabled="false"><!----><span class="mdc-evolution-chip__text-label mat-mdc-chip-action-label"><a class="chip-link" href="/view/001/status.md"><app-inline-code><!----><!---->not in a structured record<!----><!----></app-inline-code></a><!----><!----><span class="mat-mdc-chip-primary-focus-indicator mat-focus-indicator"></span></span><span class="mat-mdc-chip-touch-target"></span></span></span><!----></mat-chip></div></mat-chip-set></app-decision-chip></p><!----><!----><h2 id="evidence">Evidence</h2><div class="table-frame"><table mat-table="" class="mat-mdc-table mdc-data-table__table cdk-table evidence-table" role="table"><!----><thead role="rowgroup"><tr role="row" mat-header-row="" class="mat-mdc-header-row mdc-data-table__header-row cdk-header-row"><th role="columnheader" mat-header-cell="" class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-stage mat-column-stage mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top" style="top: 0px; z-index: 100;">Stage</th><th role="columnheader" mat-header-cell="" class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-evidence mat-column-evidence mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top" style="top: 0px; z-index: 100;">Evidence</th><th role="columnheader" mat-header-cell="" class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-date mat-column-date mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top" style="top: 0px; z-index: 100;">Date</th><th role="columnheader" mat-header-cell="" class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-model mat-column-model mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top" style="top: 0px; z-index: 100;">Model</th><th role="columnheader" mat-header-cell="" class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-workflowRevision mat-column-workflowRevision mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top" style="top: 0px; z-index: 100;">Workflow revision</th><!----></tr><!----></thead><tbody role="rowgroup" class="mdc-data-table__content"><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">1. Intake</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/idea.md#original-request">idea.md</a><!----><!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">n/a (written by requester)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">2. Triage</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/idea.md#triage">idea.md</a><!----><!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->manual (pre-<!----><code>/spec</code><!----><!----><!----><!----><!---->)<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">3. Specification</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/spec-v1.md">spec-v1.md</a><!----><!----><!----><!----><!----><!----><!----> (commit <!----><!----><!----><code>edc105c</code><!----><!----><!----><!----><!----><!---->)<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->manual (pre-<!----><code>/spec</code><!----><!----><!----><!----><!---->)<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">4. Spec review</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/review-v1.md">review-v1.md</a><!----><!----><!----><!----><!----><!----><!---->: changes requested, open questions answered<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">n/a (requester)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">3. Specification</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/spec-v2.md">spec-v2.md</a><!----><!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->manual (pre-<!----><code>/spec</code><!----><!----><!----><!----><!---->)<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">4. Spec review</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><!----><!---->Approval of spec-v2 (above)<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">n/a (requester)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">5. Implementation</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><!----><!---->Commit <!----><!----><!----><code>19587e8</code><!----><!----><!----><!----><!----><!----> on <!----><!----><!----><code>feature/001-spec-command</code><!----><!----><!----><!----><!----><!---->; developer smoke runs (below)<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a (implements the workflow)<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">6. Code review</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><!----><!---->Commit <!----><!----><!----><code>19587e8</code><!----><!----><!----><!----><!----><!----> approved ("approved")<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">n/a (requester)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">7. Verification</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/verification/report.md">verification/report.md</a><!----><!----><!----><!----><!----><!----><!---->; runs <!----><!----><!----><!----><!---->A<!----><!----><!----><!----><!----><!----> and <!----><!----><!----><!----><!---->B<!----><!----><!----><!----><!----><!---->: replies, environment, outputs<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5 (executors and checker: separate fresh subagents)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->skill at <!----><code>19587e8</code><!----><!----><!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">5. Implementation (fix)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><!----><!---->Commit <!----><!----><!----><code>08db389</code><!----><!----><!----><!----><!----><!---->: fixes for verification defects 1, 2, 3, 5, 6<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">6. Code review (fix round)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><!----><!---->Commit <!----><!----><!----><code>08db389</code><!----><!----><!----><!----><!----><!----> approved ("approve")<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">n/a (requester)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->n/a<!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">7. Verification (round 2)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/verification/round-2/report.md">verification/round-2/report.md</a><!----><!----><!----><!----><!----><!----><!---->; runs A, B, C with a snapshot after every step<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5 (executors and checker: separate fresh subagents)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->skill at <!----><code>08db389</code><!----><!----><!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">8. Product review</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><a href="/view/001/product-review/README.md">product-review/</a><!----><!----><!----><!----><!----><!----><!---->: smoke tests 1 and 2 run by the requester in fresh projects; accepted ("Accept")<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">claude-opus-5-5 (requester's sessions)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->skill at <!----><code>08db389</code><!----><!----><!----><!----></app-inline-code></td><!----></tr><tr role="row" mat-row="" class="mat-mdc-row mdc-data-table__row cdk-row"><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-stage mat-column-stage" role="cell">9. Ship</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-evidence mat-column-evidence" role="cell"><app-inline-segments><!----><!----><!---->Tag <!----><!----><!----><code>spec-v0.1.0</code><!----><!----><!----><!----><!----><!----> → <!----><!----><!----><code>08db389</code><!----><!----><!----><!----><!----><!---->; <!----><!----><!----><code>feature/001-spec-command</code><!----><!----><!----><!----><!----><!----> merged into <!----><!----><!----><code>main</code><!----><!----><!----><!----><!----><!----> (<!----><!----><!----><code>--no-ff</code><!----><!----><!----><!----><!----><!---->)<!----><!----><!----><!----></app-inline-segments></td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell nowrap cdk-column-date mat-column-date" role="cell">2026-11-27</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-model mat-column-model" role="cell">n/a (requester approved)</td><td mat-cell="" class="mat-mdc-cell mdc-data-table__cell cdk-cell cdk-column-workflowRevision mat-column-workflowRevision" role="cell"><app-inline-code><!----><!---->skill at <!----><code>08db389</code><!----><!----><!----><!----></app-inline-code></td><!----></tr><!----><!----></tbody><tfoot role="rowgroup" class="mat-mdc-table-sticky" style="display: none; bottom: 0px; z-index: 10;"><!----></tfoot><!----><!----></table></div><!----><!----><!----><!----><!----></div></app-details-page><!----></main></app-root>
+<script src="main-5IJQCOJB.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script>
+
+</body></html>

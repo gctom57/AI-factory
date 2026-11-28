@@ -1,0 +1,21 @@
+
+> dashboard@0.0.0 start
+> npm run build && node --disable-warning=ExperimentalWarning server/main.ts --port 9000
+
+
+> dashboard@0.0.0 build
+> ng build && tsc -p tsconfig.server.json
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-5IJQCOJB.js    | main          | 523.17 kB |               141.18 kB
+styles-3AN7ZIAV.css | styles        |  14.18 kB |                 2.64 kB
+
+                    | Initial total | 537.35 kB |               143.82 kB
+
+Application bundle generation complete. [4.344 seconds] - 2026-11-28T12:54:38.808Z
+
+Output location: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-004\repo\tools\dashboard\dist\dashboard
+
+Dashboard at http://127.0.0.1:9000/

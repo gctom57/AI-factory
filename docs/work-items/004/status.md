@@ -2,10 +2,12 @@
 
 - **Title:** Dashboard UX/UI refresh and rendered Markdown
 - **Current stage:** 5. Implementation
-- **Next actor:** requester: try the dashboard (`npm start --prefix tools/dashboard`), then ask for the implementation to be committed for code review. Two manual checks remain (below).
-- **Implementation state:** done in `tools/dashboard/`, uncommitted. Angular Material 22.3 and CDK; markdown-it 15.0.3 with markdown-it-anchor 10.1.0 for the new `/view/<path>` page; new `npm run check:ui` (headless Chrome with axe-core). `npm test` 125/125 pass; build clean; `check:ui` 32/32 pass. Independent check against AC1–16: no defects; UNVERIFIED pending manual checks: `npm start` with the network physically disconnected (AC13, second half); clean `git status --porcelain` after install, start and stop on a fresh checkout once committed (AC14).
+- **Next actor:** requester: try the dashboard (`npm start --prefix tools/dashboard`), then ask for the spec-v2 implementation to be committed for code review. Two manual checks remain (AC13 offline, AC14 clean clone).
+- **Candidate for code review:** `c8605d7` on `feature/004-dashboard-ux-refresh`, subject "Work item 004: implement dashboard UX/UI refresh" (39 files under `tools/dashboard/`). Its parent `ed46ac1` holds this work item's records.
+- **AC14 after commit:** fresh clone detached at `c8605d7`; `npm ci`, `npm start`, 9 pages, views and files fetched (all 200), server stopped; `git status --porcelain` printed nothing.
+- **Implementation state:** spec-v2 done in `tools/dashboard/`, uncommitted, on top of `c8605d7`. Angular Material and CDK removed; own stylesheet following the reference design; stage strip, filters, gate status columns, wait times, evidence page grouped by gate; markdown-it file view kept. `npm test` 176/176 pass; build clean (initial bundle 405 kB); `check:ui` 66/66 pass. Independent check against AC1–22: no criterion failed; UNVERIFIED pending manual checks: `npm start` with the network disconnected (AC13); clean `git status --porcelain` after install, start and stop on a fresh clone once committed (AC14).
 - **Branch:** `feature/004-dashboard-ux-refresh` (from `main` at `75754d2`, the 003 release merge). The 004 records are not committed yet.
-- **Latest revision:** [spec-v1.md](spec-v1.md)
+- **Latest revision:** [spec-v2.md](spec-v2.md)
 - **Approved revision:** spec-v1, see Approval
 
 ## Approval
@@ -20,6 +22,18 @@
 
 The approval covers this exact content only. Any new revision returns the work item to stage 4 (spec review).
 This approval accepts the revision's proposed defaults, including the proposed answers to its 2 open questions.
+Approval does not carry over: spec-v2 needs review.
+
+| Field | Value |
+|---|---|
+| Approved file | `docs/work-items/004/spec-v2.md` |
+| Content hash (`git hash-object`) | `20b77e09cb13d4f719085fd4dba1ecee3e17c2e0` |
+| Date | 2026-11-28 |
+| Approved by | requester |
+| Requester's words (verbatim) | `/spec 004 approve v2` |
+
+The approval covers this exact content only. Any new revision returns the work item to stage 4 (spec review).
+This approval accepts the revision's proposed defaults, including the proposed answers to its 4 open questions.
 
 ## Evidence
 
@@ -30,6 +44,13 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 3. Specification | [spec-v1.md](spec-v1.md) | 2026-11-28 | claude-opus-5-5 | 08db389 |
 | 4. Spec review | Approval of spec-v1 (see Approval) | 2026-11-28 | n/a (requester) | n/a |
 | 5. Implementation | `tools/dashboard/` on `feature/004-dashboard-ux-refresh` (uncommitted): `npm test` 125/125 pass; build clean, no budget warnings; `npm run check:ui` 32 passed, 0 failed (axe WCAG 2.2 AA light and dark, Tab focus, 390px, nowrap, chips, anchors, rendering, links, Raw bytes, unsafe-HTML fixture, text file, requests only to 127.0.0.1); server run on port 8799 (raw bytes identical, traversal 404, POST 405, port-in-use message); independent check (separate verifier agent, read-only): no defects, AC13 offline run and AC14 clean-tree run unverified pending manual checks | 2026-11-28 | claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents | n/a (implements the dashboard change) |
+| 6. Code review | [feedback/code-review-c8605d7.md](feedback/code-review-c8605d7.md), round 1: commit `c8605d7`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 7. Verification | [verification/report.md](verification/report.md): 14 PASS, 2 PARTIAL (AC13 network blocked by proxy, not disconnected; AC14 no Ctrl+C or back button, and two 003 preconditions not reproducible with current data), 0 FAIL; 7 low-severity observations; recommends approval. Run [A](verification/run-A/) in a fresh clone at the candidate, with headless-Chrome DOM, CDP and screenshots | 2026-11-28 | claude-opus-5-5 (executor and checker: separate fresh subagents) | n/a (candidate `c8605d7`) |
+| 7. Verification | [feedback/verification-c8605d7.md](feedback/verification-c8605d7.md), round 1: commit `c8605d7`, changes requested | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 4. Spec review | [review-v1.md](review-v1.md): changes requested | 2026-11-28 | n/a (requester) | n/a |
+| 3. Specification | [spec-v2.md](spec-v2.md) | 2026-11-28 | claude-opus-5-5 | 08db389 |
+| 4. Spec review | Approval of spec-v2 (see Approval) | 2026-11-28 | n/a (requester) | n/a |
+| 5. Implementation | spec-v2 in `tools/dashboard/` on `feature/004-dashboard-ux-refresh` (uncommitted, on top of `c8605d7`): `npm test` 176/176 pass; build clean, no budget warnings; `npm run check:ui` 66 passed, 0 failed (axe WCAG 2.2 AA light and dark on 4 routes, Tab focus, aria-pressed, 390px cards, stage strip, filters with reload and back, gate statuses, wait times, evidence page, no `mat-` elements, requests only to 127.0.0.1, no font files); independent check (separate verifier agent, read-only): no criterion failed, one wrapping gap fixed in 2 recovery cycles, AC13 offline run and AC14 clean-clone run unverified pending manual checks | 2026-11-28 | claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents | n/a (implements the dashboard change) |
 
 ## History
 
@@ -37,3 +58,11 @@ This approval accepts the revision's proposed defaults, including the proposed a
 - 2026-11-28: spec-v1 approved (`2c75bf00`); spec review gate passed; implementation is next, on branch `feature/004-dashboard-ux-refresh`.
 - 2026-11-28: implementation started at the requester's request; branch `feature/004-dashboard-ux-refresh` created from `main` (`75754d2`).
 - 2026-11-28: dashboard refresh implemented in `tools/dashboard/` (uncommitted); 125 tests and 32 browser checks pass; independent check found no defects, two manual checks remain; waiting for the requester.
+- 2026-11-28: records and implementation committed at the requester's request (`ed46ac1`, `c8605d7`); AC14 clean-tree check passed on a fresh clone; waiting for code review.
+- 2026-11-28: code review of `c8605d7`, round 1: approved (recorded with /gate in [feedback/code-review-c8605d7.md](feedback/code-review-c8605d7.md)); stage 7. Verification.
+- 2026-11-28: verification of `c8605d7`: 14 PASS, 2 PARTIAL, 0 FAIL; checker recommends approval; waiting for the requester's decision.
+- 2026-11-28: verification of `c8605d7`, round 1: changes requested (recorded with /gate in [feedback/verification-c8605d7.md](feedback/verification-c8605d7.md)); stage 5. Implementation.
+- 2026-11-28: requester's feedback on spec-v1 saved in [review-v1.md](review-v1.md) (make the dashboard look and work like their reference page); spec-v2 drafted; the spec-v1 approval does not carry over; waiting for the requester's spec review.
+- 2026-11-28: spec-v2 approved (`20b77e09`); spec review gate passed; implementation is next, on branch `feature/004-dashboard-ux-refresh`.
+- 2026-11-28: implementation of spec-v2 started at the requester's request, on `feature/004-dashboard-ux-refresh` from `c8605d7`.
+- 2026-11-28: spec-v2 implemented in `tools/dashboard/` (uncommitted); 176 tests and 66 browser checks pass; independent check found no failed criterion, two manual checks remain; waiting for the requester.
