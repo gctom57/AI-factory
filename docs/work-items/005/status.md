@@ -1,8 +1,11 @@
 # 005 — Status
 
 - **Title:** /gate replies with the approve command for approval-only feedback
-- **Current stage:** 9. Ship
-- **Next actor:** requester: approve the release of commit ed81745
+- **Current stage:** 10. Monitor
+- **Next actor:** requester. Use `/gate` at real gates. If a problem shows up, report it, and it becomes a new work item that links back to 005. Watch especially for the known minor issues below.
+- **Shipped:** annotated tag `gate-v0.2.0` on `ed81745`, created 2026-11-28 after the requester approved the release ("approve the release"). The tag name and merge commit follow 002's release (`gate-v0.1.0`). `feature/005-gate-approval-only-feedback` was merged into `main` with `--no-ff`. Nothing has been pushed; there is no remote.
+- **Known minor issues going in:** smoke test 4's feedback ("the total is right … the label is cut off") may now be read as approval with a remark, so a run could record nothing where the checklist expects `changes requested`, which would also affect smoke test 5; smoke tests 1 to 6 were not re-run at `ed81745`; the approval-only reading has no fixed word list, so borderline wording can be read differently between runs; smoke test 7's first `approve, but rename the folder` run starts at stage 5 and its `lgtm` run doesn't check the reply's command. See [verification/report.md](verification/report.md) sections 4 and 5.
+- **Product review outcome:** the three projects at `H:\dev\gate-product-review-005\` were unchanged when checked before shipping (no feedback files, no new commits), so no product-review outputs were saved.
 - **Product review setup:** `H:\dev\gate-product-review-005\`. Skill extracted with `git archive ed81745` into `project-st7/` (smoke test 7; C1 `362271f`, C2 `9a09090`), `project-git/` (smoke tests 1 to 5; C1 `d6ceefe`, C2 `750675e`) and `project-nogit/` (smoke test 6, not a Git repository). Blob IDs match `ed81745` (SKILL.md `9f5c6388`, template `3a3000af`, fixture `718f88b7`). `CHECKLIST.md` is `tests/smoke/gate/README.md` at `ed81745` (`6414774b`). `README.md` lists the known issues from verification, including the smoke test 4 risk.
 - **Candidate for code review:** `ed81745` on `feature/005-gate-approval-only-feedback`, subject "Work item 005: /gate replies with the approve command for approval-only feedback" (`.claude/skills/gate/SKILL.md`, `tests/smoke/gate/README.md`). Its parent `30f7041` holds this work item's records up to the developer smoke run.
 - **Branch:** `feature/005-gate-approval-only-feedback` (from `main` at `3706955`)
@@ -36,6 +39,7 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 7. Verification | [verification/report.md](verification/report.md): AC1–12 PASS (AC3 sampled, not the full gate × wording matrix), 0 FAIL; 6 observations, 1 medium (smoke tests 1–6 not re-run at `ed81745`; smoke test 4's feedback may now read as approval with a remark), 5 low; recommends approval, with the medium observation addressed before release. Run [A](verification/run-A/): 19 steps in a scratch project made from a fresh clone at the candidate, with per-step `docs/` copies and snapshots | 2026-11-28 | claude-opus-5-5 (executor and checker: separate fresh subagents) | n/a (candidate `ed81745`) |
 | 7. Verification | [feedback/verification-ed81745.md](feedback/verification-ed81745.md), round 1: commit `ed81745`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | ed81745 |
 | 8. Product review | [feedback/product-review-ed81745.md](feedback/product-review-ed81745.md), round 1: commit `ed81745`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | ed81745 |
+| 9. Ship | Tag `gate-v0.2.0` → `ed81745`; `feature/005-gate-approval-only-feedback` merged into `main` (`--no-ff`) | 2026-11-28 | n/a (requester approved) | n/a (`/gate` at `ed81745`) |
 
 ## History
 
@@ -49,3 +53,4 @@ This approval accepts the revision's proposed defaults, including the proposed a
 - 2026-11-28: verification of `ed81745`, round 1: approved (recorded with /gate in [feedback/verification-ed81745.md](feedback/verification-ed81745.md)); stage 8. Product review.
 - 2026-11-28: product review prepared at `H:\dev\gate-product-review-005\` for `ed81745`; waiting for the requester.
 - 2026-11-28: product review of `ed81745`, round 1: approved (recorded with /gate in [feedback/product-review-ed81745.md](feedback/product-review-ed81745.md)); stage 9. Ship.
+- 2026-11-28: requester approved the release ("approve the release"); tagged `ed81745` as `gate-v0.2.0`; branch merged into `main`; monitoring started.
