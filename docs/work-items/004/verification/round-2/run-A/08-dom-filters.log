@@ -1,0 +1,796 @@
+chrome PID started by this script: 21124; profile: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-004-v2\chrome-prof\cdp-YkNY72
+browser: Chrome/158.0.8127.88
+
+== http://127.0.0.1:8765/?who=claude  (DOM saved: 08-domf--who-claude.html, 13023 chars)
+{
+  "url": "/?who=claude",
+  "documentTitle": "AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 3,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "overview",
+  "title": "AI Software Factory",
+  "summary": "Waiting on you: 3 of 7 open items. Longest wait: 910 in Verification, 3 d.",
+  "summaryLink": "/work-items/910#verification",
+  "summaryWaitClass": "sf-wait is-late",
+  "readAt": "Read at 2026-11-28 17:36",
+  "stationGroupLabel": "Stages. Press one to show only its items.",
+  "stations": [
+    {
+      "id": "specification",
+      "label": "Specification",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "spec-review",
+      "label": "Spec review",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "count": "2",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "code-review",
+      "label": "Code review",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "product-review",
+      "label": "Product review",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "ship",
+      "label": "Ship",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped",
+      "count": "4",
+      "badge": "",
+      "pressed": "false"
+    }
+  ],
+  "filters": [
+    {
+      "text": "All 11",
+      "pressed": "false"
+    },
+    {
+      "text": "Waiting on you 3",
+      "pressed": "false"
+    },
+    {
+      "text": "With Claude 3",
+      "pressed": "true"
+    }
+  ],
+  "clearFilters": "Clear filters",
+  "legend": [
+    "passed: Passed",
+    "failed: Failed",
+    "in-progress: In progress",
+    "not-recorded: Not recorded",
+    "not-started: Not started"
+  ],
+  "headers": [
+    "ID",
+    "Item",
+    "Stage",
+    "Next step",
+    "Spec review",
+    "Code review",
+    "Verification",
+    "Product review",
+    "Evidence"
+  ],
+  "rows": [
+    {
+      "id": "912",
+      "shippedClass": false,
+      "title": "Fixture C: code review with Claude",
+      "titleHref": "/work-items/912",
+      "stage": "Code review",
+      "stageTitleAttr": "6. Code review",
+      "next": {
+        "full": "Claudeprepare the code-review summary for bbbbbbbfor 1 d",
+        "badge": "Claude",
+        "badgeActor": "claude",
+        "badgeClass": "sf-who",
+        "text": "prepare the code-review summary for bbbbbbb",
+        "waits": [
+          {
+            "text": "for 1 d",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/912#spec-review",
+          "title": "Spec review: Passed, spec-v1 approved, 2026-11-26",
+          "ariaLabel": "Spec review: Passed, spec-v1 approved, 2026-11-26",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "in-progress",
+          "tag": "A",
+          "href": "/work-items/912#code-review",
+          "title": "Code review: In progress",
+          "ariaLabel": "Code review: In progress",
+          "label": "In progress"
+        },
+        {
+          "gate": "verification",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Verification: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/912"
+      }
+    },
+    {
+      "id": "913",
+      "shippedClass": false,
+      "title": "Fixture D: back in implementation after verification",
+      "titleHref": "/work-items/913",
+      "stage": "Implementation",
+      "stageTitleAttr": "5. Implementation",
+      "next": {
+        "full": "Claudefix the verification findings on cccccccsince today",
+        "badge": "Claude",
+        "badgeActor": "claude",
+        "badgeClass": "sf-who",
+        "text": "fix the verification findings on ccccccc",
+        "waits": [
+          {
+            "text": "since today",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/913#spec-review",
+          "title": "Spec review: Passed, spec-v1 approved, 2026-11-25",
+          "ariaLabel": "Spec review: Passed, spec-v1 approved, 2026-11-25",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/913#code-review",
+          "title": "Code review: Passed, ccccccc approved, 2026-11-26",
+          "ariaLabel": "Code review: Passed, ccccccc approved, 2026-11-26",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "failed",
+          "tag": "A",
+          "href": "/work-items/913#verification",
+          "title": "Verification: Failed, ccccccc changes requested, 2026-11-28",
+          "ariaLabel": "Verification: Failed, ccccccc changes requested, 2026-11-28",
+          "label": "Failed"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/913"
+      }
+    },
+    {
+      "id": "916",
+      "shippedClass": false,
+      "title": "Fixture G: long next step",
+      "titleHref": "/work-items/916",
+      "stage": "Specification",
+      "stageTitleAttr": "3. Specification",
+      "next": {
+        "full": "Clauderegenerate the evidence index for the dashboard fixtures under docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt and compare it line by line with the previous index before draftingsince today",
+        "badge": "Claude",
+        "badgeActor": "claude",
+        "badgeClass": "sf-who",
+        "text": "regenerate the evidence index for the dashboard fixtures under docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt and compare it line by line with the previous index before drafting",
+        "waits": [
+          {
+            "text": "since today",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Spec review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        },
+        {
+          "gate": "code-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Code review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        },
+        {
+          "gate": "verification",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Verification: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/916"
+      }
+    }
+  ],
+  "noRowsMessage": null,
+  "footnote": "Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days."
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/?who=claude
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+  REQUEST GET http://127.0.0.1:8765/favicon.ico
+
+== http://127.0.0.1:8765/?who=you  (DOM saved: 08-domf--who-you.html, 13392 chars)
+{
+  "url": "/?who=you",
+  "documentTitle": "AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 3,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "overview",
+  "title": "AI Software Factory",
+  "summary": "Waiting on you: 3 of 7 open items. Longest wait: 910 in Verification, 3 d.",
+  "summaryLink": "/work-items/910#verification",
+  "summaryWaitClass": "sf-wait is-late",
+  "readAt": "Read at 2026-11-28 17:36",
+  "stationGroupLabel": "Stages. Press one to show only its items.",
+  "stations": [
+    {
+      "id": "specification",
+      "label": "Specification",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "spec-review",
+      "label": "Spec review",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "count": "2",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "code-review",
+      "label": "Code review",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "product-review",
+      "label": "Product review",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "ship",
+      "label": "Ship",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped",
+      "count": "4",
+      "badge": "",
+      "pressed": "false"
+    }
+  ],
+  "filters": [
+    {
+      "text": "All 11",
+      "pressed": "false"
+    },
+    {
+      "text": "Waiting on you 3",
+      "pressed": "true"
+    },
+    {
+      "text": "With Claude 3",
+      "pressed": "false"
+    }
+  ],
+  "clearFilters": "Clear filters",
+  "legend": [
+    "passed: Passed",
+    "failed: Failed",
+    "in-progress: In progress",
+    "not-recorded: Not recorded",
+    "not-started: Not started"
+  ],
+  "headers": [
+    "ID",
+    "Item",
+    "Stage",
+    "Next step",
+    "Spec review",
+    "Code review",
+    "Verification",
+    "Product review",
+    "Evidence"
+  ],
+  "rows": [
+    {
+      "id": "910",
+      "shippedClass": false,
+      "title": "Fixture A: verification waiting on the requester",
+      "titleHref": "/work-items/910",
+      "stage": "Verification",
+      "stageTitleAttr": "7. Verification",
+      "next": {
+        "full": "Youread the verification report for aaaaaaa, then /gate 910 verification aaaaaaa <decision>waiting 3 d",
+        "badge": "You",
+        "badgeActor": "you",
+        "badgeClass": "sf-who sf-who-you",
+        "text": "read the verification report for aaaaaaa, then /gate 910 verification aaaaaaa <decision>",
+        "waits": [
+          {
+            "text": "waiting 3 d",
+            "cls": "sf-wait is-late"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/910#spec-review",
+          "title": "Spec review: Passed, spec-v1 approved, 2026-11-22",
+          "ariaLabel": "Spec review: Passed, spec-v1 approved, 2026-11-22",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/910#code-review",
+          "title": "Code review: Not recorded, no structured decision",
+          "ariaLabel": "Code review: Not recorded, no structured decision",
+          "label": "Not recorded"
+        },
+        {
+          "gate": "verification",
+          "status": "in-progress",
+          "tag": "A",
+          "href": "/work-items/910#verification",
+          "title": "Verification: In progress",
+          "ariaLabel": "Verification: In progress",
+          "label": "In progress"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/910"
+      }
+    },
+    {
+      "id": "004",
+      "shippedClass": false,
+      "title": "Dashboard UX/UI refresh and rendered Markdown",
+      "titleHref": "/work-items/004",
+      "stage": "Implementation",
+      "stageTitleAttr": "5. Implementation",
+      "next": {
+        "full": "Youtry the dashboard (npm start --prefix tools/dashboard), then ask for the spec-v2 implementation to be committed for code reviewwaiting today",
+        "badge": "You",
+        "badgeActor": "you",
+        "badgeClass": "sf-who sf-who-you",
+        "text": "try the dashboard (npm start --prefix tools/dashboard), then ask for the spec-v2 implementation to be committed for code review",
+        "waits": [
+          {
+            "text": "waiting today",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/004#spec-review",
+          "title": "Spec review: Passed, spec-v2 approved, 2026-11-28",
+          "ariaLabel": "Spec review: Passed, spec-v2 approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/004#code-review",
+          "title": "Code review: Passed, c8605d7 approved, 2026-11-28",
+          "ariaLabel": "Code review: Passed, c8605d7 approved, 2026-11-28",
+          "label": "Passed"
+        },
+        {
+          "gate": "verification",
+          "status": "failed",
+          "tag": "A",
+          "href": "/work-items/004#verification",
+          "title": "Verification: Failed, c8605d7 changes requested, 2026-11-28",
+          "ariaLabel": "Verification: Failed, c8605d7 changes requested, 2026-11-28",
+          "label": "Failed"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/004"
+      }
+    },
+    {
+      "id": "911",
+      "shippedClass": false,
+      "title": "Fixture B: spec review waiting on the requester",
+      "titleHref": "/work-items/911",
+      "stage": "Spec review",
+      "stageTitleAttr": "4. Spec review",
+      "next": {
+        "full": "Youreview spec-v1, then /spec 911 approve v1 or /spec 911 <feedback>waiting today",
+        "badge": "You",
+        "badgeActor": "you",
+        "badgeClass": "sf-who sf-who-you",
+        "text": "review spec-v1, then /spec 911 approve v1 or /spec 911 <feedback>",
+        "waits": [
+          {
+            "text": "waiting today",
+            "cls": "sf-wait"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "in-progress",
+          "tag": "A",
+          "href": "/work-items/911#spec-review",
+          "title": "Spec review: In progress",
+          "ariaLabel": "Spec review: In progress",
+          "label": "In progress"
+        },
+        {
+          "gate": "code-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Code review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        },
+        {
+          "gate": "verification",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Verification: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/911"
+      }
+    }
+  ],
+  "noRowsMessage": null,
+  "footnote": "Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days."
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/?who=you
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+
+== http://127.0.0.1:8765/?stage=verification  (DOM saved: 08-domf--stage-verification.html, 8587 chars)
+{
+  "url": "/?stage=verification",
+  "documentTitle": "AI Software Factory",
+  "matElements": 0,
+  "backticksInBodyInnerText": 0,
+  "hashDateMatchesChecked": 3,
+  "hashDateMatchesOnMoreThanOneLine": [],
+  "page": "overview",
+  "title": "AI Software Factory",
+  "summary": "Waiting on you: 3 of 7 open items. Longest wait: 910 in Verification, 3 d.",
+  "summaryLink": "/work-items/910#verification",
+  "summaryWaitClass": "sf-wait is-late",
+  "readAt": "Read at 2026-11-28 17:36",
+  "stationGroupLabel": "Stages. Press one to show only its items.",
+  "stations": [
+    {
+      "id": "specification",
+      "label": "Specification",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "spec-review",
+      "label": "Spec review",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "count": "2",
+      "badge": "1 on you",
+      "pressed": "false"
+    },
+    {
+      "id": "code-review",
+      "label": "Code review",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "count": "1",
+      "badge": "1 on you",
+      "pressed": "true"
+    },
+    {
+      "id": "product-review",
+      "label": "Product review",
+      "count": "1",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "ship",
+      "label": "Ship",
+      "count": "0",
+      "badge": "",
+      "pressed": "false"
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped",
+      "count": "4",
+      "badge": "",
+      "pressed": "false"
+    }
+  ],
+  "filters": [
+    {
+      "text": "All 11",
+      "pressed": "true"
+    },
+    {
+      "text": "Waiting on you 3",
+      "pressed": "false"
+    },
+    {
+      "text": "With Claude 3",
+      "pressed": "false"
+    }
+  ],
+  "clearFilters": "Clear filters",
+  "legend": [
+    "passed: Passed",
+    "failed: Failed",
+    "in-progress: In progress",
+    "not-recorded: Not recorded",
+    "not-started: Not started"
+  ],
+  "headers": [
+    "ID",
+    "Item",
+    "Stage",
+    "Next step",
+    "Spec review",
+    "Code review",
+    "Verification",
+    "Product review",
+    "Evidence"
+  ],
+  "rows": [
+    {
+      "id": "910",
+      "shippedClass": false,
+      "title": "Fixture A: verification waiting on the requester",
+      "titleHref": "/work-items/910",
+      "stage": "Verification",
+      "stageTitleAttr": "7. Verification",
+      "next": {
+        "full": "Youread the verification report for aaaaaaa, then /gate 910 verification aaaaaaa <decision>waiting 3 d",
+        "badge": "You",
+        "badgeActor": "you",
+        "badgeClass": "sf-who sf-who-you",
+        "text": "read the verification report for aaaaaaa, then /gate 910 verification aaaaaaa <decision>",
+        "waits": [
+          {
+            "text": "waiting 3 d",
+            "cls": "sf-wait is-late"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "gate": "spec-review",
+          "status": "passed",
+          "tag": "A",
+          "href": "/work-items/910#spec-review",
+          "title": "Spec review: Passed, spec-v1 approved, 2026-11-22",
+          "ariaLabel": "Spec review: Passed, spec-v1 approved, 2026-11-22",
+          "label": "Passed"
+        },
+        {
+          "gate": "code-review",
+          "status": "not-recorded",
+          "tag": "A",
+          "href": "/work-items/910#code-review",
+          "title": "Code review: Not recorded, no structured decision",
+          "ariaLabel": "Code review: Not recorded, no structured decision",
+          "label": "Not recorded"
+        },
+        {
+          "gate": "verification",
+          "status": "in-progress",
+          "tag": "A",
+          "href": "/work-items/910#verification",
+          "title": "Verification: In progress",
+          "ariaLabel": "Verification: In progress",
+          "label": "In progress"
+        },
+        {
+          "gate": "product-review",
+          "status": "not-started",
+          "tag": "SPAN",
+          "href": null,
+          "title": "Product review: Not started",
+          "ariaLabel": null,
+          "label": "Not started"
+        }
+      ],
+      "evidence": {
+        "text": "All evidence",
+        "href": "/work-items/910"
+      }
+    }
+  ],
+  "noRowsMessage": null,
+  "footnote": "Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days."
+}
+events:
+  REQUEST GET http://127.0.0.1:8765/?stage=verification
+  REQUEST GET http://127.0.0.1:8765/main-DYUWPLEL.js
+  REQUEST GET http://127.0.0.1:8765/styles-G2DRDK7Y.css
+  REQUEST GET http://127.0.0.1:8765/api/work-items
+chrome PID 21124 still running after Browser.close: false

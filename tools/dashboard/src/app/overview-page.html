@@ -1,43 +1,73 @@
-<h1>Work items</h1>
 @let s = state();
-@if (s.kind === 'loading') {
-  <p>Loading…</p>
-} @else if (s.kind === 'error') {
-  <p>Could not read the work items: {{ s.message }}</p>
-} @else if (s.kind === 'loaded') {
-  <p class="read-at">Read at {{ s.data.readAt }}</p>
-  <table>
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Title</th>
-        <th>Stage</th>
-        <th>Next actor</th>
-        <th>Spec review</th>
-        <th>Code review</th>
-        <th>Verification</th>
-        <th>Product review</th>
-        <th>Evidence</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (item of s.data.workItems; track item.id) {
-        <tr>
-          <td><a [routerLink]="['/work-items', item.id]">{{ item.id }}</a></td>
-          <td><app-inline-code [text]="item.title" /></td>
-          <td>
-            {{ item.stage }}
-            @if (item.note) {
-              <div class="note">{{ item.note }}</div>
-            }
-          </td>
-          <td><app-inline-code [text]="item.nextActorShort" /></td>
-          @for (gate of item.gates; track gate.id) {
-            <td><app-cell-link [cell]="gate.summary" /></td>
-          }
-          <td><app-cell-link [cell]="item.evidence.summary" /></td>
-        </tr>
+@let f = filters();
+<div class="page sf-view" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+  <h1 class="sf-title">AI Software Factory</h1>
+  @if (s.kind === 'loading') {<p>Loading…</p>}
+  @else if (s.kind === 'error') {<p role="alert">Could not read the work items: {{ s.message }}</p>}
+  @else if (s.kind === 'loaded') {
+    @let sum = summary();
+    @let lg = longest();
+    <p class="sf-lede" id="summary">Waiting on you: <b>{{ sum.waitingOnYou }}</b> of <b>{{ sum.open }}</b> open items.@if (lg) { Longest wait: <a class="sf-id sf-link" [href]="lg.href">{{ lg.id }}</a> in {{ lg.stationLabel }}, <span class="sf-wait" [class.is-late]="lg.late">{{ lg.duration }}</span>.}</p>
+    <p class="sf-read-at">Read at <span class="nowrap">{{ s.readAt }}</span></p>
+
+    <div class="sf-line" role="group" aria-label="Stages. Press one to show only its items.">
+      @for (st of stations(); track st.id) {
+        <button type="button" class="sf-station" [attr.data-station]="st.id" [attr.aria-pressed]="f.stage === st.id ? 'true' : 'false'" (click)="toggleStation(st.id)">
+          <span class="sf-station-label">{{ st.label }}</span>
+          <span class="sf-station-n" [class.is-zero]="st.count === 0">{{ st.count }}</span>
+          <span class="sf-station-foot">@if (st.onYou > 0) {<span class="sf-who sf-who-you" data-actor="you">{{ st.onYou }} on you</span>}</span>
+        </button>
       }
-    </tbody>
-  </table>
-}
+    </div>
+
+    <div class="sf-bar">
+      <div class="sf-seg" role="group" aria-label="Show items by who acts next">
+        <button type="button" class="sf-seg-btn" data-who="" [attr.aria-pressed]="f.who === null ? 'true' : 'false'" (click)="setWho(null)">All <span class="sf-seg-n">{{ sum.total }}</span></button>
+        <button type="button" class="sf-seg-btn" data-who="you" [attr.aria-pressed]="f.who === 'you' ? 'true' : 'false'" (click)="setWho('you')">Waiting on you <span class="sf-seg-n">{{ sum.waitingOnYou }}</span></button>
+        <button type="button" class="sf-seg-btn" data-who="claude" [attr.aria-pressed]="f.who === 'claude' ? 'true' : 'false'" (click)="setWho('claude')">With Claude <span class="sf-seg-n">{{ sum.withClaude }}</span></button>
+      </div>
+      @if (filtersActive()) {<button type="button" class="sf-clear" (click)="clearFilters()">Clear filters</button>}
+      <ul class="sf-legend" aria-label="Gate status">
+        @for (st of legend; track st) {<li [attr.data-status]="st"><i [class]="'sf-dot sf-dot-' + st" aria-hidden="true"></i><span>{{ statusLabel[st] }}</span></li>}
+      </ul>
+    </div>
+
+    @let list = rows();
+    @if (list.length > 0) {
+      <div class="sf-tablewrap">
+        <table class="sf-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Item</th>
+              <th scope="col">Stage</th>
+              <th scope="col">Next step</th>
+              @for (gid of gateIds; track gid; let first = $first) {<th scope="col" class="sf-th-gate" [class.sf-gate-first]="first">{{ gateNames[gid] }}</th>}
+              <th scope="col">Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of list; track row.id) {
+              <tr [attr.data-id]="row.id" [class.is-shipped]="row.station === 'shipped'">
+                <td class="sf-c-id">{{ row.id }}</td>
+                <td class="sf-c-title"><a class="sf-title-link" [href]="'/work-items/' + row.id"><app-inline-code [text]="row.title" /></a></td>
+                <td class="sf-c-stage" [title]="row.stage">{{ row.stationLabel }}@if (row.note) {<div class="note">{{ row.note }}</div>}</td>
+                <td class="sf-c-next"><span class="sf-next">@if (row.shipped; as shipped) {<span class="sf-wait">{{ shipped.label }}</span>} @else {<span class="sf-who" [attr.data-actor]="row.actor" [class.sf-who-you]="row.actor === 'you'">{{ actorLabel[row.actor] }}</span>@if (row.nextStep !== '') {<span class="sf-next-text"><app-inline-code [text]="row.nextStep" /></span>}@if (row.wait; as wait) {<span class="sf-wait" [class.is-late]="wait.late">{{ wait.label }}</span>}}</span></td>
+                @for (gate of row.gates; track gate.id; let first = $first) {
+                  <td class="sf-c-gate" [class.sf-gate-first]="first" [attr.data-gate]="gate.id" [attr.data-label]="gate.name">
+                    <app-gate-status [status]="gate.status" [description]="gate.statusText" [href]="'/work-items/' + row.id + '#' + gate.id" />
+                  </td>
+                }
+                <td class="sf-c-ev"><a class="sf-link" [href]="'/work-items/' + row.id">All evidence</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="sf-note" id="no-rows">{{ emptyMessage() }}</p>
+    }
+
+    <p class="sf-foot">Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days.</p>
+  }
+</div>

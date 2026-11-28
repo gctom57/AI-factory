@@ -11,6 +11,11 @@ export class WorkItemsService {
   load(): Observable<WorkItemsResponse> {
     return this.http.get<WorkItemsResponse>('/api/work-items');
   }
+
+  /** Raw text of a file served under /files/. */
+  loadFile(fileHref: string): Observable<string> {
+    return this.http.get(fileHref, { responseType: 'text' });
+  }
 }
 
 /** Short user-facing description of a failed load. */

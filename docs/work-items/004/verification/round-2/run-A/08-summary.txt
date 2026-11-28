@@ -1,0 +1,130 @@
+
+### /  (page type: overview; url after load: /; mat- elements: 0; backticks in body innerText: 0; hash/date matches checked: 5, on >1 line: [])
+events other than requests: none; requests: 5
+title: "AI Software Factory"
+summary: "Waiting on you: 3 of 7 open items. Longest wait: 910 in Verification, 3 d." (longest-wait link /work-items/910#verification, wait class "sf-wait is-late")
+read at: "Read at 2026-11-28 17:35"
+stations: Specification 1 (pressed=false) | Spec review 1 [1 on you] (pressed=false) | Implementation 2 [1 on you] (pressed=false) | Code review 1 (pressed=false) | Verification 1 [1 on you] (pressed=false) | Product review 1 (pressed=false) | Ship 0 (pressed=false) | Shipped 4 (pressed=false)
+filters: All 11 (pressed=true) | Waiting on you 3 (pressed=false) | With Claude 3 (pressed=false); Clear filters: null
+legend: passed: Passed | failed: Failed | in-progress: In progress | not-recorded: Not recorded | not-started: Not started
+headers: ID | Item | Stage | Next step | Spec review | Code review | Verification | Product review | Evidence
+no-rows message: null
+- row 910 (is-shipped=false) title "Fixture A: verification waiting on the requester" -> /work-items/910; stage "Verification" title="7. Verification"
+    next: badge="You" (actor=you, class="sf-who sf-who-you") text="read the verification report for aaaaaaa, then /gate 910 verification aaaaaaa <decision>" waits=[{"text":"waiting 3 d","cls":"sf-wait is-late"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/910#spec-review title="Spec review: Passed, spec-v1 approved, 2026-11-22" aria-label="Spec review: Passed, spec-v1 approved, 2026-11-22"
+    gate code-review: data-status=not-recorded <A> label="Not recorded" href=/work-items/910#code-review title="Code review: Not recorded, no structured decision" aria-label="Code review: Not recorded, no structured decision"
+    gate verification: data-status=in-progress <A> label="In progress" href=/work-items/910#verification title="Verification: In progress" aria-label="Verification: In progress"
+    gate product-review: data-status=not-started <SPAN> label="Not started" href=null title="Product review: Not started" aria-label=null
+    evidence: "All evidence" -> /work-items/910
+- row 004 (is-shipped=false) title "Dashboard UX/UI refresh and rendered Markdown" -> /work-items/004; stage "Implementation" title="5. Implementation"
+    next: badge="You" (actor=you, class="sf-who sf-who-you") text="try the dashboard (npm start --prefix tools/dashboard), then ask for the spec-v2 implementation to be committed for code review" waits=[{"text":"waiting today","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/004#spec-review title="Spec review: Passed, spec-v2 approved, 2026-11-28" aria-label="Spec review: Passed, spec-v2 approved, 2026-11-28"
+    gate code-review: data-status=passed <A> label="Passed" href=/work-items/004#code-review title="Code review: Passed, c8605d7 approved, 2026-11-28" aria-label="Code review: Passed, c8605d7 approved, 2026-11-28"
+    gate verification: data-status=failed <A> label="Failed" href=/work-items/004#verification title="Verification: Failed, c8605d7 changes requested, 2026-11-28" aria-label="Verification: Failed, c8605d7 changes requested, 2026-11-28"
+    gate product-review: data-status=not-started <SPAN> label="Not started" href=null title="Product review: Not started" aria-label=null
+    evidence: "All evidence" -> /work-items/004
+- row 911 (is-shipped=false) title "Fixture B: spec review waiting on the requester" -> /work-items/911; stage "Spec review" title="4. Spec review"
+    next: badge="You" (actor=you, class="sf-who sf-who-you") text="review spec-v1, then /spec 911 approve v1 or /spec 911 <feedback>" waits=[{"text":"waiting today","cls":"sf-wait"}]
+    gate spec-review: data-status=in-progress <A> label="In progress" href=/work-items/911#spec-review title="Spec review: In progress" aria-label="Spec review: In progress"
+    gate code-review: data-status=not-started <SPAN> label="Not started" href=null title="Code review: Not started" aria-label=null
+    gate verification: data-status=not-started <SPAN> label="Not started" href=null title="Verification: Not started" aria-label=null
+    gate product-review: data-status=not-started <SPAN> label="Not started" href=null title="Product review: Not started" aria-label=null
+    evidence: "All evidence" -> /work-items/911
+- row 915 (is-shipped=false) title "Fixture F: product review by someone else" -> /work-items/915; stage "Product review" title="8. Product review"
+    next: badge="Other" (actor=other, class="sf-who") text="Someone else: run the product review in a fresh project." waits=[{"text":"for 2 d","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/915#spec-review title="Spec review: Passed, spec-v1 approved, 2026-11-22" aria-label="Spec review: Passed, spec-v1 approved, 2026-11-22"
+    gate code-review: data-status=not-recorded <A> label="Not recorded" href=/work-items/915#code-review title="Code review: Not recorded, no structured decision" aria-label="Code review: Not recorded, no structured decision"
+    gate verification: data-status=not-recorded <A> label="Not recorded" href=/work-items/915#verification title="Verification: Not recorded, no structured decision" aria-label="Verification: Not recorded, no structured decision"
+    gate product-review: data-status=in-progress <A> label="In progress" href=/work-items/915#product-review title="Product review: In progress" aria-label="Product review: In progress"
+    evidence: "All evidence" -> /work-items/915
+- row 912 (is-shipped=false) title "Fixture C: code review with Claude" -> /work-items/912; stage "Code review" title="6. Code review"
+    next: badge="Claude" (actor=claude, class="sf-who") text="prepare the code-review summary for bbbbbbb" waits=[{"text":"for 1 d","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/912#spec-review title="Spec review: Passed, spec-v1 approved, 2026-11-26" aria-label="Spec review: Passed, spec-v1 approved, 2026-11-26"
+    gate code-review: data-status=in-progress <A> label="In progress" href=/work-items/912#code-review title="Code review: In progress" aria-label="Code review: In progress"
+    gate verification: data-status=not-started <SPAN> label="Not started" href=null title="Verification: Not started" aria-label=null
+    gate product-review: data-status=not-started <SPAN> label="Not started" href=null title="Product review: Not started" aria-label=null
+    evidence: "All evidence" -> /work-items/912
+- row 913 (is-shipped=false) title "Fixture D: back in implementation after verification" -> /work-items/913; stage "Implementation" title="5. Implementation"
+    next: badge="Claude" (actor=claude, class="sf-who") text="fix the verification findings on ccccccc" waits=[{"text":"since today","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/913#spec-review title="Spec review: Passed, spec-v1 approved, 2026-11-25" aria-label="Spec review: Passed, spec-v1 approved, 2026-11-25"
+    gate code-review: data-status=passed <A> label="Passed" href=/work-items/913#code-review title="Code review: Passed, ccccccc approved, 2026-11-26" aria-label="Code review: Passed, ccccccc approved, 2026-11-26"
+    gate verification: data-status=failed <A> label="Failed" href=/work-items/913#verification title="Verification: Failed, ccccccc changes requested, 2026-11-28" aria-label="Verification: Failed, ccccccc changes requested, 2026-11-28"
+    gate product-review: data-status=not-started <SPAN> label="Not started" href=null title="Product review: Not started" aria-label=null
+    evidence: "All evidence" -> /work-items/913
+- row 916 (is-shipped=false) title "Fixture G: long next step" -> /work-items/916; stage "Specification" title="3. Specification"
+    next: badge="Claude" (actor=claude, class="sf-who") text="regenerate the evidence index for the dashboard fixtures under docs/work-items/916/verification/run-A/outputs/rendered-pages/x.txt and compare it line by line with the previous index before drafting" waits=[{"text":"since today","cls":"sf-wait"}]
+    gate spec-review: data-status=not-started <SPAN> label="Not started" href=null title="Spec review: Not started" aria-label=null
+    gate code-review: data-status=not-started <SPAN> label="Not started" href=null title="Code review: Not started" aria-label=null
+    gate verification: data-status=not-started <SPAN> label="Not started" href=null title="Verification: Not started" aria-label=null
+    gate product-review: data-status=not-started <SPAN> label="Not started" href=null title="Product review: Not started" aria-label=null
+    evidence: "All evidence" -> /work-items/916
+- row 003 (is-shipped=true) title "Local work-item dashboard" -> /work-items/003; stage "Shipped" title="10. Monitor"
+    next: badge=null (actor=null, class=null) text=null waits=[{"text":"Shipped 28 Nov","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/003#spec-review title="Spec review: Passed, spec-v4 approved, 2026-11-27" aria-label="Spec review: Passed, spec-v4 approved, 2026-11-27"
+    gate code-review: data-status=passed <A> label="Passed" href=/work-items/003#code-review title="Code review: Passed, 9e5fa9a approved, 2026-11-28" aria-label="Code review: Passed, 9e5fa9a approved, 2026-11-28"
+    gate verification: data-status=passed <A> label="Passed" href=/work-items/003#verification title="Verification: Passed, 9e5fa9a approved, 2026-11-28" aria-label="Verification: Passed, 9e5fa9a approved, 2026-11-28"
+    gate product-review: data-status=passed <A> label="Passed" href=/work-items/003#product-review title="Product review: Passed, 9e5fa9a approved, 2026-11-28" aria-label="Product review: Passed, 9e5fa9a approved, 2026-11-28"
+    evidence: "All evidence" -> /work-items/003
+- row 002 (is-shipped=true) title "Gate feedback recorded on the work item, linked to commits" -> /work-items/002; stage "Shipped" title="10. Monitor"
+    next: badge=null (actor=null, class=null) text=null waits=[{"text":"Shipped 27 Nov","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/002#spec-review title="Spec review: Passed, spec-v3 approved, 2026-11-27" aria-label="Spec review: Passed, spec-v3 approved, 2026-11-27"
+    gate code-review: data-status=passed <A> label="Passed" href=/work-items/002#code-review title="Code review: Passed, b1b5c98 approved, 2026-11-27" aria-label="Code review: Passed, b1b5c98 approved, 2026-11-27"
+    gate verification: data-status=passed <A> label="Passed" href=/work-items/002#verification title="Verification: Passed, b1b5c98 approved, 2026-11-27" aria-label="Verification: Passed, b1b5c98 approved, 2026-11-27"
+    gate product-review: data-status=passed <A> label="Passed" href=/work-items/002#product-review title="Product review: Passed, b1b5c98 approved, 2026-11-27" aria-label="Product review: Passed, b1b5c98 approved, 2026-11-27"
+    evidence: "All evidence" -> /work-items/002
+- row 001 (is-shipped=true) title "/spec, request → reviewable specification" -> /work-items/001; stage "Shipped" title="10. Monitor"
+    next: badge=null (actor=null, class=null) text=null waits=[{"text":"Shipped 27 Nov","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/001#spec-review title="Spec review: Passed, spec-v2 approved, 2026-11-27" aria-label="Spec review: Passed, spec-v2 approved, 2026-11-27"
+    gate code-review: data-status=not-recorded <A> label="Not recorded" href=/work-items/001#code-review title="Code review: Not recorded, no structured decision" aria-label="Code review: Not recorded, no structured decision"
+    gate verification: data-status=not-recorded <A> label="Not recorded" href=/work-items/001#verification title="Verification: Not recorded, no structured decision" aria-label="Verification: Not recorded, no structured decision"
+    gate product-review: data-status=not-recorded <A> label="Not recorded" href=/work-items/001#product-review title="Product review: Not recorded, no structured decision" aria-label="Product review: Not recorded, no structured decision"
+    evidence: "All evidence" -> /work-items/001
+- row 914 (is-shipped=true) title "Fixture E: shipped item" -> /work-items/914; stage "Shipped" title="10. Monitor"
+    next: badge=null (actor=null, class=null) text=null waits=[{"text":"Shipped 20 Nov","cls":"sf-wait"}]
+    gate spec-review: data-status=passed <A> label="Passed" href=/work-items/914#spec-review title="Spec review: Passed, spec-v1 approved, 2026-11-15" aria-label="Spec review: Passed, spec-v1 approved, 2026-11-15"
+    gate code-review: data-status=not-recorded <A> label="Not recorded" href=/work-items/914#code-review title="Code review: Not recorded, no structured decision" aria-label="Code review: Not recorded, no structured decision"
+    gate verification: data-status=not-recorded <A> label="Not recorded" href=/work-items/914#verification title="Verification: Not recorded, no structured decision" aria-label="Verification: Not recorded, no structured decision"
+    gate product-review: data-status=not-recorded <A> label="Not recorded" href=/work-items/914#product-review title="Product review: Not recorded, no structured decision" aria-label="Product review: Not recorded, no structured decision"
+    evidence: "All evidence" -> /work-items/914
+footnote: "Each status opens the evidence behind it. Not started: no evidence yet. Not recorded: evidence exists but no decision was recorded with /gate. Waits count whole days since the item's last history line; a wait on you turns amber from 2 days."
+
+### /work-items/913  (page type: evidence; url after load: /work-items/913; mat- elements: 0; backticks in body innerText: 0; hash/date matches checked: 41, on >1 line: [])
+events other than requests: none; requests: 4
+back: {"text":"← All items","href":"/"}
+meta: "913Stage: Implementation"
+h1: "Fixture D: back in implementation after verification"
+next step: "Next step: Claude: fix the verification findings on ccccccc. Then commit the fix for code review.since today"
+status link: {"text":"status.md","href":"/view/913/status.md"}
+read at: "Read at 2026-11-28 17:35"
+not-found text: []
+card order: spec-review, code-review, verification, product-review, other-stages, history
+- card #spec-review heading="Spec review" status=passed <SPAN> label="Passed" title="Spec review: Passed, spec-v1 approved, 2026-11-25" is-target=false
+    question: "Is the spec complete, testable and approved before any code is written?"; empty note: null; entries: 2
+      evidence [dot sf-dot sf-dot-info] title="Approval of spec-v1 (see Approval)" hrefs=[] code-in-title=[] ref="n/a" code-in-ref=[] meta="4. Spec review · n/a (requester) · 2026-11-25"
+      decision/approved [dot sf-dot sf-dot-passed] title="Approved" hrefs=["/view/913/status.md"] code-in-title=[] ref="spec-v1" code-in-ref=[] meta="Decision · requester · 2026-11-25 · Passed"
+- card #code-review heading="Code review" status=passed <SPAN> label="Passed" title="Code review: Passed, ccccccc approved, 2026-11-26" is-target=false
+    question: "Does the change do what the spec says, safely and readably?"; empty note: null; entries: 2
+      evidence [dot sf-dot sf-dot-info] title="feedback/code-review-ccccccc.md, round 1: commit ccccccc, approved" hrefs=["/view/913/feedback/code-review-ccccccc.md"] code-in-title=["ccccccc"] ref="b1b5c98" code-in-ref=[] meta="6. Code review · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-26"
+      decision/approved [dot sf-dot sf-dot-passed] title="Round 1: approved" hrefs=["/view/913/feedback/code-review-ccccccc.md"] code-in-title=[] ref="ccccccc" code-in-ref=["ccccccc"] meta="Decision · requester · 2026-11-26 · Passed"
+- card #verification heading="Verification" status=failed <SPAN> label="Failed" title="Verification: Failed, ccccccc changes requested, 2026-11-28" is-target=false
+    question: "Do the tests, checks and end-to-end runs pass on the change?"; empty note: null; entries: 4
+      evidence [dot sf-dot sf-dot-info] title="feedback/verification-ccccccc.md, round 1: commit ccccccc, approved" hrefs=["/view/913/feedback/verification-ccccccc.md"] code-in-title=["ccccccc"] ref="b1b5c98" code-in-ref=[] meta="7. Verification · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-27"
+      decision/approved [dot sf-dot sf-dot-passed] title="Round 1: approved" hrefs=["/view/913/feedback/verification-ccccccc.md"] code-in-title=[] ref="ccccccc" code-in-ref=["ccccccc"] meta="Decision · requester · 2026-11-27 · Passed"
+      evidence [dot sf-dot sf-dot-info] title="feedback/verification-ccccccc.md, round 2: commit ccccccc, changes requested" hrefs=["/view/913/feedback/verification-ccccccc.md"] code-in-title=["ccccccc"] ref="b1b5c98" code-in-ref=[] meta="7. Verification · n/a (requester); recorded by /gate, claude-opus-5-5 · 2026-11-28"
+      decision/changes requested [dot sf-dot sf-dot-failed] title="Round 2: changes requested" hrefs=["/view/913/feedback/verification-ccccccc.md"] code-in-title=[] ref="ccccccc" code-in-ref=["ccccccc"] meta="Decision · requester · 2026-11-28 · Failed"
+- card #product-review heading="Product review" status=not-started <SPAN> label="Not started" title="Product review: Not started" is-target=false
+    question: "Does the running result match what was asked for?"; empty note: "No evidence yet. This gate has not started."; entries: 0
+Other stages:
+  group 1 heading="1. Intake" entries=1
+      evidence [dot sf-dot sf-dot-info] title="Fixture request" hrefs=[] code-in-title=[] ref="n/a" code-in-ref=[] meta="1. Intake · n/a (requester) · 2026-11-25"
+  group 2 heading="2. Triage" entries=1
+      evidence [dot sf-dot sf-dot-info] title="Fixture triage" hrefs=[] code-in-title=[] ref="b1b5c98" code-in-ref=[] meta="2. Triage · claude-opus-5-5 · 2026-11-25"
+  group 3 heading="3. Specification" entries=1
+      evidence [dot sf-dot sf-dot-info] title="spec-v1.md" hrefs=["/view/913/spec-v1.md"] code-in-title=[] ref="b1b5c98" code-in-ref=[] meta="3. Specification · claude-opus-5-5 · 2026-11-25"
+  group 5 heading="5. Implementation" entries=1
+      evidence [dot sf-dot sf-dot-info] title="Commit ccccccc" hrefs=[] code-in-title=["ccccccc"] ref="b1b5c98" code-in-ref=[] meta="5. Implementation · claude-opus-5-5 · 2026-11-25"
+history lines: 4
+  1. 2026-11-25work item created; spec-v1 approved; implemented in ccccccc.
+  2. 2026-11-26code review of ccccccc, round 1: approved (recorded with /gate in feedback/code-review-ccccccc.md); stage 7. Verification.
+  3. 2026-11-27verification of ccccccc, round 1: approved (recorded with /gate in feedback/verification-ccccccc.md).
+  4. 2026-11-28verification of ccccccc, round 2: changes requested (recorded with /gate in feedback/verification-ccccccc.md); stage 5. Implementation.

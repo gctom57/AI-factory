@@ -70,12 +70,12 @@ describe('fixture snapshot (docs/work-items copy)', () => {
       }
     });
 
-    it('reports the evidence summary and strips anchors from links', () => {
+    it('reports the evidence summary and keeps anchors in links', () => {
       const w = byId(fixtureResponse, '001');
       assert.deepEqual(w.evidence.summary, { text: '14 rows; latest: 9. Ship', href: null });
       assert.equal(w.evidence.rows.length, 14);
       const row0Link = w.evidence.rows[0]?.evidence.find((s) => s.kind === 'link');
-      assert.deepEqual(row0Link, { kind: 'link', text: 'idea.md', href: '/files/001/idea.md' });
+      assert.deepEqual(row0Link, { kind: 'link', text: 'idea.md', href: '/files/001/idea.md#original-request' });
     });
 
     it('keeps run-A and run-B directory links with null href', () => {
@@ -205,8 +205,183 @@ describe('fixture snapshot (docs/work-items copy)', () => {
   });
 
   it('readWorkItem returns the same item as the list for 002', async () => {
-    const single = await readWorkItem(FIXTURES, '002');
+    const single = await readWorkItem(FIXTURES, '002', FIXTURE_NOW);
     assert.deepEqual(single, byId(fixtureResponse, '002'));
+  });
+});
+
+describe('derived values (fixtures 001 and 002, fixed clock)', () => {
+  it('002 is shipped on 27 Nov, has 15 History lines and all four gates passed', () => {
+    const w = byId(fixtureResponse, '002');
+    assert.equal(w.station, 'shipped');
+    assert.equal(w.stationLabel, 'Shipped');
+    assert.equal(w.actor, 'you');
+    assert.equal(w.nextStep, '');
+    assert.deepEqual(w.shipped, { date: '2026-11-27', label: 'Shipped 27 Nov' });
+    assert.equal(w.wait, null);
+    assert.equal(w.history.length, 15);
+    assert.equal(w.history[0]?.date, '2026-11-27');
+    for (const g of w.gates) assert.equal(g.status, 'passed', g.id);
+    assert.equal(
+      gateOf(w, 'verification').statusText,
+      'Verification: Passed, b1b5c98 approved, 2026-11-27',
+    );
+  });
+
+  it('001 has spec review passed, the other three gates not recorded, shipped 27 Nov', () => {
+    const w = byId(fixtureResponse, '001');
+    assert.equal(w.station, 'shipped');
+    assert.deepEqual(w.shipped, { date: '2026-11-27', label: 'Shipped 27 Nov' });
+    assert.equal(w.wait, null);
+    assert.equal(gateOf(w, 'spec-review').status, 'passed');
+    for (const id of ['code-review', 'verification', 'product-review'] as const) {
+      assert.equal(gateOf(w, id).status, 'not-recorded', id);
+    }
+  });
+});
+
+describe('ui fixtures at 2026-12-10 12:00', () => {
+  const UI_FIXTURES = path.resolve(import.meta.dirname, 'fixtures/ui');
+  const UI_NOW = new Date(2026, 11, 10, 12, 0);
+  const LONG_NEXT_STEP = 'rewrite the overview so that every next step, including long ones like this one, '
+    + 'which mentions `tools/dashboard/src/app/overview-page.html`, wraps onto further lines instead of being clipped';
+  let order: WorkItemsResponse;
+  let misc: WorkItemsResponse;
+
+  before(async () => {
+    order = await readWorkItems(path.join(UI_FIXTURES, 'order'), UI_NOW);
+    misc = await readWorkItems(path.join(UI_FIXTURES, 'misc'), UI_NOW);
+  });
+
+  it('order lists 901 to 905 in id order', () => {
+    assert.deepEqual(order.workItems.map((w) => w.id), ['901', '902', '903', '904', '905']);
+  });
+
+  it('901 waits on the requester for 3 days (late) in verification, with verification in progress', () => {
+    const w = byId(order, '901');
+    assert.equal(w.station, 'verification');
+    assert.equal(w.actor, 'you');
+    assert.equal(w.nextStep, 'decide on the verification of `aaaaaaa`, then `/gate 901 verification aaaaaaa <decision>`');
+    assert.deepEqual(w.wait, { days: 3, duration: '3 d', label: 'waiting 3 d', late: true });
+    assert.equal(gateOf(w, 'spec-review').status, 'not-started');
+    assert.equal(gateOf(w, 'code-review').status, 'not-recorded');
+    assert.equal(gateOf(w, 'verification').status, 'in-progress');
+    assert.equal(gateOf(w, 'product-review').status, 'not-started');
+  });
+
+  it('902 waits on the requester since today, not late, in spec review', () => {
+    const w = byId(order, '902');
+    assert.equal(w.station, 'spec-review');
+    assert.equal(w.actor, 'you');
+    assert.deepEqual(w.wait, { days: 0, duration: 'today', label: 'waiting today', late: false });
+    assert.equal(gateOf(w, 'spec-review').status, 'in-progress');
+  });
+
+  it('903 is with Claude for 1 day in code review, code review in progress', () => {
+    const w = byId(order, '903');
+    assert.equal(w.station, 'code-review');
+    assert.equal(w.actor, 'claude');
+    assert.equal(w.nextStep, 'prepare the code review of `ccccccc`');
+    assert.deepEqual(w.wait, { days: 1, duration: '1 d', label: 'for 1 d', late: false });
+    assert.equal(gateOf(w, 'code-review').status, 'in-progress');
+  });
+
+  it('904 is with Claude for 2 days in implementation, code passed, verification failed', () => {
+    const w = byId(order, '904');
+    assert.equal(w.station, 'implementation');
+    assert.equal(w.actor, 'claude');
+    assert.deepEqual(w.wait, { days: 2, duration: '2 d', label: 'for 2 d', late: false });
+    assert.equal(gateOf(w, 'code-review').status, 'passed');
+    assert.equal(gateOf(w, 'verification').status, 'failed');
+    assert.equal(
+      gateOf(w, 'verification').statusText,
+      'Verification: Failed, ddddddd changes requested, 2026-12-08',
+    );
+    assert.equal(gateOf(w, 'product-review').status, 'not-started');
+  });
+
+  it('905 is shipped on 1 Dec with no next step and no wait', () => {
+    const w = byId(order, '905');
+    assert.equal(w.station, 'shipped');
+    assert.equal(w.nextStep, '');
+    assert.equal(w.wait, null);
+    assert.deepEqual(w.shipped, { date: '2026-12-01', label: 'Shipped 1 Dec' });
+  });
+
+  it('906 has the Other actor and keeps its next step unchanged', () => {
+    const w = byId(misc, '906');
+    assert.equal(w.station, 'product-review');
+    assert.equal(w.actor, 'other');
+    assert.equal(w.nextStep, 'Someone else: check the release notes with the team.');
+    // Last History line is dated 2026-12-09, one day before the fixed date.
+    assert.deepEqual(w.wait, { days: 1, duration: '1 d', label: 'for 1 d', late: false });
+  });
+
+  it('907 keeps the long next step whole, with Claude as actor', () => {
+    const w = byId(misc, '907');
+    assert.equal(w.station, 'implementation');
+    assert.equal(w.actor, 'claude');
+    assert.equal(w.nextStep, LONG_NEXT_STEP);
+    // Last History line is dated 2026-12-10, the fixed date itself.
+    assert.deepEqual(w.wait, { days: 0, duration: 'today', label: 'since today', late: false });
+  });
+});
+
+describe('History parsing edge cases', () => {
+  let tmp = '';
+  let r: WorkItemsResponse;
+
+  before(async () => {
+    tmp = await mkdtemp(path.join(os.tmpdir(), 'dashboard-history-'));
+    const itemDir = path.join(tmp, '011');
+    await mkdir(itemDir, { recursive: true });
+    await writeFile(path.join(itemDir, 'status.md'), [
+      '# Status', '',
+      '- **Title:** History cases',
+      '- **Current stage:** 5. Implementation',
+      '- **Next actor:** Claude: do it.', '',
+      '## History', '',
+      '- no date at all',
+      '- 2026-11-27: see [idea](idea.md) and `x`',
+      '* 2026-12-01: starred bullet',
+      '- 2026-12-02 no colon', '',
+    ].join('\n'));
+    r = await readWorkItems(tmp, FIXTURE_NOW);
+  });
+
+  after(async () => {
+    if (tmp !== '') await rm(tmp, { recursive: true, force: true });
+  });
+
+  it('a History line without a leading date has date null and its whole text', () => {
+    assert.deepEqual(byId(r, '011').history[0], {
+      date: null,
+      text: [{ kind: 'text', text: 'no date at all', href: null }],
+    });
+  });
+
+  it('a link in a dated History line is a link segment with a /files/ href', () => {
+    const h = byId(r, '011').history[1];
+    assert.equal(h?.date, '2026-11-27');
+    assert.deepEqual(h?.text, [
+      { kind: 'text', text: 'see ', href: null },
+      { kind: 'link', text: 'idea', href: '/files/011/idea.md' },
+      { kind: 'text', text: ' and ', href: null },
+      { kind: 'code', text: 'x', href: null },
+    ]);
+  });
+
+  it('a star bullet is a History line too', () => {
+    assert.equal(byId(r, '011').history[2]?.date, '2026-12-01');
+  });
+
+  it('a date without a colon is not a dated line', () => {
+    assert.equal(byId(r, '011').history[3]?.date, null);
+  });
+
+  it('the wait counts from the last dated History line', async () => {
+    const w = await readWorkItem(tmp, '011', new Date(2026, 11, 3, 12, 0));
+    assert.deepEqual(w.wait, { days: 2, duration: '2 d', label: 'for 2 d', late: false });
   });
 });
 
@@ -409,7 +584,9 @@ describe('firstSentence', () => {
 
 describe('toFileUrl (work item 002)', () => {
   const cases: Array<[string, string | null]> = [
-    ['idea.md#triage', '/files/002/idea.md'],
+    ['idea.md#triage', '/files/002/idea.md#triage'],
+    ['a.md?x=1#frag', '/files/002/a.md#frag'],
+    ['idea.md#', '/files/002/idea.md'],
     ['feedback/x.md', '/files/002/feedback/x.md'],
     ['../001/status.md', '/files/001/status.md'],
     ['../../CLAUDE.md', null],
@@ -438,13 +615,61 @@ describe('formatReadAt', () => {
 });
 
 describe('parseInline', () => {
-  it('returns code, link and text segments with stripped anchors', () => {
+  it('returns code, link and text segments, keeping anchors', () => {
     assert.deepEqual(parseInline('see `x` and [a](idea.md#t)', '002'), [
       { kind: 'text', text: 'see ', href: null },
       { kind: 'code', text: 'x', href: null },
       { kind: 'text', text: ' and ', href: null },
-      { kind: 'link', text: 'a', href: '/files/002/idea.md' },
+      { kind: 'link', text: 'a', href: '/files/002/idea.md#t' },
     ]);
+  });
+});
+
+describe('evidence links with fragments still order gate decisions', () => {
+  let tmp = '';
+  let r: WorkItemsResponse;
+
+  before(async () => {
+    tmp = await mkdtemp(path.join(os.tmpdir(), 'dashboard-fragment-'));
+    const itemDir = path.join(tmp, '010');
+    await mkdir(path.join(itemDir, 'feedback'), { recursive: true });
+    await writeFile(path.join(itemDir, 'feedback', 'verification-aaaaaaa.md'), [
+      '# 010 — Verification of aaaaaaa', '',
+      '## Feedback (verbatim), 2026-11-25', '',
+      '- **Round:** 1',
+      '- **Outcome:** approved', '',
+      '> approved text', '',
+    ].join('\n'));
+    await writeFile(path.join(itemDir, 'feedback', 'verification-bbbbbbb.md'), [
+      '# 010 — Verification of bbbbbbb', '',
+      '## Feedback (verbatim), 2026-11-26', '',
+      '- **Round:** 1',
+      '- **Outcome:** changes requested', '',
+      '> changes text', '',
+    ].join('\n'));
+    await writeFile(path.join(itemDir, 'status.md'), [
+      '# Status', '',
+      '- **Title:** Fragment ordering case',
+      '- **Current stage:** 7. Verification',
+      '- **Next actor:** Claude.', '',
+      '## Evidence', '',
+      '| Stage | Evidence | Date | Model | Workflow revision |',
+      '|---|---|---|---|---|',
+      '| 7. Verification | [b](feedback/verification-bbbbbbb.md#round-1) | 2026-11-26 | claude-opus-5-5 | bbbbbbb |',
+      '| 7. Verification | [a](feedback/verification-aaaaaaa.md#round-1) | 2026-11-25 | claude-opus-5-5 | aaaaaaa |',
+      '',
+    ].join('\n'));
+    r = await readWorkItems(tmp, FIXTURE_NOW);
+  });
+
+  after(async () => {
+    if (tmp !== '') await rm(tmp, { recursive: true, force: true });
+  });
+
+  it('orders verification decisions by evidence order despite the fragments', () => {
+    const v = gateOf(byId(r, '010'), 'verification');
+    assert.deepEqual(v.decisions.map((d) => d.label), ['bbbbbbb', 'aaaaaaa']);
+    assert.deepEqual(v.summary.href, '/files/010/feedback/verification-aaaaaaa.md');
   });
 });
 

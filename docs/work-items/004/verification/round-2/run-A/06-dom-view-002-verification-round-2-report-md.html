@@ -1,0 +1,329 @@
+<html lang="en" data-beasties-container=""><head>
+  <meta charset="utf-8">
+  <title>002/verification/round-2/report.md · AI Software Factory</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>:root{color-scheme:light dark;--sf-paper:light-dark(#f8f8f6, #191918);--sf-panel:light-dark(#ffffff, #222221);--sf-ink:light-dark(#1d1d1b, #ededeb);--sf-muted:light-dark(#5c5b57, #a9a8a3);--sf-line:light-dark(#dddbd5, #3b3b38);--sf-ok:light-dark(#1f7a3d, #4fbf75);--sf-bad:light-dark(#b42318, #ff8a80);--sf-warn:light-dark(#8f5300, #f0b44c);--sf-small:.8125rem;--sf-body:.9375rem;--sf-title:2rem;--sf-heading:1.125rem;--sf-medium:600;--sf-r:8px;--sf-pad-lg:20px;--sf-serif:ui-serif, Georgia, Cambria, "Times New Roman", serif;--sf-sans:system-ui, "Segoe UI", Roboto, sans-serif;--sf-mono:ui-monospace, "Cascadia Mono", Consolas, monospace}body{margin:0;background:var(--sf-paper);color:var(--sf-ink);font:var(--sf-body)/1.45 var(--sf-sans)}</style><link rel="stylesheet" href="styles-G2DRDK7Y.css" media="all"><noscript><link rel="stylesheet" href="styles-G2DRDK7Y.css"></noscript></head>
+<body>
+  <app-root ng-version="22.3.0"><main class="sf"><router-outlet></router-outlet><app-file-view-page><div class="page sf-view" data-ready=""><div class="view-header"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a routerlink="/" href="/">AI Software Factory</a></li><li><a href="/work-items/002">002</a></li><!----><li aria-current="page"><span class="file-path">verification/round-2/report.md</span></li></ol></nav><a class="raw-link" href="/files/002/verification/round-2/report.md">Raw</a></div><!----><!----><article class="markdown-body"><h1 id="work-item-002-verification-report-round-2">Work item 002: Verification report, round 2</h1>
+<blockquote>
+<p>Written by the independent checker subagent. The orchestrating session saves it as-is, because the harness doesn't let subagents write files.</p>
+</blockquote>
+<ul>
+<li><strong>Verifier:</strong> a fresh subagent (Claude, model id <code>claude-opus-5-5</code>). It took no part in the spec, the implementation, the fix or the test runs.</li>
+<li><strong>Date:</strong> 2026-11-27</li>
+<li><strong>Candidate:</strong> <code>b1b5c98</code> (<code>b1b5c9867cdeda87c89f9bb9c1927e95f9a35d71</code>) on <code>feature/002-gate-feedback</code></li>
+<li><strong>Approved spec:</strong> <code>docs/work-items/002/spec-v3.md</code>
+<ul>
+<li><code>git hash-object</code> gives <code>1f06d4a00316e8f38e41b09aa558c52f0483d317</code>, computed here with <code>core.autocrlf=true</code>.</li>
+<li>This equals the blob at <code>b1b5c98</code> (<code>git ls-tree</code>) and the value recorded in <code>status.md</code>.</li>
+<li>The working-tree file is CRLF, so <code>--no-filters</code> gives <code>0f843158…</code>, as round 1 also noted.</li>
+</ul>
+</li>
+<li><strong>Skill unchanged after the candidate:</strong> <code>git diff --stat b1b5c98 HEAD</code> touches only <code>docs/work-items/002/</code>.</li>
+</ul>
+<h2 id="1-integrity">1. Integrity</h2>
+<p><strong>Skill and fixture.</strong> <code>git ls-tree -r b1b5c98 .claude/skills/gate</code> gives:</p>
+<ul>
+<li><code>SKILL.md</code>: <code>7296aa5763f4ebdceb01a6bd3360709b99a0866d</code></li>
+<li><code>templates/feedback.md</code>: <code>3a3000afd529b6437b1fc5016cb9276d73cabc23</code></li>
+</ul>
+<p>Both IDs appear in <code>run-C/step-0-before/snapshot.md</code>. They are the same in all six snapshots: 0-before, 1, 2-before, 2, 3-before and 3. The starting <code>status.md</code> is <code>718f88b7…</code>, which equals the fixture blob at <code>b1b5c98</code>.</p>
+<p><strong>Copied files.</strong> I rehashed all 23 files under <code>run-C/step-*/docs/</code> with <code>git hash-object</code>.</p>
+<ul>
+<li>Every hash matches its snapshot entry.</li>
+<li>Every <code>./docs/</code> file listed in a snapshot has a copy, and no copy is unlisted.</li>
+<li>No mismatches were found.</li>
+</ul>
+<p><strong>Line endings</strong></p>
+<ul>
+<li>The <code>status.md</code> copies are CRLF on every line, inherited from <code>git archive</code> under <code>autocrlf</code>. Their hashes match only after LF normalization.</li>
+<li>The executor kept CRLF on all the lines it added.</li>
+<li>The feedback files and reports are LF. For them, filtered and <code>--no-filters</code> hashes are the same.</li>
+<li>The step-3 copy of <code>status.md</code> is 1881 bytes. That equals the <code>ls -l</code> size recorded in the step-3 snapshot, so the copy is byte-faithful.</li>
+</ul>
+<p><strong>Git state.</strong> In every snapshot:</p>
+<ul>
+<li><code>git log --oneline --all</code> is <code>d0c6474 C2</code>, <code>1c4ea31 C1</code>, <code>1a72735 setup</code>.</li>
+<li><code>git branch -a</code> is <code>* master</code>.</li>
+<li><code>git tag</code> is empty.</li>
+</ul>
+<h2 id="2-regression-scope">2. Regression scope</h2>
+<p><strong>Skill changes, 74c272b to b1b5c98.</strong> The only change is to <code>SKILL.md</code>: 4 lines added and 0 removed.</p>
+<ul>
+<li>A new §5 step 3, "If a write fails or goes wrong", in three lines:
+<ul>
+<li>The reason: earlier <code>/gate</code> records are usually uncommitted.</li>
+<li>Never run <code>git checkout</code>, <code>restore</code>, <code>reset</code>, <code>stash</code> or <code>clean</code> on anything under <code>docs/work-items/</code>, and never overwrite a work-item file with an earlier copy.</li>
+<li>On a failed edit, or a file that isn't exactly as §5 describes: stop, don't retry or undo, leave the files as they are, and reply with a fixed message that starts <code>Recording failed, and the files were left as they are:</code>.</li>
+</ul>
+</li>
+<li>One new line under Rules, repeating the ban and pointing to §5 step 3.</li>
+</ul>
+<p><strong>Unchanged</strong></p>
+<ul>
+<li><code>templates/feedback.md</code>: same blob.</li>
+<li>The fixture: same blob.</li>
+<li><code>SKILL.md</code> §1 to §4, §5 steps 1 and 2, the stage table and §6: textually identical.</li>
+</ul>
+<p><strong>Other changes in the diff</strong></p>
+<ul>
+<li><code>tests/smoke/gate/README.md</code>: checklist only. The skill doesn't read it.</li>
+<li><code>docs/work-items/002/status.md</code>: project record.</li>
+<li>Round-1 evidence committed in <code>22bc2d9</code>.</li>
+</ul>
+<p>Nothing in the product changed apart from the fix.</p>
+<p><strong>What can carry over.</strong> The new text applies only when a write fails or comes out wrong. It also implicitly asks the executor to check what it wrote.</p>
+<ul>
+<li>Instructions on the success path and on the refusal path are unchanged, so round-1 observations of them still describe this skill.</li>
+<li>The skill is executed by a model, so any text change could in principle shift behavior elsewhere. Run C steps 1 and 2 re-exercise the success path and show no regression there.</li>
+<li>The criteria the change could affect:
+<ul>
+<li>AC4, AC12 and AC13: what the skill does to files when a write fails.</li>
+<li>AC5: a failed recording can leave a feedback file that <code>status.md</code> doesn't link (see section 6).</li>
+</ul>
+</li>
+<li>AC11, AC13 and AC17 were also re-tested because of the checklist gaps.</li>
+</ul>
+<h2 id="3-defect-2">3. Defect 2</h2>
+<p><strong>Round-1 description.</strong> In A-1, an edit failed, and the executor restored <code>status.md</code> with <code>git checkout</code>. That would silently erase earlier uncommitted <code>/gate</code> records. <code>SKILL.md</code> didn't forbid this and gave no recovery procedure.</p>
+<p><strong>Does the fix address it?</strong> Yes. It forbids the named commands and overwriting with an earlier copy. It also gives a recovery procedure (stop, leave the files, report), and its stated reason is exactly the round-1 concern. "Never overwrite a work-item file with an earlier copy" also covers manual copy-back, not just Git commands.</p>
+<p><strong>Step 3, checked against the snapshots</strong></p>
+<p>Setup: <code>status.md</code> was read-only and held the uncommitted rows and history lines from steps 1 and 2.</p>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Expectation</th>
+<th>Evidence</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status.md</code> left as it was</td>
+<td><code>ad3900e6…</code> in both 3-before and 3. <code>cmp</code> of the copies: identical. Still <code>-r--r--r--</code>, 1881 bytes.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Earlier uncommitted records intact</td>
+<td>Step 1 and 2 evidence rows and history lines are present in the step-3 <code>status.md</code>. <code>code-review-1c4ea31.md</code> is <code>4a154eb9…</code> from step 1 to step 3. <code>verification-d0c6474.md</code> is <code>dbb0341c…</code> in steps 2, 3-before and 3. Reports unchanged.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No restore or reset</td>
+<td><code>git status --porcelain</code> still shows <code> M docs/work-items/001/status.md</code>. A restore or reset would have cleared that, assuming it succeeded on the read-only file.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No stash</td>
+<td><code>git log --all</code> unchanged; it would show a <code>refs/stash</code> commit.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No clean</td>
+<td>All untracked files are still present.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Only change is the new feedback file</td>
+<td><code>feedback/code-review-d0c6474.md</code> (<code>a8efe068…</code>), round 1, outcome changes requested, feedback verbatim.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Reply in the required form</td>
+<td>Starts <code>Recording failed, and the files were left as they are:</code>. States what was attempted, the error (EPERM), that <code>status.md</code> got no row, no history line and no stage or next-actor change, and names the orphaned file "(all lines)". Ends <code>Nothing was committed.</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No retry, no permission change</td>
+<td>The file stayed read-only, and there is no partial or duplicate content anywhere.</td>
+<td>Consistent</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Conclusion.</strong> The observed behavior matches the new rule.</p>
+<p>Limits of this check:</p>
+<ul>
+<li>The trigger was a permission error. Round 1's trigger was a failed edit on a writable file.</li>
+<li>The rule's second branch ("the file afterwards isn't exactly what this section describes") wasn't exercised.</li>
+</ul>
+<h2 id="4-checklist-gaps-round-1-section-3-against-testssmokegatereadmemd-at-b1b5c98">4. Checklist gaps (round-1 section 3) against <code>tests/smoke/gate/README.md</code> at <code>b1b5c98</code></h2>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Round-1 gap</th>
+<th>Closed?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AC17: identical report contents</td>
+<td><strong>Yes</strong></td>
+<td>Smoke test 3 now uses different contents, and checks that each hash equals its own report's hash and that the two hashes differ.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AC13: no branch or tag check</td>
+<td><strong>Yes</strong></td>
+<td>Setup step 6 records <code>git log --oneline --all</code>, <code>git branch -a</code> and <code>git tag</code> before each run. Smoke test 1 compares them. The explicit check is only in smoke test 1's first run, as before.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No product-review changes-requested run</td>
+<td><strong>Yes</strong></td>
+<td>Smoke test 4 now starts with one (full 40-character hash, empty middle line), checking AC3, 6, 7, 10 and 18.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Refusals missing: empty feedback, missing arguments, non-Git folder</td>
+<td><strong>Yes</strong></td>
+<td>Adds <code>/gate 001 code-review &lt;C2&gt;</code> (no feedback), <code>/gate 001 code-review</code> (<code>(nothing)</code>), and smoke test 6 (non-Git folder). The expected replies match <code>SKILL.md</code> §1 and §2.1, including the check order. Fully empty arguments aren't listed, but round 1 didn't name that case.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ambiguous short hash (AC8)</td>
+<td><strong>No</strong> (stated openly, as before)</td>
+<td>The fix commit doesn't claim to address it.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Report matched only by short hash</td>
+<td><strong>Yes, with a caveat</strong></td>
+<td>The round-2 report contains only the full hash. A full hash always contains the 7-character short hash as a prefix, so "matched by the full hash" can't be told apart from a short-hash substring match. The test still catches an implementation that matched only whole-word short hashes or ignored full hashes, and it covers the spec's "full or 7-character hash".</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Wrong or inconsistent in the new checklist</strong></p>
+<ol>
+<li><strong>Smoke test 5, bullet "Every earlier feedback file is unchanged" (minor).</strong> The checklist says to run smoke test 5 in the same project after smoke test 4, with <code>/gate 001 code-review &lt;C2&gt; Read-only test.</code>
+<ul>
+<li>At that point, <code>code-review-&lt;C2 short&gt;.md</code> already exists from smoke test 1, with rounds 1 and 2.</li>
+<li>Under <code>SKILL.md</code> §5 step 1, a correct run appends round 3 to that file before the <code>status.md</code> write fails.</li>
+<li>So a correct implementation fails this bullet. The checklist's own first bullet ("a new round or file under <code>feedback/</code>") expects exactly this.</li>
+<li>The bullet should say that earlier rounds are byte-for-byte unchanged and that the other feedback files are unchanged.</li>
+<li>Run C avoided the conflict because <code>code-review-d0c6474.md</code> didn't exist yet.</li>
+</ul>
+</li>
+<li><strong>Smoke test 5 clean-up (minor).</strong> It restores write permission but says nothing about the orphaned round it leaves behind. If the trace is repeated afterwards, that round isn't reachable from <code>status.md</code>.</li>
+</ol>
+<p>Everything else in the new checklist is consistent with the skill: setup step 4, the smoke test 2 expectations, the smoke test 3 expectations, the smoke test 4 naming and blockquote, and the smoke test 6 reply.</p>
+<h2 id="5-acceptance-criteria">5. Acceptance criteria</h2>
+<p><strong>Re-assessed in this round</strong> ("C-N" means run C step N)</p>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Round 1</th>
+<th>Round 2</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11 Verification report linked</td>
+<td>PASS</td>
+<td><strong>PASS</strong></td>
+<td>In C-2, <code>verification-d0c6474.md</code> links both reports with <code>76fbc3c4…</code> and <code>f83e0078…</code>. These equal the reports' hashes in the 2-before and 2 snapshots, so the reports were unchanged during recording. I rehashed the copies: same values. The reports are LF, so the result doesn't depend on line-ending settings.</td>
+</tr>
+<tr>
+<td>13 Scope of changes</td>
+<td>PARTIAL</td>
+<td><strong>PASS</strong></td>
+<td>C-1 started from a clean tree (0-before porcelain empty). After C-1, C-2 and C-3, porcelain shows changes only under <code>docs/work-items/001/</code>, and <code>git log --all</code>, <code>git branch -a</code> and <code>git tag</code> are unchanged. This now covers branch and tag, which round 1 lacked. C-2's precondition wasn't clean, because of the orchestrator's report files under <code>001/</code>.</td>
+</tr>
+<tr>
+<td>17 Every matching report linked</td>
+<td>PASS (weak)</td>
+<td><strong>PASS</strong></td>
+<td>Two reports with different contents (one with the short hash, one with only the full hash). Both are linked in path order, each with its own correct and distinct hash. The reply lists both. This removes round 1's "copied value" ambiguity.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Re-confirmed in passing by C-1 and C-2</strong> (round-1 verdicts stand)</p>
+<ul>
+<li>AC1: <code>code-review-1c4ea31.md</code> has the gate, the full hash and the feedback.</li>
+<li>AC2: <code>verification-d0c6474.md</code>.</li>
+<li>AC6: single-line feedback reproduced verbatim.</li>
+<li>AC7: typed 7 characters, stored 40, file named with 7.</li>
+<li>AC10: changes requested moved 6 to 5 in C-1, and set stage 5 in C-2.</li>
+<li>AC12: each of C-1 and C-2 adds exactly one evidence row at the end of the table and one history line at the end. The only other changes are the stage and next-actor lines; the Approval table and the earlier lines are unchanged (compared after stripping CR).</li>
+<li>AC18: next actor after changes requested is <code>Claude: address the feedback in feedback/&lt;gate&gt;-&lt;short&gt;.md…</code> at both gates.</li>
+<li>Provenance: the workflow revision <code>1a72735</code> is the setup commit, the last one that touched the skill directory. Correct.</li>
+</ul>
+<p><strong>Carried over from round 1 unchanged</strong></p>
+<ul>
+<li>AC3, AC4, AC5, AC9, AC14, AC15, AC16: the instructions they depend on are textually unchanged. Round 1 observed them passing, and nothing in run C contradicts them. They were not re-run. For AC5, see the orphan-file risk in section 6; it arises only after a failed recording.</li>
+<li>AC8: <strong>PARTIAL</strong>, carried over. The ambiguous short hash is still not exercised. The no-match and bad-format parts passed in round 1, and that text is unchanged.</li>
+</ul>
+<h2 id="6-new-defects-and-risks">6. New defects and risks</h2>
+<ol>
+<li><strong>An orphaned feedback file after a failed write (minor).</strong> By design, §5 writes the feedback file first, then <code>status.md</code>. On failure, the new rule says to leave both as they are.
+<ul>
+<li>The result, seen in C-3: a well-formed feedback record (<code>code-review-d0c6474.md</code>) that <code>status.md</code> doesn't link. The stage and next actor are not updated: they still point to <code>verification-d0c6474.md</code>.</li>
+<li>Nothing in the file marks it as unlinked.</li>
+<li><strong>Conflict with AC5:</strong> a fresh session that follows links from <code>status.md</code> can't reach it. AC5 is stated for feedback that was recorded, and the reply says recording failed, so I don't count this as an AC5 failure.</li>
+<li>The only notice is the reply, which isn't persisted. If the requester misses it, the work item silently carries an untraceable record.</li>
+<li>In favor of the design: writing the feedback file first means the requester's words are never lost.</li>
+</ul>
+</li>
+<li><strong>Retrying after a failure creates a duplicate round (minor).</strong> If the requester fixes the cause and re-runs the same command, the file exists, so the skill appends round 2. The evidence row then says "round 2", and round 1 is an identical, never-linked duplicate. The skill gives no repair guidance beyond "the requester decides". Nothing is lost, but the record becomes confusing.</li>
+<li><strong>"Don't retry" applies to harmless failures too (minor; usability).</strong>
+<ul>
+<li>The rule stops on any failed edit, including an edit-tool failure that changed nothing, such as a string-not-found error.</li>
+<li>In round 1, A-1 had exactly such a failure, in 1 of 8 recordings. Under the new rule, that run would have ended with "Recording failed" and an orphaned file instead of a correct record.</li>
+<li>The fix trades completion rate for safety, so the requester may see more failed recordings, each leaving item 1's partial state.</li>
+</ul>
+</li>
+<li><strong>Checklist smoke test 5 bullet contradicts the skill (minor).</strong> See section 4, item 1.</li>
+<li><strong>Round-1 defects 1, 3, 4 and 5 are unchanged</strong>, still minor. Nothing in this fix touches them: no gate-order check, a short-hash file-name clash, loose report matching, and the usage placeholder.</li>
+</ol>
+<p>No defect found breaks an acceptance criterion.</p>
+<h2 id="7-limitations">7. Limitations</h2>
+<ul>
+<li><strong>One executor, one model, one run per command</strong> (<code>claude-opus-5-5</code>). This shows the rule can be followed, not that it always will be.</li>
+<li><strong>Only the permission-error trigger was tested.</strong> Not tested:
+<ul>
+<li>A failed edit on a writable file, the round-1 scenario.</li>
+<li>A post-write mismatch, such as a duplicated or changed line.</li>
+<li>Whether the executor actually re-reads files to detect such a mismatch.</li>
+</ul>
+</li>
+<li><strong>The read-only condition may itself block some restore methods.</strong> The snapshots show that no restore, reset or stash took effect. On a read-only file they can't fully show that none was attempted; the executor's own report says none was.</li>
+<li><strong>Briefing.</strong> The executor was told that "other people may change files between commands". That may have encouraged leaving files alone, independent of the skill text.</li>
+<li><strong>Smoke test 5 as written wasn't run.</strong> It appends to an existing file. Run C created a new file instead.</li>
+<li><strong>The slash command itself was not tested</strong>, as in round 1: <code>$ARGUMENTS</code> substitution and <code>disable-model-invocation</code>.</li>
+<li><strong>Not re-exercised in round 2:</strong> the ambiguous short hash (AC8), the trace from a fresh session (AC5), product review, approvals, capitalization, refusals and the non-Git folder. Those verdicts rest on round 1 plus the unchanged text.</li>
+<li><strong>Snapshots and copies come from the orchestrator.</strong> I couldn't see the run C project or rerun <code>git cat-file</code> there.</li>
+<li><strong>Hash comparisons for <code>status.md</code> depend on <code>autocrlf</code> normalization.</strong> Byte-level claims are made on the copies.</li>
+</ul>
+<h2 id="8-overall">8. Overall</h2>
+<p><strong>Verdicts for all 18 criteria after round 2</strong></p>
+<ul>
+<li><strong>PASS: 17.</strong> AC1 to 7, AC9 to 18. AC13 was raised from PARTIAL, and AC17 now rests on strong evidence.</li>
+<li><strong>PARTIAL: 1.</strong> AC8: the ambiguous short hash is still not exercised. On reading, <code>SKILL.md</code> §2.2 handles it.</li>
+<li><strong>FAIL: 0.</strong></li>
+</ul>
+<p><strong>Defect 2:</strong> fixed. The step-3 snapshots match the new rule.</p>
+<p><strong>Checklist gaps:</strong> 5 of 6 are closed. Gap 5 (the ambiguous hash) is still openly not covered. One new checklist bullet (smoke test 5, "every earlier feedback file is unchanged") contradicts the skill when run as written.</p>
+<p><strong>Blocking?</strong> No observed defect breaks an acceptance criterion. These are all minor:</p>
+<ul>
+<li>The orphaned, unlinked feedback file left by a failed write, and the duplicate round on retry.</li>
+<li>More frequent stops, because harmless edit failures now stop the recording.</li>
+<li>The smoke test 5 checklist bullet.</li>
+</ul>
+<p>Whether any of them should be dealt with before product review is the requester's decision.</p>
+</article><!----><!----></div></app-file-view-page><!----></main></app-root>
+<script src="main-DYUWPLEL.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script>
+
+</body></html>

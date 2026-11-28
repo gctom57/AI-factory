@@ -1,0 +1,15 @@
+@let s = state();
+<div class="page sf-view" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+  <div class="view-header">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+      <li><a routerLink="/">AI Software Factory</a></li>
+      @if (workItemId(); as id) {<li><a [routerLink]="['/work-items', id]">{{ id }}</a></li>}
+      <li aria-current="page"><span class="file-path">{{ displayPath() }}</span></li>
+    </ol></nav>
+    <a class="raw-link" [href]="rawHref()">Raw</a>
+  </div>
+  @if (s.kind === 'loading') {<p>Loading…</p>}
+  @else if (s.kind === 'error') {<p role="alert">Could not read {{ displayPath() }}: {{ s.message }}</p>}
+  @else if (s.kind === 'markdown') {<article class="markdown-body" [innerHTML]="s.html"></article>}
+  @else if (s.kind === 'text') {<pre class="text-file" tabindex="0">{{ s.text }}</pre>}
+</div>

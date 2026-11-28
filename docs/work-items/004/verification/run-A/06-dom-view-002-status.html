@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-beasties-container=""><head>
+  <meta charset="utf-8">
+  <title>002/status.md · Work items</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>html{color-scheme:light dark;--mat-sys-background:light-dark(#faf9fd, #121316);--mat-sys-error:light-dark(#ba1a1a, #ffb4ab);--mat-sys-error-container:light-dark(#ffdad6, #93000a);--mat-sys-inverse-on-surface:light-dark(#f2f0f4, #2f3033);--mat-sys-inverse-primary:light-dark(#abc7ff, #005cbb);--mat-sys-inverse-surface:light-dark(#2f3033, #e3e2e6);--mat-sys-on-background:light-dark(#1a1b1f, #e3e2e6);--mat-sys-on-error:light-dark(#ffffff, #690005);--mat-sys-on-error-container:light-dark(#93000a, #ffdad6);--mat-sys-on-primary:light-dark(#ffffff, #002f65);--mat-sys-on-primary-container:light-dark(#00458f, #d7e3ff);--mat-sys-on-primary-fixed:light-dark(#001b3f, #001b3f);--mat-sys-on-primary-fixed-variant:light-dark(#00458f, #00458f);--mat-sys-on-secondary:light-dark(#ffffff, #283041);--mat-sys-on-secondary-container:light-dark(#3e4759, #dae2f9);--mat-sys-on-secondary-fixed:light-dark(#131c2b, #131c2b);--mat-sys-on-secondary-fixed-variant:light-dark(#3e4759, #3e4759);--mat-sys-on-surface:light-dark(#1a1b1f, #e3e2e6);--mat-sys-on-surface-variant:light-dark(#44474e, #e0e2ec);--mat-sys-on-tertiary:light-dark(#ffffff, #0001ac);--mat-sys-on-tertiary-container:light-dark(#0000ef, #e0e0ff);--mat-sys-on-tertiary-fixed:light-dark(#00006e, #00006e);--mat-sys-on-tertiary-fixed-variant:light-dark(#0000ef, #0000ef);--mat-sys-outline:light-dark(#74777f, #8e9099);--mat-sys-outline-variant:light-dark(#c4c6d0, #44474e);--mat-sys-primary:light-dark(#005cbb, #abc7ff);--mat-sys-primary-container:light-dark(#d7e3ff, #00458f);--mat-sys-primary-fixed:light-dark(#d7e3ff, #d7e3ff);--mat-sys-primary-fixed-dim:light-dark(#abc7ff, #abc7ff);--mat-sys-scrim:light-dark(#000000, #000000);--mat-sys-secondary:light-dark(#565e71, #bec6dc);--mat-sys-secondary-container:light-dark(#dae2f9, #3e4759);--mat-sys-secondary-fixed:light-dark(#dae2f9, #dae2f9);--mat-sys-secondary-fixed-dim:light-dark(#bec6dc, #bec6dc);--mat-sys-shadow:light-dark(#000000, #000000);--mat-sys-surface:light-dark(#faf9fd, #121316);--mat-sys-surface-bright:light-dark(#faf9fd, #38393c);--mat-sys-surface-container:light-dark(#efedf0, #1f2022);--mat-sys-surface-container-high:light-dark(#e9e7eb, #292a2c);--mat-sys-surface-container-highest:light-dark(#e3e2e6, #343537);--mat-sys-surface-container-low:light-dark(#f4f3f6, #1a1b1f);--mat-sys-surface-container-lowest:light-dark(#ffffff, #0d0e11);--mat-sys-surface-dim:light-dark(#dbd9dd, #121316);--mat-sys-surface-tint:light-dark(#005cbb, #abc7ff);--mat-sys-surface-variant:light-dark(#e0e2ec, #44474e);--mat-sys-tertiary:light-dark(#343dff, #bec2ff);--mat-sys-tertiary-container:light-dark(#e0e0ff, #0000ef);--mat-sys-tertiary-fixed:light-dark(#e0e0ff, #e0e0ff);--mat-sys-tertiary-fixed-dim:light-dark(#bec2ff, #bec2ff);--mat-sys-neutral-variant20:#2d3038;--mat-sys-neutral10:#1a1b1f;--mat-sys-level0:0px 0px 0px 0px rgba(0, 0, 0, .2), 0px 0px 0px 0px rgba(0, 0, 0, .14), 0px 0px 0px 0px rgba(0, 0, 0, .12);--mat-sys-level1:0px 2px 1px -1px rgba(0, 0, 0, .2), 0px 1px 1px 0px rgba(0, 0, 0, .14), 0px 1px 3px 0px rgba(0, 0, 0, .12);--mat-sys-level2:0px 3px 3px -2px rgba(0, 0, 0, .2), 0px 3px 4px 0px rgba(0, 0, 0, .14), 0px 1px 8px 0px rgba(0, 0, 0, .12);--mat-sys-level3:0px 3px 5px -1px rgba(0, 0, 0, .2), 0px 6px 10px 0px rgba(0, 0, 0, .14), 0px 1px 18px 0px rgba(0, 0, 0, .12);--mat-sys-level4:0px 5px 5px -3px rgba(0, 0, 0, .2), 0px 8px 10px 1px rgba(0, 0, 0, .14), 0px 3px 14px 2px rgba(0, 0, 0, .12);--mat-sys-level5:0px 7px 8px -4px rgba(0, 0, 0, .2), 0px 12px 17px 2px rgba(0, 0, 0, .14), 0px 5px 22px 4px rgba(0, 0, 0, .12);--mat-sys-body-large:400 1rem / 1.5rem system-ui, Segoe UI, sans-serif;--mat-sys-body-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-body-large-line-height:1.5rem;--mat-sys-body-large-size:1rem;--mat-sys-body-large-tracking:.031rem;--mat-sys-body-large-weight:400;--mat-sys-body-medium:400 .875rem / 1.25rem system-ui, Segoe UI, sans-serif;--mat-sys-body-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-body-medium-line-height:1.25rem;--mat-sys-body-medium-size:.875rem;--mat-sys-body-medium-tracking:.016rem;--mat-sys-body-medium-weight:400;--mat-sys-body-small:400 .75rem / 1rem system-ui, Segoe UI, sans-serif;--mat-sys-body-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-body-small-line-height:1rem;--mat-sys-body-small-size:.75rem;--mat-sys-body-small-tracking:.025rem;--mat-sys-body-small-weight:400;--mat-sys-display-large:400 3.562rem / 4rem system-ui, Segoe UI, sans-serif;--mat-sys-display-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-display-large-line-height:4rem;--mat-sys-display-large-size:3.562rem;--mat-sys-display-large-tracking:-.016rem;--mat-sys-display-large-weight:400;--mat-sys-display-medium:400 2.812rem / 3.25rem system-ui, Segoe UI, sans-serif;--mat-sys-display-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-display-medium-line-height:3.25rem;--mat-sys-display-medium-size:2.812rem;--mat-sys-display-medium-tracking:0;--mat-sys-display-medium-weight:400;--mat-sys-display-small:400 2.25rem / 2.75rem system-ui, Segoe UI, sans-serif;--mat-sys-display-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-display-small-line-height:2.75rem;--mat-sys-display-small-size:2.25rem;--mat-sys-display-small-tracking:0;--mat-sys-display-small-weight:400;--mat-sys-headline-large:400 2rem / 2.5rem system-ui, Segoe UI, sans-serif;--mat-sys-headline-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-headline-large-line-height:2.5rem;--mat-sys-headline-large-size:2rem;--mat-sys-headline-large-tracking:0;--mat-sys-headline-large-weight:400;--mat-sys-headline-medium:400 1.75rem / 2.25rem system-ui, Segoe UI, sans-serif;--mat-sys-headline-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-headline-medium-line-height:2.25rem;--mat-sys-headline-medium-size:1.75rem;--mat-sys-headline-medium-tracking:0;--mat-sys-headline-medium-weight:400;--mat-sys-headline-small:400 1.5rem / 2rem system-ui, Segoe UI, sans-serif;--mat-sys-headline-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-headline-small-line-height:2rem;--mat-sys-headline-small-size:1.5rem;--mat-sys-headline-small-tracking:0;--mat-sys-headline-small-weight:400;--mat-sys-label-large:500 .875rem / 1.25rem system-ui, Segoe UI, sans-serif;--mat-sys-label-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-label-large-line-height:1.25rem;--mat-sys-label-large-size:.875rem;--mat-sys-label-large-tracking:.006rem;--mat-sys-label-large-weight:500;--mat-sys-label-large-weight-prominent:700;--mat-sys-label-medium:500 .75rem / 1rem system-ui, Segoe UI, sans-serif;--mat-sys-label-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-label-medium-line-height:1rem;--mat-sys-label-medium-size:.75rem;--mat-sys-label-medium-tracking:.031rem;--mat-sys-label-medium-weight:500;--mat-sys-label-medium-weight-prominent:700;--mat-sys-label-small:500 .688rem / 1rem system-ui, Segoe UI, sans-serif;--mat-sys-label-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-label-small-line-height:1rem;--mat-sys-label-small-size:.688rem;--mat-sys-label-small-tracking:.031rem;--mat-sys-label-small-weight:500;--mat-sys-title-large:400 1.375rem / 1.75rem system-ui, Segoe UI, sans-serif;--mat-sys-title-large-font:system-ui, Segoe UI, sans-serif;--mat-sys-title-large-line-height:1.75rem;--mat-sys-title-large-size:1.375rem;--mat-sys-title-large-tracking:0;--mat-sys-title-large-weight:400;--mat-sys-title-medium:500 1rem / 1.5rem system-ui, Segoe UI, sans-serif;--mat-sys-title-medium-font:system-ui, Segoe UI, sans-serif;--mat-sys-title-medium-line-height:1.5rem;--mat-sys-title-medium-size:1rem;--mat-sys-title-medium-tracking:.009rem;--mat-sys-title-medium-weight:500;--mat-sys-title-small:500 .875rem / 1.25rem system-ui, Segoe UI, sans-serif;--mat-sys-title-small-font:system-ui, Segoe UI, sans-serif;--mat-sys-title-small-line-height:1.25rem;--mat-sys-title-small-size:.875rem;--mat-sys-title-small-tracking:.006rem;--mat-sys-title-small-weight:500;--mat-sys-corner-extra-large:28px;--mat-sys-corner-extra-large-top:28px 28px 0 0;--mat-sys-corner-extra-small:4px;--mat-sys-corner-extra-small-top:4px 4px 0 0;--mat-sys-corner-full:9999px;--mat-sys-corner-large:16px;--mat-sys-corner-large-end:0 16px 16px 0;--mat-sys-corner-large-start:16px 0 0 16px;--mat-sys-corner-large-top:16px 16px 0 0;--mat-sys-corner-medium:12px;--mat-sys-corner-none:0;--mat-sys-corner-small:8px;--mat-sys-dragged-state-layer-opacity:.16;--mat-sys-focus-state-layer-opacity:.12;--mat-sys-hover-state-layer-opacity:.08;--mat-sys-pressed-state-layer-opacity:.12;--mat-toolbar-container-background-color:var(--mat-sys-surface-container);--mat-toolbar-container-text-color:var(--mat-sys-on-surface)}body{margin:0;background:var(--mat-sys-surface);color:var(--mat-sys-on-surface);font:var(--mat-sys-body-medium)}</style><link rel="stylesheet" href="styles-3AN7ZIAV.css" media="all"><noscript><link rel="stylesheet" href="styles-3AN7ZIAV.css"></noscript><style>.mat-toolbar {
+  background: var(--mat-toolbar-container-background-color, var(--mat-sys-surface));
+  color: var(--mat-toolbar-container-text-color, var(--mat-sys-on-surface));
+}
+.mat-toolbar, .mat-toolbar h1, .mat-toolbar h2, .mat-toolbar h3, .mat-toolbar h4, .mat-toolbar h5, .mat-toolbar h6 {
+  font-family: var(--mat-toolbar-title-text-font, var(--mat-sys-title-large-font));
+  font-size: var(--mat-toolbar-title-text-size, var(--mat-sys-title-large-size));
+  line-height: var(--mat-toolbar-title-text-line-height, var(--mat-sys-title-large-line-height));
+  font-weight: var(--mat-toolbar-title-text-weight, var(--mat-sys-title-large-weight));
+  letter-spacing: var(--mat-toolbar-title-text-tracking, var(--mat-sys-title-large-tracking));
+  margin: 0;
+}
+@media (forced-colors: active) {
+  .mat-toolbar {
+    outline: solid 1px;
+  }
+}
+.mat-toolbar .mat-form-field-underline,
+.mat-toolbar .mat-form-field-ripple,
+.mat-toolbar .mat-focused .mat-form-field-ripple {
+  background-color: currentColor;
+}
+.mat-toolbar .mat-form-field-label,
+.mat-toolbar .mat-focused .mat-form-field-label,
+.mat-toolbar .mat-select-value,
+.mat-toolbar .mat-select-arrow,
+.mat-toolbar .mat-form-field.mat-focused .mat-select-arrow {
+  color: inherit;
+}
+.mat-toolbar .mat-input-element {
+  caret-color: currentColor;
+}
+.mat-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+  --mat-button-text-label-text-color: var(--mat-toolbar-container-text-color, var(--mat-sys-on-surface));
+  --mat-button-outlined-label-text-color: var(--mat-toolbar-container-text-color, var(--mat-sys-on-surface));
+}
+
+.mat-toolbar-row, .mat-toolbar-single-row {
+  display: flex;
+  box-sizing: border-box;
+  padding: 0 16px;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+  height: var(--mat-toolbar-standard-height, 64px);
+}
+@media (max-width: 599px) {
+  .mat-toolbar-row, .mat-toolbar-single-row {
+    height: var(--mat-toolbar-mobile-height, 56px);
+  }
+}
+
+.mat-toolbar-multiple-rows {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  min-height: var(--mat-toolbar-standard-height, 64px);
+}
+@media (max-width: 599px) {
+  .mat-toolbar-multiple-rows {
+    min-height: var(--mat-toolbar-mobile-height, 56px);
+  }
+}
+</style></head>
+<body>
+  <app-root ng-version="22.3.0"><header class="app-header"><mat-toolbar class="mat-toolbar app-toolbar mat-toolbar-single-row"><a routerlink="/" class="brand" href="/">Work items</a><span class="toolbar-spacer"></span><!----></mat-toolbar></header><main class="app-main"><router-outlet></router-outlet><app-file-view-page><div class="page" data-ready=""><div class="view-header"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a routerlink="/" href="/">Work items</a></li><li><a href="/work-items/002">002</a></li><!----><li aria-current="page"><span class="file-path">status.md</span></li></ol></nav><a class="raw-link" href="/files/002/status.md">Raw</a></div><!----><!----><article class="markdown-body"><h1 id="002--status">002 — Status</h1>
+<ul>
+<li><strong>Title:</strong> Gate feedback recorded on the work item, linked to commits</li>
+<li><strong>Current stage:</strong> 10. Monitor</li>
+<li><strong>Next actor:</strong> requester. Use <code>/gate</code> at real code-review, verification and product-review gates. If a problem shows up, report it, and it becomes a new work item that links back to 002. Watch especially for the known minor issues below.</li>
+<li><strong>Shipped:</strong> annotated tag <code>gate-v0.1.0</code> on <code>b1b5c98</code>, created 2026-11-27 and approved by the requester (tag name <code>gate-v0.1.0</code>, merge by merge commit). <code>feature/002-gate-feedback</code> was merged into <code>main</code> with <code>--no-ff</code>. Nothing has been pushed; there is no remote.</li>
+<li><strong>Product review:</strong> <code>b1b5c98</code> accepted by the requester on 2026-11-27 (<code>/gate 002 product-review b1b5c98 approve</code>). The prepared projects at <code>H:\dev\gate-product-review-002\</code> were unchanged when checked before shipping (no feedback files, no new commits), so no product-review outputs were saved.</li>
+<li><strong>Known minor issues going in:</strong> no check that the gate matches the current stage; a failed write leaves a feedback file not linked from <code>status.md</code>, and a retry adds a duplicate round; harmless edit failures also stop the recording; smoke test 5 has one wrong bullet; the usage text shows <code>NNN</code>; a 7-character hash-prefix clash blocks recording. See <a href="/view/002/verification/report.md">verification/report.md</a> section 4 and <a href="/view/002/verification/round-2/report.md">verification/round-2/report.md</a> section 6.</li>
+<li><strong>Product review setup:</strong> skill extracted with <code>git archive b1b5c98</code> into <code>project-git/</code> (Git, commits C1 <code>b57892b</code> and C2 <code>f51a780</code>) and <code>project-nogit/</code> (not a Git repository). Blob IDs match <code>b1b5c98</code> (SKILL.md <code>7296aa57</code>, template <code>3a3000af</code>, fixture <code>718f88b7</code>). <code>CHECKLIST.md</code> is <code>tests/smoke/gate/README.md</code> at <code>b1b5c98</code> (<code>bf868f6c</code>). The README there lists the known issues from verification round 2.</li>
+<li><strong>Branch:</strong> <code>feature/002-gate-feedback</code> (from <code>main</code> at <code>a903101</code>, which holds the approved spec)</li>
+<li><strong>Candidate for code review:</strong> the commit on <code>feature/002-gate-feedback</code> with subject "Work item 002: implement /gate". It adds <code>.claude/skills/gate/SKILL.md</code>, <code>.claude/skills/gate/templates/feedback.md</code>, <code>tests/smoke/gate/README.md</code>, <code>tests/smoke/gate/fixture/docs/work-items/001/status.md</code></li>
+<li><strong>Fix candidate (after verification of <code>74c272b</code>):</strong> the commit on <code>feature/002-gate-feedback</code> with subject "Work item 002: fix verification defect 2 and checklist gaps". It changes <code>.claude/skills/gate/SKILL.md</code> (new section 5 step 3 and rule: no <code>git checkout</code>/<code>restore</code>/<code>reset</code>/<code>stash</code>/<code>clean</code> on work-item files; on a failed write, stop and report) and <code>tests/smoke/gate/README.md</code> (distinct report contents with a full-hash match, branch and tag checks, product-review changes-requested run, missing refusals, smoke tests 5 and 6).</li>
+<li><strong>Latest revision:</strong> <a href="/view/002/spec-v3.md">spec-v3.md</a></li>
+<li><strong>Approved revision:</strong> spec-v3, see Approval</li>
+</ul>
+<h2 id="approval">Approval</h2>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved file</td>
+<td><code>docs/work-items/002/spec-v3.md</code></td>
+</tr>
+<tr>
+<td>Content hash (<code>git hash-object</code>)</td>
+<td><code>1f06d4a00316e8f38e41b09aa558c52f0483d317</code></td>
+</tr>
+<tr>
+<td>Date</td>
+<td>2026-11-27</td>
+</tr>
+<tr>
+<td>Approved by</td>
+<td>requester</td>
+</tr>
+<tr>
+<td>Requester's words (verbatim)</td>
+<td><code>/spec 002 approve v3</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The approval covers this exact content only. Any new revision returns the work item to stage 4 (spec review).
+This approval accepts the revision's proposed defaults, including the proposed answer to its 1 open question.</p>
+<h2 id="evidence">Evidence</h2>
+<div class="md-table" role="region" tabindex="0" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Evidence</th>
+<th>Date</th>
+<th>Model</th>
+<th>Workflow revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Intake</td>
+<td><a href="/view/002/idea.md#original-request">idea.md</a></td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>2. Triage</td>
+<td><a href="/view/002/idea.md#triage">idea.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>3. Specification</td>
+<td><a href="/view/002/spec-v1.md">spec-v1.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>4. Spec review</td>
+<td><a href="/view/002/review-v1.md">review-v1.md</a>: changes requested, open questions 1 to 4 answered</td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>3. Specification</td>
+<td><a href="/view/002/spec-v2.md">spec-v2.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>4. Spec review</td>
+<td><a href="/view/002/review-v2.md">review-v2.md</a>: changes requested, three v2 defaults accepted or changed, one question asked</td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>3. Specification</td>
+<td><a href="/view/002/spec-v3.md">spec-v3.md</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>08db389</td>
+</tr>
+<tr>
+<td>4. Spec review</td>
+<td>Approval of spec-v3 (see Approval)</td>
+<td>2026-11-27</td>
+<td>n/a (requester)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>5. Implementation</td>
+<td>Commit "Work item 002: implement /gate" on <code>feature/002-gate-feedback</code>: <code>/gate</code> skill and smoke tests; developer smoke run (below)</td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>n/a (implements the workflow)</td>
+</tr>
+<tr>
+<td>6. Code review</td>
+<td><a href="/view/002/feedback/code-review-74c272b.md">feedback/code-review-74c272b.md</a>, round 1: commit <code>74c272b</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>74c272b</td>
+</tr>
+<tr>
+<td>7. Verification</td>
+<td><a href="/view/002/verification/report.md">verification/report.md</a>: 16 PASS, 2 PARTIAL (AC8 ambiguous hash not exercised; AC13 branch/tag not captured), 0 FAIL; runs <a href="/view/002/verification/run-A/replies.md">A</a> and <a href="/view/002/verification/run-B/replies.md">B</a> with a snapshot after every step; <a href="/view/002/verification/trace/answer.md">trace</a></td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5 (executors, tracer and checker: separate fresh subagents)</td>
+<td>skill at <code>74c272b</code></td>
+</tr>
+<tr>
+<td>7. Verification</td>
+<td><a href="/view/002/feedback/verification-74c272b.md">feedback/verification-74c272b.md</a>, round 1: commit <code>74c272b</code>, changes requested</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>74c272b</td>
+</tr>
+<tr>
+<td>5. Implementation (fix)</td>
+<td>Commit "Work item 002: fix verification defect 2 and checklist gaps": fixes for verification defect 2 and the checklist gaps (feedback/verification-74c272b.md). Developer check of smoke test 5 (read-only <code>status.md</code>, one fresh subagent, scratch project, outputs not kept): reply began "Recording failed…", named the orphaned feedback file, <code>status.md</code> byte-for-byte unchanged with earlier uncommitted lines intact, nothing restored</td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5</td>
+<td>n/a (implements the workflow)</td>
+</tr>
+<tr>
+<td>6. Code review</td>
+<td><a href="/view/002/feedback/code-review-b1b5c98.md">feedback/code-review-b1b5c98.md</a>, round 1: commit <code>b1b5c98</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>b1b5c98</td>
+</tr>
+<tr>
+<td>7. Verification (round 2)</td>
+<td><a href="/view/002/verification/round-2/report.md">verification/round-2/report.md</a>: 17 PASS, 1 PARTIAL (AC8 ambiguous hash not exercised), 0 FAIL; defect 2 fixed; 5 of 6 checklist gaps closed; run <a href="/view/002/verification/round-2/run-C/replies.md">C</a> with a snapshot after every step</td>
+<td>2026-11-27</td>
+<td>claude-opus-5-5 (executor and checker: separate fresh subagents)</td>
+<td>skill at <code>b1b5c98</code></td>
+</tr>
+<tr>
+<td>7. Verification</td>
+<td><a href="/view/002/feedback/verification-b1b5c98.md">feedback/verification-b1b5c98.md</a>, round 1: commit <code>b1b5c98</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>b1b5c98</td>
+</tr>
+<tr>
+<td>8. Product review</td>
+<td><a href="/view/002/feedback/product-review-b1b5c98.md">feedback/product-review-b1b5c98.md</a>, round 1: commit <code>b1b5c98</code>, approved</td>
+<td>2026-11-27</td>
+<td>n/a (requester); recorded by /gate, claude-opus-5-5</td>
+<td>b1b5c98</td>
+</tr>
+<tr>
+<td>9. Ship</td>
+<td>Tag <code>gate-v0.1.0</code> → <code>b1b5c98</code>; <code>feature/002-gate-feedback</code> merged into <code>main</code> (<code>--no-ff</code>)</td>
+<td>2026-11-27</td>
+<td>n/a (requester approved)</td>
+<td>skill at <code>b1b5c98</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="developer-smoke-run-implementation-stage-not-verification">Developer smoke run (implementation stage, not verification)</h3>
+<p>One fresh subagent ran the 12 commands of <code>tests/smoke/gate/README.md</code> (smoke tests 1 to 3, and the product-review run of smoke test 4) by following the skill files. It worked in a scratch Git repository holding only the skill, the fixture and two commits. It was given the commands, not the expected results. Claude then inspected the files on disk. The outputs were in a temporary folder and are not kept.</p>
+<ul>
+<li><strong>Recorded correctly:</strong> both lines of a two-line feedback, kept verbatim with its Markdown; a second round appended to the same file, with round 1 unchanged; <code>approve, but rename the folder</code> recorded as changes requested, and <code>APPROVE</code> and <code>Approve</code> as approved; full 40-character hashes; both reports linked, with hashes matching <code>git hash-object</code>; <code>Report: unknown</code> when no report named the commit; stages 5, 7, 8 and 9 and their next actors; only additions to <code>status.md</code>, apart from the stage and next-actor lines; changes only under <code>docs/work-items/001/</code>, and no commit.</li>
+<li><strong>Refused, recording nothing:</strong> no commit (<code>Looks</code>), <code>added</code>, <code>1234567</code>, gate <code>review</code>, work item <code>009</code>.</li>
+<li><strong>Not exercised:</strong> an ambiguous short hash; the trace from a fresh session (AC5).</li>
+<li><strong>Fixed afterwards:</strong> the <code>(nothing)</code> placeholder referred to the fourth part instead of the third, and the reply had no fixed wording. Both were corrected in <code>SKILL.md</code>; the corrected file hasn't been re-run.</li>
+<li><strong>Observed, not changed:</strong> <code>/gate</code> doesn't check that the gate matches the current stage, or that a commit passed the earlier gates. A verification approval of one commit was recorded after the code-review approval of another. The spec doesn't ask for this check.</li>
+</ul>
+<h2 id="history">History</h2>
+<ul>
+<li>2026-11-27: work item created with <code>/spec</code>; spec-v1 drafted; waiting for the requester's spec review.</li>
+<li>2026-11-27: review-v1 received (answers to open questions 1 to 4, no approval); spec-v2 drafted; waiting for the requester's spec review.</li>
+<li>2026-11-27: review-v2 received (capitalization allowed, report rule and next-actor rule accepted, question about the commit-length rule; no approval); spec-v3 drafted with open question 5; waiting for the requester's spec review.</li>
+<li>2026-11-27: spec-v3 approved (<code>1f06d4a0</code>); spec review gate passed; implementation is next, on branch <code>feature/002-gate-feedback</code>.</li>
+<li>2026-11-27: approved spec committed on <code>main</code> (<code>a903101</code>); <code>/gate</code> implemented on <code>feature/002-gate-feedback</code> with smoke tests; developer smoke run done; waiting for code review.</li>
+<li>2026-11-27: code review of <code>74c272b</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/code-review-74c272b.md">feedback/code-review-74c272b.md</a>); stage 7. Verification.</li>
+<li>2026-11-27: verification of <code>74c272b</code>: 16 PASS, 2 PARTIAL, 0 FAIL; 5 minor defects or risks outside the criteria; waiting for the requester's decision.</li>
+<li>2026-11-27: verification of <code>74c272b</code>, round 1: changes requested (recorded with /gate in <a href="/view/002/feedback/verification-74c272b.md">feedback/verification-74c272b.md</a>); stage 5. Implementation.</li>
+<li>2026-11-27: verification evidence committed (<code>22bc2d9</code>); defect 2 and the checklist gaps fixed; developer check of the failed-write rule passed; waiting for code review of the fix.</li>
+<li>2026-11-27: code review of <code>b1b5c98</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/code-review-b1b5c98.md">feedback/code-review-b1b5c98.md</a>); stage 7. Verification.</li>
+<li>2026-11-27: verification round 2 of <code>b1b5c98</code>: 17 PASS, 1 PARTIAL, 0 FAIL; defect 2 fixed; 4 new minor issues; waiting for the requester's decision.</li>
+<li>2026-11-27: verification of <code>b1b5c98</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/verification-b1b5c98.md">feedback/verification-b1b5c98.md</a>); stage 8. Product review.</li>
+<li>2026-11-27: product review prepared at <code>H:\dev\gate-product-review-002\</code> for <code>b1b5c98</code>; waiting for the requester.</li>
+<li>2026-11-27: product review of <code>b1b5c98</code>, round 1: approved (recorded with /gate in <a href="/view/002/feedback/product-review-b1b5c98.md">feedback/product-review-b1b5c98.md</a>); stage 9. Ship.</li>
+<li>2026-11-27: requester approved ship (tag <code>gate-v0.1.0</code>, merge commit); tagged <code>b1b5c98</code>; branch merged into <code>main</code>; monitoring started.</li>
+</ul>
+</article><!----><!----></div></app-file-view-page><!----></main></app-root>
+<script src="main-5IJQCOJB.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script>
+
+</body></html>

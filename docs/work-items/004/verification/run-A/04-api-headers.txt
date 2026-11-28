@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 26730
+ETag: W/"686a-DMGkUNcqG56j7zUg5Q3kIapkKs4"
+Date: Sat, 28 Nov 2026 12:47:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

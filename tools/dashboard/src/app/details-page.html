@@ -1,75 +1,99 @@
-<p><a routerLink="/">← All work items</a></p>
 @let s = state();
-@if (s.kind === 'loading') {
-  <p>Loading…</p>
-} @else if (s.kind === 'error') {
-  <p>Could not read the work items: {{ s.message }}</p>
-} @else if (s.kind === 'loaded') {
-  <p class="read-at">Read at {{ s.readAt }}</p>
-  @if (s.item; as item) {
-    <h1>{{ item.id }} — <app-inline-code [text]="item.title" /></h1>
-    <dl>
-      <dt>Stage</dt>
-      <dd>{{ item.stage }}</dd>
-      <dt>Next actor</dt>
-      <dd><app-inline-code [text]="item.nextActor" /></dd>
-      @if (item.statusHref) {
-        <dt>Status file</dt>
-        <dd><a [href]="item.statusHref">status.md</a></dd>
-      }
-      @if (item.note) {
-        <dt>Note</dt>
-        <dd>{{ item.note }}</dd>
-      }
-    </dl>
+<div class="page sf-view" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+  <p class="sf-back"><a routerLink="/"><span aria-hidden="true">←</span> All items</a></p>
+  @if (s.kind === 'loading') {<p>Loading…</p>}
+  @else if (s.kind === 'error') {<p role="alert">Could not read the work items: {{ s.message }}</p>}
+  @else if (s.kind === 'loaded') {
+    @if (s.item; as item) {
+      <p class="sf-item-meta"><span class="sf-id">{{ item.id }}</span> <span>Stage: {{ item.stationLabel }}</span></p>
+      <h1 class="sf-title"><app-inline-code [text]="item.title" /></h1>
+      <p class="sf-item-next">Next step: <span class="sf-item-next-text"><app-inline-code [text]="item.nextActor" /></span>
+        @if (item.shipped; as shipped) {<span class="sf-wait">{{ shipped.label }}</span>}
+        @else if (item.wait; as wait) {<span class="sf-wait" [class.is-late]="wait.late">{{ wait.label }}</span>}
+      </p>
+      <p class="sf-item-links">
+        @if (item.statusHref; as statusHref) {<a class="sf-link sf-status-link" [href]="toView(statusHref)">status.md</a>}
+        <span class="sf-read-at">Read at <span class="nowrap">{{ s.readAt }}</span></span>
+      </p>
+      @if (item.note) {<p class="sf-note">{{ item.note }}</p>}
 
-    <h2>Review decisions</h2>
-    @for (gate of item.gates; track gate.id) {
-      <h3>{{ gate.name }}</h3>
-      @if (gate.decisions.length > 0) {
-        <ol>
-          @for (d of gate.decisions; track $index) {
-            <li>
-              <app-cell-link [cell]="{ text: d.text, href: d.href }" />
-              @if (d.round !== null) {
-                (round {{ d.round }})
+      <div class="sf-gates">
+        @for (card of gateCards(); track card.gate.id) {
+          <article class="sf-gate" [id]="card.gate.id" [attr.aria-labelledby]="card.gate.id + '-name'" [class.is-target]="fragment() === card.gate.id">
+            <header class="sf-gate-head">
+              <h2 class="sf-gate-name" [id]="card.gate.id + '-name'">{{ card.gate.name }}</h2>
+              <app-gate-status [status]="card.gate.status" [description]="card.gate.statusText" />
+            </header>
+            <p class="sf-gate-what">{{ card.question }}</p>
+            @if (card.entries.length > 0) {
+              <ul class="sf-evlist">
+                @for (entry of card.entries; track $index) {
+                  @if (entry.kind === 'evidence') {
+                    <li class="sf-ev" data-kind="evidence">
+                      <i class="sf-dot sf-dot-info" aria-hidden="true"></i>
+                      <div class="sf-ev-head">
+                        <span class="sf-ev-title"><app-inline-segments [segments]="entry.row.evidence" /></span>
+                        <span class="sf-ev-ref"><app-inline-code [text]="entry.row.workflowRevision" /></span>
+                      </div>
+                      <p class="sf-ev-meta">{{ entry.row.stage }} · {{ entry.row.model }} · <span class="nowrap">{{ entry.row.date }}</span></p>
+                    </li>
+                  } @else {
+                    <li class="sf-ev" data-kind="decision" [attr.data-outcome]="entry.decision.outcome">
+                      <i class="sf-dot" [class.sf-dot-passed]="entry.decision.outcome === 'approved'" [class.sf-dot-failed]="entry.decision.outcome !== 'approved'" aria-hidden="true"></i>
+                      <div class="sf-ev-head">
+                        @if (toView(entry.decision.href); as href) {<a class="sf-ev-title sf-link" [href]="href">{{ decisionTitle(entry.decision) }}</a>}
+                        @else {<span class="sf-ev-title">{{ decisionTitle(entry.decision) }}</span>}
+                        <span class="sf-ev-ref">@if (entry.decision.round !== null) {<code>{{ entry.decision.label }}</code>} @else {{{ entry.decision.label }}}</span>
+                      </div>
+                      <p class="sf-ev-meta">Decision · requester · <span class="nowrap">{{ entry.decision.date ?? 'no date' }}</span> · {{ entry.decision.outcome === 'approved' ? 'Passed' : 'Failed' }}</p>
+                    </li>
+                  }
+                }
+              </ul>
+            } @else {
+              <p class="sf-note">No evidence yet. This gate has not started.</p>
+            }
+          </article>
+        }
+      </div>
+
+      <article class="sf-gate" id="other-stages" aria-labelledby="other-stages-name">
+        <h2 class="sf-gate-name" id="other-stages-name">Other stages</h2>
+        @for (group of otherGroups(); track $index) {
+          <section class="sf-stage-group" [attr.data-stage]="group.stage ?? 'other'">
+            <h3 class="sf-stage-name">{{ group.heading }}</h3>
+            <ul class="sf-evlist">
+              @for (row of group.rows; track $index) {
+                <li class="sf-ev" data-kind="evidence">
+                  <i class="sf-dot sf-dot-info" aria-hidden="true"></i>
+                  <div class="sf-ev-head">
+                    <span class="sf-ev-title"><app-inline-segments [segments]="row.evidence" /></span>
+                    <span class="sf-ev-ref"><app-inline-code [text]="row.workflowRevision" /></span>
+                  </div>
+                  <p class="sf-ev-meta">{{ row.stage }} · {{ row.model }} · <span class="nowrap">{{ row.date }}</span></p>
+                </li>
               }
-            </li>
-          }
-        </ol>
-      } @else {
-        <p><app-cell-link [cell]="gate.summary" /></p>
-      }
-    }
+            </ul>
+          </section>
+        } @empty {
+          <p class="sf-note">No evidence for other stages.</p>
+        }
+      </article>
 
-    <h2>Evidence</h2>
-    @if (item.evidence.rows.length > 0) {
-      <table>
-        <thead>
-          <tr>
-            <th>Stage</th>
-            <th>Evidence</th>
-            <th>Date</th>
-            <th>Model</th>
-            <th>Workflow revision</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (row of item.evidence.rows; track $index) {
-            <tr>
-              <td>{{ row.stage }}</td>
-              <td><app-inline-segments [segments]="row.evidence" /></td>
-              <td>{{ row.date }}</td>
-              <td>{{ row.model }}</td>
-              <td>{{ row.workflowRevision }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+      <section class="sf-gate" id="history" aria-labelledby="history-name">
+        <h2 class="sf-gate-name" id="history-name">History</h2>
+        @if (item.history.length > 0) {
+          <ol class="sf-history">
+            @for (line of item.history; track $index) {
+              <li>@if (line.date; as date) {<span class="sf-history-date nowrap">{{ date }}</span>} <span class="sf-history-text"><app-inline-segments [segments]="line.text" /></span></li>
+            }
+          </ol>
+        } @else {
+          <p class="sf-note">No history recorded.</p>
+        }
+      </section>
     } @else {
-      <p><app-cell-link [cell]="item.evidence.summary" /></p>
+      <p>Work item {{ s.id }} not found.</p>
     }
-  } @else {
-    <p>Work item {{ s.id }} not found.</p>
   }
-}
+</div>
