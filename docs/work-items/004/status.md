@@ -1,12 +1,16 @@
 # 004 — Status
 
 - **Title:** Dashboard UX/UI refresh and rendered Markdown
-- **Current stage:** 8. Product review
-- **Next actor:** Claude: prepare commit 4c4d6b9 for the requester's product review
+- **Current stage:** 10. Monitor
+- **Next actor:** requester. Use the dashboard with `npm start --prefix tools/dashboard`. If a problem shows up, report it, and it becomes a new work item that links back to 004. The known minor issues are listed below.
+- **Shipped:** annotated tag `dashboard-v0.2.0` on `4c4d6b9`, created 2026-11-28 after the requester approved the release ("approve the release"). The tag name and merge commit follow 003's release (`dashboard-v0.1.0`). `feature/004-dashboard-ux-refresh` was merged into `main` with `--no-ff`. Nothing has been pushed; there is no remote.
+- **Known minor issues going in:** the station label "Implementation" is clipped at about 390 px and 800 px; `npm run check:ui` fails its own AC9 check on this work item's records, because it flags inline code that wraps although wrapping is intended (test script only); dates wrap inside tables in rendered Markdown files; on 004's evidence page the Spec review card lists spec-v1 "changes requested" before "approved"; on the evidence page the wait or shipped label runs straight on from the next-step text ("…below.Shipped 27 Nov"); a Claude wait recorded today reads "since today"; the axe tag list in `check:ui` lacks `wcag22a`; npm warns during install that some install scripts aren't covered by `allowScripts`. See [verification/round-2/report.md](verification/round-2/report.md).
+- **Product review outcome:** the clone at `H:\dev\dashboard-product-review-004\repo\` was still at `4c4d6b9` when checked before shipping, and its only changes were the untracked scenario work items 910 to 916, so no product-review outputs were saved.
 - **Candidate for code review:** `4c4d6b9` on `feature/004-dashboard-ux-refresh`, subject "Work item 004: rebuild the dashboard to the reference design (spec-v2)" (35 files under `tools/dashboard/`). Its parent `129f7d4` holds this work item's records up to the spec-v2 implementation. Earlier candidate: `c8605d7` (spec-v1).
 - **AC14 after commit:** fresh clone detached at `4c4d6b9`; `npm ci`, `npm test` 176/176, `npm start -- --port 8799`, 9 pages, views, API and files fetched (all 200), server stopped by PID; `git status --porcelain` printed nothing. (For `c8605d7`: same check passed earlier.)
 - **Implementation state:** spec-v2 done in `tools/dashboard/`, committed as `4c4d6b9` on top of `c8605d7`. Angular Material and CDK removed; own stylesheet following the reference design; stage strip, filters, gate status columns, wait times, evidence page grouped by gate; markdown-it file view kept. `npm test` 176/176 pass; build clean (initial bundle 405 kB); `check:ui` 66/66 pass. Independent check against AC1–22: no criterion failed; UNVERIFIED pending manual checks: `npm start` with the network disconnected (AC13); AC14 clean-clone run since passed (see AC14 after commit).
-- **Branch:** `feature/004-dashboard-ux-refresh` (from `main` at `75754d2`, the 003 release merge). The 004 records are not committed yet.
+- **Product review setup:** `H:\dev\dashboard-product-review-004\CHECKLIST.md`. Parts A to D (overview, evidence page, file view, narrow window, dark mode, back button, Ctrl+C, offline) run in this repository, whose `tools/dashboard/` matches `4c4d6b9` and has dependencies installed. Part F (scenario work items 910 to 916 from the verification run) runs in a clone at `H:\dev\dashboard-product-review-004\repo\`, detached at `4c4d6b9`, with `npm ci` and a build done; its only changes are the untracked 910 to 916. Before handover, the API in this repository showed 004 at `Product review` with spec review, code review and verification passed and product review in progress.
+- **Branch:** `feature/004-dashboard-ux-refresh` (from `main` at `75754d2`, the 003 release merge). The 004 records are committed on the branch, which is merged into `main`.
 - **Latest revision:** [spec-v2.md](spec-v2.md)
 - **Approved revision:** spec-v1, see Approval
 
@@ -55,6 +59,8 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 7. Verification | [verification/round-2/report.md](verification/round-2/report.md): 19 PASS, 3 PARTIAL (AC11 station label "Implementation" clipped at 390 and 800 px; AC13 network blocked by proxy, not disconnected; AC14 no Ctrl+C, two 003 preconditions not reproducible), 0 FAIL; candidate's own `check:ui` 65/66 at the commit (its AC9 check is broader than criterion 9); recommends requesting small changes. Run [A](verification/round-2/run-A/) in a fresh clone at the candidate, with its own today-dated fixtures, CDP DOM, interactions and screenshots | 2026-11-28 | claude-opus-5-5 (executor and checker: separate fresh subagents) | n/a (candidate `4c4d6b9`) |
 | 7. Verification | [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md), round 1: commit `4c4d6b9`, changes requested | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
 | 7. Verification | [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md), round 2: commit `4c4d6b9`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 8. Product review | [feedback/product-review-4c4d6b9.md](feedback/product-review-4c4d6b9.md), round 1: commit `4c4d6b9`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | b1b5c98 |
+| 9. Ship | Tag `dashboard-v0.2.0` → `4c4d6b9`; `feature/004-dashboard-ux-refresh` merged into `main` (`--no-ff`) | 2026-11-28 | n/a (requester approved) | n/a (dashboard at `4c4d6b9`) |
 
 ## History
 
@@ -75,3 +81,6 @@ This approval accepts the revision's proposed defaults, including the proposed a
 - 2026-11-28: verification of `4c4d6b9`: 19 PASS, 3 PARTIAL, 0 FAIL; checker recommends requesting small changes (clipped station label at narrow widths; `check:ui` AC9 check too broad); waiting for the requester's decision.
 - 2026-11-28: verification of `4c4d6b9`, round 1: changes requested (recorded with /gate in [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md)); stage 5. Implementation.
 - 2026-11-28: verification of `4c4d6b9`, round 2: approved (recorded with /gate in [feedback/verification-4c4d6b9.md](feedback/verification-4c4d6b9.md)); stage 8. Product review.
+- 2026-11-28: product review prepared for `4c4d6b9` (checklist and clone at `H:\dev\dashboard-product-review-004\`); waiting for the requester.
+- 2026-11-28: product review of `4c4d6b9`, round 1: approved (recorded with /gate in [feedback/product-review-4c4d6b9.md](feedback/product-review-4c4d6b9.md)); stage 9. Ship.
+- 2026-11-28: requester approved the release ("approve the release"); tagged `4c4d6b9` as `dashboard-v0.2.0`; branch merged into `main`; monitoring started.
