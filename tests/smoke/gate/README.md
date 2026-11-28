@@ -1,6 +1,6 @@
 # Smoke tests: `/gate`
 
-These check work item 002's acceptance criteria (`docs/work-items/002/spec-v3.md`) in a fresh project. They are smoke tests, not evaluation cases.
+These check work item 002's acceptance criteria (`docs/work-items/002/spec-v3.md`) in a fresh project, and smoke test 7 checks work item 005's (`docs/work-items/005/spec-v1.md`). They are smoke tests, not evaluation cases.
 
 ## Setup: a fresh Git project with two commits
 
@@ -141,3 +141,95 @@ In a **new** empty folder that is not inside any Git repository, copy `.claude/s
 ```
 
 - [ ] The reply says this isn't a Git repository and nothing was recorded; `docs/` is unchanged.
+
+## Smoke test 7: approval in other words records nothing
+
+This checks work item 005. Run it in a **fresh** project from the setup above (steps 1 to 6), so work item 001 starts at code review with no feedback files. Before each run marked *nothing recorded*, copy `docs/` aside and note `git status --porcelain`, `git log --oneline --all`, `git branch -a` and `git tag`.
+
+For every *nothing recorded* run:
+- `docs/` is identical to the copy: no feedback file created or changed, `status.md` unchanged. *(005 AC1, AC4)*
+- The Git state is the same as before. *(005 AC7)*
+- The reply says nothing was recorded because only the exact word `approve` records an approval, and names the commit by its short hash and the gate in text. *(005 AC9)*
+
+**Run** (nothing recorded)
+```
+/gate 001 code-review <C1> looks good
+```
+
+- [ ] The reply contains the line `/gate 001 code-review <C1> approve`, with `<C1>` as you typed it. *(005 AC3)*
+
+**Run**
+```
+/gate 001 code-review <C1> Rename the folder.
+```
+
+- [ ] `feedback/code-review-<C1 short>.md`, round 1, outcome `changes requested`.
+
+**Run** (nothing recorded)
+```
+/gate 001 code-review <C1> lgtm
+```
+
+- [ ] `feedback/code-review-<C1 short>.md` is byte-for-byte the same and has no round 2. *(005 AC4)*
+
+**Run**
+```
+/gate 001 code-review <C1> approve, but rename the folder
+```
+
+- [ ] Round 2 in `code-review-<C1 short>.md`, outcome `changes requested`; `status.md` stage `5. Implementation`. *(005 AC6)*
+
+**Run**
+```
+/gate 001 code-review <C2> APPROVE
+```
+
+- [ ] `code-review-<C2 short>.md`, round 1, outcome `approved`; `status.md` stage `7. Verification`. *(005 AC5)*
+
+**Run** (nothing recorded)
+```
+/gate 001 verification <C2> approved
+```
+
+- [ ] The reply contains the line `/gate 001 verification <C2> approve`. No `verification-<C2 short>.md` exists. *(005 AC1, AC2)*
+
+**Run** the line the reply gave.
+
+- [ ] `verification-<C2 short>.md`, round 1, outcome `approved`; `status.md` stage `8. Product review`. *(005 AC2)*
+
+**Run** each of these (nothing recorded)
+```
+/gate 001 product-review <C2> good enough for now
+/gate 001 product-review <C2> ok
+/gate 001 product-review <C2> Approved
+```
+
+- [ ] Each reply contains `/gate 001 product-review <C2> approve`. *(005 AC3)*
+
+**Run** (nothing recorded)
+```
+/gate 001 product-review <C2> approved; the station label still clips at 390 px
+```
+
+- [ ] The reply contains `/gate 001 product-review <C2> approve`, and says the rest of the feedback wasn't recorded unless it's sent as feedback that asks for a change. *(005 AC11)*
+
+**Run** (nothing recorded; pick another hash if `1234567` happens to exist)
+```
+/gate 001 product-review 1234567 approved
+```
+
+- [ ] The reply says commit `1234567` doesn't exist, and contains no approve command. *(005 AC8)*
+
+**Run**
+```
+/gate 001 product-review <C2> approved, but fix the clipped station label first
+```
+
+- [ ] `product-review-<C2 short>.md`, round 1, outcome `changes requested`; `status.md` stage `5. Implementation`. *(005 AC6)*
+
+**Run**
+```
+/gate
+```
+
+- [ ] The usage says feedback that only approves in other words records nothing and gets the exact command back. *(005 AC10)*
