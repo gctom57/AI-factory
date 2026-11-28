@@ -9,7 +9,7 @@ argument-hint: "NNN code-review|verification|product-review <commit> <feedback>"
 
 Arguments: `$ARGUMENTS`
 
-You record what the **requester** (the person running this command) says at one of three gates: code review, verification or product review. You record; you never decide. Only what the requester passes to this command is recorded, and only the exact word `approve` (any capitalization) records an approval.
+You record what the **requester** (the person running this command) says at one of three gates: code review, verification or product review. You record; you never decide. Only what the requester passes to this command is recorded, and only the exact word `approve` (any capitalization) records an approval. Feedback that only approves in other words records nothing: you reply with the exact approve command instead (section 4).
 
 Before writing anything, read [templates/feedback.md](templates/feedback.md). It gives the exact layout of a feedback file and of the `status.md` lines you add.
 
@@ -36,7 +36,7 @@ The commit is always the third part. Never take it from `status.md`, the branch,
 /gate NNN code-review <commit> <feedback>
 /gate NNN verification <commit> <feedback>
 /gate NNN product-review <commit> <feedback>
-<commit> is the commit you reviewed, 7 to 40 hexadecimal characters, as `git log --oneline` shows it. Feedback `approve` (any capitalization, nothing else) records an approval; anything else records changes requested.
+<commit> is the commit you reviewed, 7 to 40 hexadecimal characters, as `git log --oneline` shows it. Feedback `approve` (any capitalization, nothing else) records an approval. Feedback that only approves in other words records nothing and gets the exact command back. Anything else records changes requested.
 ```
 
 ## 2. Resolve the commit
@@ -54,7 +54,22 @@ The commit is always the third part. Never take it from `status.md`, the branch,
 
 ## 4. Work out the round
 
-- **Outcome:** if `<feedback>`, with surrounding whitespace removed, equals `approve` ignoring case, the outcome is `approved`. Anything else, including `approve` with any other words or punctuation, is `changes requested`.
+- **Approval-only feedback.** This check runs only after every check in sections 1 to 3 has passed, so a wrong work item, gate or commit gets its own error first. If `<feedback>`, with surrounding whitespace removed, equals `approve` ignoring case, skip this check. Otherwise, read what the feedback means:
+  - It is **approval-only** when it accepts the change and asks for no change. Examples: `approved`, `Approve.`, `looks good`, `ok`, `lgtm`, `good enough for now`, `fine`, `ok for now`. Acceptance with a mild reservation still counts. There is no fixed word list.
+  - It is **not** approval-only when it asks for any change, even alongside an approval (`approve, but rename the folder`, `approved, but fix the clipped label first`); when it turns the change down (`not yet`, `no`); or when it neither accepts nor asks for anything. These go on to *Outcome* below as today.
+  - Feedback that accepts the change and points out a problem, but asks for no change (`approved; the station label still clips at 390 px`), is approval-only **with a remark**.
+
+  For approval-only feedback, create and change nothing, reply with the lines below, and stop. `<commit as typed>` is the third argument exactly as the requester typed it; `<short hash>` is from section 2.
+  ```
+  That reads as an approval, but only the exact word `approve` records one, so nothing was recorded. To approve commit <short hash> at <gate in text>, run:
+  /gate NNN <gate> <commit as typed> approve
+  ```
+  With a remark, add this line after them:
+  ```
+  The rest of your feedback wasn't recorded either. To put it on record, send it with /gate as feedback that asks for a change; that records changes requested.
+  ```
+  *Gate in text* is `code review`, `verification` or `product review`.
+- **Outcome:** if `<feedback>`, with surrounding whitespace removed, equals `approve` ignoring case, the outcome is `approved`. Anything else that reaches this point (not approval-only, see above), including `approve` with words that ask for a change, is `changes requested`.
 - **Round:** 1 for a new feedback file; otherwise one more than the number of *Feedback (verbatim)* sections already in it.
 - **Verification report** (gate `verification` only): find every file named `report.md` anywhere under `docs/work-items/NNN/verification/` whose text contains the full hash or the short hash. For each, run `git hash-object <path>`. List them in path order. If there are none, or the folder doesn't exist, the report is `unknown`.
 - **Provenance:** the model is your own model identifier if you know it, otherwise `unknown`. The workflow revision is the commit that last touched this skill's directory: `git log -1 --format=%h -- <skill directory>`. If `git status --porcelain -- <skill directory>` shows changes, append ` + uncommitted changes`. If Git gives nothing, write `unknown`.
@@ -82,7 +97,7 @@ The commit is always the third part. Never take it from `status.md`, the branch,
 
 ## 6. Reply
 
-Reply with these lines, in this order:
+Approval-only feedback has its own reply (section 4) and never reaches this section. Otherwise, reply with these lines, in this order:
 
 ```
 Recorded docs/work-items/NNN/feedback/<gate>-<short hash>.md, round <N>, commit <full hash>.
