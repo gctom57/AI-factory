@@ -1,0 +1,43 @@
+<h1>Work items</h1>
+@let s = state();
+@if (s.kind === 'loading') {
+  <p>Loading…</p>
+} @else if (s.kind === 'error') {
+  <p>Could not read the work items: {{ s.message }}</p>
+} @else if (s.kind === 'loaded') {
+  <p class="read-at">Read at {{ s.data.readAt }}</p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Stage</th>
+        <th>Next actor</th>
+        <th>Spec review</th>
+        <th>Code review</th>
+        <th>Verification</th>
+        <th>Product review</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of s.data.workItems; track item.id) {
+        <tr>
+          <td><a [routerLink]="['/work-items', item.id]">{{ item.id }}</a></td>
+          <td><app-inline-code [text]="item.title" /></td>
+          <td>
+            {{ item.stage }}
+            @if (item.note) {
+              <div class="note">{{ item.note }}</div>
+            }
+          </td>
+          <td><app-inline-code [text]="item.nextActorShort" /></td>
+          @for (gate of item.gates; track gate.id) {
+            <td><app-cell-link [cell]="gate.summary" /></td>
+          }
+          <td><app-cell-link [cell]="item.evidence.summary" /></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
