@@ -1,0 +1,368 @@
+# Step 8: incomplete work items (script: O/08-missing.sh)
+Note: try 1 aborted with a shell quoting error after creating 004/ and 005/ (both deleted, git status clean).
+Try 2 built 005/status.md with grep -v, but the result was LF-only (Git Bash grep dropped the CRs); 004/005 deleted again (git status clean).
+This is try 3: 005/status.md is built with node (O/08-make005.cjs), which keeps the CRLF line endings.
+
+$ mkdir R/docs/work-items/004 && printf '# 004 — Idea\n' > R/docs/work-items/004/idea.md
+exit code: 0
+$ mkdir R/docs/work-items/005 && node O/08-make005.cjs R/docs/work-items/003/status.md R/docs/work-items/005/status.md   (copy, dropping lines matching /^- \*\*Next actor:\*\*/)
+removed 1 line(s)
+exit code: 0
+Lines: 003/status.md=51 (CRLF 0), 005/status.md=50 (CRLF 0); lines containing 'Next actor' in 005: 0
+$ diff R/docs/work-items/003/status.md R/docs/work-items/005/status.md
+5d4
+< - **Next actor:** requester: review the candidate commit, then record the decision with `/gate 003 code-review <commit> <feedback>`. The four manual checks below are still open.
+diff exit code: 1
+
+$ curl --path-as-is -s http://127.0.0.1:8765/api/work-items   (ids, then full objects for 004 and 005)
+curl exit code: 0
+readAt: 2026-11-28 08:17
+ids: ["001","002","003","004","005"]
+
+--- 004 ---
+{
+  "id": "004",
+  "title": "unknown",
+  "stage": "unknown",
+  "nextActor": "unknown",
+  "nextActorShort": "unknown",
+  "note": "status.md missing",
+  "statusHref": null,
+  "gates": [
+    {
+      "id": "spec-review",
+      "name": "Spec review",
+      "summary": {
+        "text": "unknown",
+        "href": null
+      },
+      "decisions": []
+    },
+    {
+      "id": "code-review",
+      "name": "Code review",
+      "summary": {
+        "text": "unknown",
+        "href": null
+      },
+      "decisions": []
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "summary": {
+        "text": "unknown",
+        "href": null
+      },
+      "decisions": []
+    },
+    {
+      "id": "product-review",
+      "name": "Product review",
+      "summary": {
+        "text": "unknown",
+        "href": null
+      },
+      "decisions": []
+    }
+  ],
+  "evidence": {
+    "summary": {
+      "text": "unknown",
+      "href": null
+    },
+    "rows": []
+  }
+}
+
+--- 005 ---
+{
+  "id": "005",
+  "title": "Local work-item dashboard",
+  "stage": "6. Code review",
+  "nextActor": "unknown",
+  "nextActorShort": "unknown",
+  "note": null,
+  "statusHref": "/files/005/status.md",
+  "gates": [
+    {
+      "id": "spec-review",
+      "name": "Spec review",
+      "summary": {
+        "text": "spec-v4 approved, 2026-11-27",
+        "href": "/files/005/status.md"
+      },
+      "decisions": [
+        {
+          "label": "spec-v4",
+          "outcome": "approved",
+          "date": "2026-11-27",
+          "round": null,
+          "text": "spec-v4 approved, 2026-11-27",
+          "href": "/files/005/status.md"
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "name": "Code review",
+      "summary": {
+        "text": "none",
+        "href": null
+      },
+      "decisions": []
+    },
+    {
+      "id": "verification",
+      "name": "Verification",
+      "summary": {
+        "text": "none",
+        "href": null
+      },
+      "decisions": []
+    },
+    {
+      "id": "product-review",
+      "name": "Product review",
+      "summary": {
+        "text": "none",
+        "href": null
+      },
+      "decisions": []
+    }
+  ],
+  "evidence": {
+    "summary": {
+      "text": "11 rows; latest: 5. Implementation",
+      "href": null
+    },
+    "rows": [
+      {
+        "stage": "1. Intake",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "idea.md",
+            "href": "/files/005/idea.md"
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "n/a (requester)",
+        "workflowRevision": "n/a"
+      },
+      {
+        "stage": "2. Triage",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "idea.md",
+            "href": "/files/005/idea.md"
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "claude-opus-5-5",
+        "workflowRevision": "08db389"
+      },
+      {
+        "stage": "3. Specification",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "spec-v1.md",
+            "href": "/files/005/spec-v1.md"
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "claude-opus-5-5",
+        "workflowRevision": "08db389"
+      },
+      {
+        "stage": "4. Spec review",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "review-v1.md",
+            "href": "/files/005/review-v1.md"
+          },
+          {
+            "kind": "text",
+            "text": ": changes requested, open questions 1 and 2 answered",
+            "href": null
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "n/a (requester)",
+        "workflowRevision": "n/a"
+      },
+      {
+        "stage": "3. Specification",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "spec-v2.md",
+            "href": "/files/005/spec-v2.md"
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "claude-opus-5-5",
+        "workflowRevision": "08db389"
+      },
+      {
+        "stage": "4. Spec review",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "review-v2.md",
+            "href": "/files/005/review-v2.md"
+          },
+          {
+            "kind": "text",
+            "text": ": changes requested, TypeScript instead of Java",
+            "href": null
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "n/a (requester)",
+        "workflowRevision": "n/a"
+      },
+      {
+        "stage": "3. Specification",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "spec-v3.md",
+            "href": "/files/005/spec-v3.md"
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "claude-opus-5-5",
+        "workflowRevision": "08db389"
+      },
+      {
+        "stage": "4. Spec review",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "review-v3.md",
+            "href": "/files/005/review-v3.md"
+          },
+          {
+            "kind": "text",
+            "text": ": changes requested, open question 3 answered (framework app, Angular)",
+            "href": null
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "n/a (requester)",
+        "workflowRevision": "n/a"
+      },
+      {
+        "stage": "3. Specification",
+        "evidence": [
+          {
+            "kind": "link",
+            "text": "spec-v4.md",
+            "href": "/files/005/spec-v4.md"
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "claude-opus-5-5",
+        "workflowRevision": "08db389"
+      },
+      {
+        "stage": "4. Spec review",
+        "evidence": [
+          {
+            "kind": "text",
+            "text": "Approval of spec-v4 (see Approval)",
+            "href": null
+          }
+        ],
+        "date": "2026-11-27",
+        "model": "n/a (requester)",
+        "workflowRevision": "n/a"
+      },
+      {
+        "stage": "5. Implementation",
+        "evidence": [
+          {
+            "kind": "code",
+            "text": "tools/dashboard/",
+            "href": null
+          },
+          {
+            "kind": "text",
+            "text": " in commit \"Work item 003: implement local dashboard\" on ",
+            "href": null
+          },
+          {
+            "kind": "code",
+            "text": "feature/003-work-item-dashboard",
+            "href": null
+          },
+          {
+            "kind": "text",
+            "text": ": ",
+            "href": null
+          },
+          {
+            "kind": "code",
+            "text": "npm test",
+            "href": null
+          },
+          {
+            "kind": "text",
+            "text": " 85/85 pass; build clean; ",
+            "href": null
+          },
+          {
+            "kind": "code",
+            "text": "npm start",
+            "href": null
+          },
+          {
+            "kind": "text",
+            "text": " end-to-end run (API values for 001 to 003, ",
+            "href": null
+          },
+          {
+            "kind": "code",
+            "text": "/files",
+            "href": null
+          },
+          {
+            "kind": "text",
+            "text": " bytes identical, traversal 404, POST 405, port-in-use message, ",
+            "href": null
+          },
+          {
+            "kind": "code",
+            "text": "--port 9000",
+            "href": null
+          },
+          {
+            "kind": "text",
+            "text": "); independent check (separate verifier agent, read-only): no defects, AC11, AC12 and AC15 unverified pending manual checks",
+            "href": null
+          }
+        ],
+        "date": "2026-11-28",
+        "model": "claude-opus-5-5 (orchestrator); planner, implementers and verifier: separate subagents",
+        "workflowRevision": "n/a (implements the dashboard)"
+      }
+    ]
+  }
+}
+exit code: 0
+
+$ rm -rf R/docs/work-items/004 R/docs/work-items/005
+exit code: 0
+$ git -C R status --porcelain
+exit code: 0
+
+--- Correction / line-ending check (run after the step) ---
+The "CRLF 0" counts on the "Lines:" line above are wrong: in Git Bash, $(printf '\r') yields an empty string, so that grep did not count CRs.
+Re-check with node, byte-level, reproducing both construction methods on scratch copies in O/.t8 (deleted afterwards):
+  R/docs/work-items/003/status.md        CRLF: 51  LF: 51
+  grep -v copy (method of try 2)          CRLF: 0   LF: 50   (Git Bash grep dropped the CRs, confirming why try 2 was discarded)
+  node 08-make005.cjs copy (try 3, used)  CRLF: 50  LF: 50

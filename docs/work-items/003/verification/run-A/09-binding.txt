@@ -1,0 +1,31 @@
+# Step 9: who can connect
+
+$ netstat -ano | grep 8765
+  TCP    127.0.0.1:8765         0.0.0.0:0              LISTENING       3280
+  TCP    127.0.0.1:64467        127.0.0.1:8765         TIME_WAIT       0
+  TCP    127.0.0.1:64468        127.0.0.1:8765         TIME_WAIT       0
+  TCP    127.0.0.1:64478        127.0.0.1:8765         TIME_WAIT       0
+  TCP    127.0.0.1:64479        127.0.0.1:8765         TIME_WAIT       0
+  TCP    127.0.0.1:64493        127.0.0.1:8765         TIME_WAIT       0
+  TCP    127.0.0.1:64503        127.0.0.1:8765         TIME_WAIT       0
+exit code: 0
+
+$ ipconfig | grep -iE 'IPv4'   (ipconfig output is French-localised: 'Adresse IPv4')
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.1.18
+   Adresse IPv4. . . . . . . . . . . . . .: 172.31.32.1
+   Adresse IPv4. . . . . . . . . . . . . .: 172.28.160.1
+
+IPv4 addresses (excluding 127.0.0.1): 172.28.160.1 172.31.32.1 192.168.1.18
+
+$ curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://172.28.160.1:8765/
+http_code: 000
+exit code: 7
+
+$ curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://172.31.32.1:8765/
+http_code: 000
+exit code: 7
+
+$ curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://192.168.1.18:8765/
+http_code: 000
+exit code: 7
+

@@ -1,0 +1,24 @@
+# Step 10: rendered pages (each command wrapped in 'timeout 60'; stderr captured below each command)
+
+$ "$CH" --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ > O/10-overview-dom.html
+exit code: 0 (2 s)
+stderr:
+output size: 4728 bytes
+
+$ "$CH" --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/work-items/002 > O/10-details-002-dom.html
+exit code: 0 (0 s)
+stderr:
+output size: 11161 bytes
+
+$ "$CH" --headless=new --disable-gpu --virtual-time-budget=5000 --window-size=1600,900 --screenshot="C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\run-A\10-overview.png" http://127.0.0.1:8765/
+exit code: 0 (0 s)
+stderr:
+49743 bytes written to file C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\run-A\10-overview.png
+output size: 49743 bytes
+
+$ "$CH" --headless=new --disable-gpu --virtual-time-budget=5000 --window-size=1600,2400 --screenshot="C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\run-A\10-details-002.png" http://127.0.0.1:8765/work-items/002
+exit code: 0 (1 s)
+stderr:
+204991 bytes written to file C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\run-A\10-details-002.png
+output size: 204991 bytes
+

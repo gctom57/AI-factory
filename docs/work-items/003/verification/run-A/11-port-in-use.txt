@@ -1,0 +1,46 @@
+# Step 11: port already in use (8765 server PID 3280 still running)
+
+$ cd R && timeout 300 npm start --prefix tools/dashboard < /dev/null
+
+> dashboard@0.0.0 start
+> npm run build && node --disable-warning=ExperimentalWarning server/main.ts
+
+
+> dashboard@0.0.0 build
+> ng build && tsc -p tsconfig.server.json
+
+‚ùØ Building...
+‚úî Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-S5H3SAWY.js    | main          | 242.15 kB |                65.87 kB
+styles-LVIHAROX.css | styles        | 686 bytes |               686 bytes
+
+                    | Initial total | 242.83 kB |                66.56 kB
+
+Application bundle generation complete. [1.771 seconds] - 2026-11-28T07:18:21.558Z
+
+Output location: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\repo\tools\dashboard\dist\dashboard
+
+Port 8765 is in use; try --port <another port>
+exit code: 1 (5 s)
+
+$ netstat -ano | grep -E "127\.0\.0\.1:8765 .*LISTENING"   (after)
+  TCP    127.0.0.1:8765         0.0.0.0:0              LISTENING       3280
+
+## Part 2: --port 9000
+$ cd R && npm start --prefix tools/dashboard -- --port 9000 < /dev/null > O/11-port-9000.log 2>&1   (background)
+Ready line: Dashboard at http://127.0.0.1:9000/
+$ curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9000/api/work-items
+200
+exit code: 0
+$ netstat -ano | grep -E "127\.0\.0\.1:9000 .*LISTENING"
+  TCP    127.0.0.1:9000         0.0.0.0:0              LISTENING       20944
+PID: 20944
+$ taskkill //PID 20944 //F
+OpÇration rÇussieˇ: le processus avec PID 20944 a ÇtÇ terminÇ.
+exit code: 0
+
+Note: the 'exit code: 0' after the curl line above is the exit code of an intervening 'echo', not of curl (recording mistake). curl printed http_code 200, which implies curl completed the transfer.
+Last line of 11-port-9000.log after taskkill: npm start exit code: 1
+$ netstat -ano | grep -E "127\.0\.0\.1:9000 .*LISTENING"   (after stop)
+grep exit code: 1

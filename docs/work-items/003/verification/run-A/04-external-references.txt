@@ -1,0 +1,30 @@
+Regenerated after the step-3 attempt-2 rebuild (dist built 2026-11-28 08:14:25 +0100). Bundle file names are identical to the attempt-1 build.
+
+$ ls -l C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo/tools/dashboard/dist/dashboard/browser
+total 264
+-rw-r--r-- 1 gctom 197121  15086 Nov 28 08:08 favicon.ico
+-rw-r--r-- 1 gctom 197121    833 Nov 28 08:14 index.html
+-rw-r--r-- 1 gctom 197121 242146 Nov 28 08:14 main-S5H3SAWY.js
+-rw-r--r-- 1 gctom 197121    686 Nov 28 08:14 styles-LVIHAROX.css
+
+$ grep -oE "https?://[^\"' )]+" C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo/tools/dashboard/dist/dashboard/browser/*.html C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo/tools/dashboard/dist/dashboard/browser/*.css
+exit code: 1
+
+$ grep -ohE "https?://[^\"' )]+" C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo/tools/dashboard/dist/dashboard/browser/*.js | sed -E 's#^https?://([^/:]+).*#\1#' | sort | uniq -c
+      1 angular.dev
+      1 fake
+      8 www.w3.org
+exit code: 0
+
+Unique full URLs in *.js:
+http://fake
+http://www.w3.org/1998/Math/MathML
+http://www.w3.org/1999/xhtml
+http://www.w3.org/1999/xlink
+http://www.w3.org/2000/svg
+http://www.w3.org/2000/xmlns/
+http://www.w3.org/XML/1998/namespace
+https://angular.dev/best-practices/security#preventing-cross-site-scripting-xss
+
+Total URL matches in *.js: 10
+Unique hosts in *.js: 3

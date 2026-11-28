@@ -1,0 +1,15 @@
+# Step 12: stop
+
+$ netstat -ano | grep -E "127\.0\.0\.1:8765 .*LISTENING"
+  TCP    127.0.0.1:8765         0.0.0.0:0              LISTENING       3280
+PID: 3280
+$ taskkill //PID 3280 //F
+Op‚ration r‚ussieÿ: le processus avec PID 3280 a ‚t‚ termin‚.
+exit code: 0
+(waited 2 s)
+$ curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://127.0.0.1:8765/
+http_code: 000
+exit code: 7
+
+$ netstat -ano | grep -E "127\.0\.0\.1:8765 .*LISTENING"   (after)
+grep exit code: 1

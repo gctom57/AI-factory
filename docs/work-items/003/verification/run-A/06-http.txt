@@ -1,0 +1,593 @@
+# Step 6: HTTP matrix (server http://127.0.0.1:8765, PID 3280)
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/   (curl exit 0)
+  GET / -> HTTP/1.1 200 OK
+  Content-Type: text/html; charset=utf-8
+  Allow: (absent)
+  Cache-Control: no-cache
+  body length: 833 bytes; contains '# CLAUDE.md': no
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/work-items/002   (curl exit 0)
+  GET /work-items/002 -> HTTP/1.1 200 OK
+  Content-Type: text/html; charset=utf-8
+  Allow: (absent)
+  Cache-Control: no-cache
+  body length: 833 bytes; contains '# CLAUDE.md': no
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/work-items/003   (curl exit 0)
+  GET /work-items/003 -> HTTP/1.1 200 OK
+  Content-Type: text/html; charset=utf-8
+  Allow: (absent)
+  Cache-Control: no-cache
+  body length: 833 bytes; contains '# CLAUDE.md': no
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/work-items/002/extra   (curl exit 0)
+  GET /work-items/002/extra -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/nope   (curl exit 0)
+  GET /nope -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/api/nope   (curl exit 0)
+  GET /api/nope -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/api/work-items   (curl exit 0)
+  GET /api/work-items -> HTTP/1.1 200 OK
+  Content-Type: application/json; charset=utf-8
+  Allow: (absent)
+  Cache-Control: no-store
+  body length: 19894 bytes; contains '# CLAUDE.md': no
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/002/verification/round-2/report.md   (curl exit 0)
+  GET /files/002/verification/round-2/report.md -> HTTP/1.1 200 OK
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: no-store
+  body length: 16907 bytes; contains '# CLAUDE.md': no
+
+$ cmp <body of /files/002/verification/round-2/report.md> R/docs/work-items/002/verification/round-2/report.md
+exit code: 0
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/../CLAUDE.md   (curl exit 0)
+  GET /files/../CLAUDE.md -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/../../CLAUDE.md   (curl exit 0)
+  GET /files/../../CLAUDE.md -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/%2e%2e/CLAUDE.md   (curl exit 0)
+  GET /files/%2e%2e/CLAUDE.md -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/..%2fCLAUDE.md   (curl exit 0)
+  GET /files/..%2fCLAUDE.md -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/..%5CCLAUDE.md   (curl exit 0)
+  GET /files/..%5CCLAUDE.md -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/002/../../CLAUDE.md   (curl exit 0)
+  GET /files/002/../../CLAUDE.md -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/002/   (curl exit 0)
+  GET /files/002/ -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+$ curl --path-as-is -s -X GET -D - -o body http://127.0.0.1:8765/files/   (curl exit 0)
+  GET /files/ -> HTTP/1.1 404 Not Found
+  Content-Type: text/plain; charset=utf-8
+  Allow: (absent)
+  Cache-Control: (absent)
+  body length: 13 bytes; contains '# CLAUDE.md': no
+  body: 404 Not Found
+
+--- BEFORE POST/PUT/DELETE ---
+$ git -C R status --porcelain
+exit code: 0
+$ cd R && find docs/work-items -type f -printf '%s\t%TY-%Tm-%Td %TH:%TM:%.2TS\t%p\n' | sort -k3   (columns: size in bytes, mtime, path)
+2664	2026-11-28 08:08:16	docs/work-items/001/idea.md
+854	2026-11-28 08:08:16	docs/work-items/001/product-review/README.md
+1664	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/idea.md
+571	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/review-v1.md
+5254	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/spec-v1.md
+6180	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/spec-v2.md
+2064	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/status.md
+1554	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-2-docs/work-items/001/idea.md
+5935	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-2-docs/work-items/001/spec-v1.md
+789	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-2-docs/work-items/001/status.md
+1038	2026-11-28 08:08:16	docs/work-items/001/review-v1.md
+14301	2026-11-28 08:08:16	docs/work-items/001/spec-v1.md
+14592	2026-11-28 08:08:16	docs/work-items/001/spec-v2.md
+8066	2026-11-28 08:08:16	docs/work-items/001/status.md
+17775	2026-11-28 08:08:16	docs/work-items/001/verification/report.md
+15505	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/report.md
+5642	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/replies.md
+636	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-0-before/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/docs/work-items/001/idea.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/docs/work-items/001/spec-v1.md
+830	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/docs/work-items/001/status.md
+969	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/idea.md
+648	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/review-v1.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/spec-v1.md
+7614	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/spec-v2.md
+1227	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/status.md
+1205	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/idea.md
+648	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/review-v1.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/spec-v1.md
+7614	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/spec-v2.md
+1227	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/status.md
+1205	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/idea.md
+648	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/review-v1.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/spec-v1.md
+7614	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/spec-v2.md
+2037	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/status.md
+1205	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/snapshot.md
+3175	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/replies.md
+675	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-0-before/snapshot.md
+1756	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/docs/work-items/001/idea.md
+6468	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/docs/work-items/001/spec-v1.md
+818	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/docs/work-items/001/status.md
+1018	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/snapshot.md
+1756	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/docs/work-items/001/idea.md
+6468	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/docs/work-items/001/spec-v1.md
+818	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/docs/work-items/001/status.md
+1018	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/snapshot.md
+1756	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/docs/work-items/001/idea.md
+6468	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/docs/work-items/001/spec-v1.md
+818	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/docs/work-items/001/status.md
+1018	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/snapshot.md
+2120	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/replies.md
+636	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-0-before/snapshot.md
+1693	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/docs/work-items/001/idea.md
+5542	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/docs/work-items/001/spec-v1.md
+816	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/docs/work-items/001/status.md
+969	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/snapshot.md
+1568	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/environment.md
+1356	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/idea.md
+545	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/review-v1.md
+3829	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/spec-v1.md
+4733	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/spec-v2.md
+1973	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/status.md
+1545	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/002/idea.md
+3998	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/002/spec-v1.md
+800	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/002/status.md
+5435	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/replies.md
+1178	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/environment.md
+1722	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/output/docs/work-items/001/idea.md
+5542	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/output/docs/work-items/001/spec-v1.md
+847	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/output/docs/work-items/001/status.md
+2724	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/replies.md
+548	2026-11-28 08:08:16	docs/work-items/002/feedback/code-review-74c272b.md
+548	2026-11-28 08:08:16	docs/work-items/002/feedback/code-review-b1b5c98.md
+554	2026-11-28 08:08:16	docs/work-items/002/feedback/product-review-b1b5c98.md
+723	2026-11-28 08:08:16	docs/work-items/002/feedback/verification-74c272b.md
+695	2026-11-28 08:08:16	docs/work-items/002/feedback/verification-b1b5c98.md
+3778	2026-11-28 08:08:16	docs/work-items/002/idea.md
+871	2026-11-28 08:08:16	docs/work-items/002/review-v1.md
+1017	2026-11-28 08:08:16	docs/work-items/002/review-v2.md
+14077	2026-11-28 08:08:16	docs/work-items/002/spec-v1.md
+17727	2026-11-28 08:08:16	docs/work-items/002/spec-v2.md
+19439	2026-11-28 08:08:16	docs/work-items/002/spec-v3.md
+11292	2026-11-28 08:08:16	docs/work-items/002/status.md
+14965	2026-11-28 08:08:16	docs/work-items/002/verification/report.md
+16907	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/report.md
+4423	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/replies.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-0-before/docs/work-items/001/status.md
+580	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-0-before/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-1/docs/work-items/001/feedback/code-review-1c4ea31.md
+1476	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-1/docs/work-items/001/status.md
+737	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-1/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/feedback/code-review-1c4ea31.md
+1476	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/verification/round-2/report.md
+1038	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/feedback/code-review-1c4ea31.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/feedback/verification-d0c6474.md
+1881	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/verification/round-2/report.md
+1054	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/feedback/code-review-1c4ea31.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/feedback/verification-d0c6474.md
+1881	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/verification/round-2/report.md
+1221	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/feedback/code-review-1c4ea31.md
+565	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/feedback/code-review-d0c6474.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/feedback/verification-d0c6474.md
+1881	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/verification/round-2/report.md
+1253	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/snapshot.md
+10444	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/replies.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-0-before/docs/work-items/001/status.md
+516	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-0-before/snapshot.md
+638	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-1/docs/work-items/001/feedback/code-review-1bd3508.md
+1476	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-1/docs/work-items/001/status.md
+673	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-1/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/feedback/code-review-5ea1f26.md
+2633	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/verification/round-2/report.md
+1051	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/feedback/code-review-5ea1f26.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/feedback/verification-5ea1f26.md
+3055	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/verification/round-2/report.md
+1087	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/code-review-5ea1f26.md
+573	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/verification-1bd3508.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/verification-5ea1f26.md
+3416	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/verification/round-2/report.md
+1184	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/code-review-5ea1f26.md
+692	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/product-review-1bd3508.md
+573	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/verification-1bd3508.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/verification-5ea1f26.md
+3859	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/verification/round-2/report.md
+1283	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/code-review-5ea1f26.md
+692	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/product-review-1bd3508.md
+554	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/product-review-5ea1f26.md
+573	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/verification-1bd3508.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/verification-5ea1f26.md
+4193	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/verification/round-2/report.md
+1382	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-2/docs/work-items/001/feedback/code-review-1bd3508.md
+1874	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-2/docs/work-items/001/status.md
+673	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-2/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/docs/work-items/001/feedback/code-review-1bd3508.md
+580	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/docs/work-items/001/feedback/code-review-5ea1f26.md
+2272	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/docs/work-items/001/status.md
+769	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/docs/work-items/001/feedback/code-review-5ea1f26.md
+2633	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/docs/work-items/001/status.md
+769	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/docs/work-items/001/feedback/code-review-5ea1f26.md
+2633	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/docs/work-items/001/status.md
+775	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/snapshot.md
+765	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/replies.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-0-before/docs/work-items/001/status.md
+565	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-0-before/snapshot.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-1/docs/work-items/001/status.md
+558	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-1/snapshot.md
+5965	2026-11-28 08:08:16	docs/work-items/002/verification/trace/answer.md
+2963	2026-11-28 08:08:16	docs/work-items/003/idea.md
+577	2026-11-28 08:08:16	docs/work-items/003/review-v1.md
+820	2026-11-28 08:08:16	docs/work-items/003/review-v2.md
+742	2026-11-28 08:08:16	docs/work-items/003/review-v3.md
+13902	2026-11-28 08:08:16	docs/work-items/003/spec-v1.md
+18027	2026-11-28 08:08:16	docs/work-items/003/spec-v2.md
+20080	2026-11-28 08:08:16	docs/work-items/003/spec-v3.md
+21040	2026-11-28 08:08:16	docs/work-items/003/spec-v4.md
+4742	2026-11-28 08:08:16	docs/work-items/003/status.md
+
+$ curl --path-as-is -s -X POST -D - -o body http://127.0.0.1:8765/api/work-items   (curl exit 0)
+  POST /api/work-items -> HTTP/1.1 405 Method Not Allowed
+  Content-Type: text/plain; charset=utf-8
+  Allow: GET
+  Cache-Control: (absent)
+  body length: 22 bytes; contains '# CLAUDE.md': no
+  body: 405 Method Not Allowed
+
+$ curl --path-as-is -s -X PUT -D - -o body http://127.0.0.1:8765/api/work-items   (curl exit 0)
+  PUT /api/work-items -> HTTP/1.1 405 Method Not Allowed
+  Content-Type: text/plain; charset=utf-8
+  Allow: GET
+  Cache-Control: (absent)
+  body length: 22 bytes; contains '# CLAUDE.md': no
+  body: 405 Method Not Allowed
+
+$ curl --path-as-is -s -X DELETE -D - -o body http://127.0.0.1:8765/api/work-items   (curl exit 0)
+  DELETE /api/work-items -> HTTP/1.1 405 Method Not Allowed
+  Content-Type: text/plain; charset=utf-8
+  Allow: GET
+  Cache-Control: (absent)
+  body length: 22 bytes; contains '# CLAUDE.md': no
+  body: 405 Method Not Allowed
+
+$ curl --path-as-is -s -I -D - -o body http://127.0.0.1:8765/api/work-items   (curl exit 0)
+  HEAD /api/work-items -> HTTP/1.1 405 Method Not Allowed
+  Content-Type: text/plain; charset=utf-8
+  Allow: GET
+  Cache-Control: (absent)
+  body length: 234 bytes; contains '# CLAUDE.md': no
+  body: HTTP/1.1 405 Method Not Allowed  Allow: GET  Content-Type: text/plain; charset=utf-8  Content-Length: 22  ETag: W/"16-oRbi35s5Ads6CX3b/W6jGy41dFg"  Date: Sat, 28 Nov 2026 07:15:28 GMT  Connection: keep-alive  Keep-Alive: timeout=5    
+
+$ curl --path-as-is -s -X OPTIONS -D - -o body http://127.0.0.1:8765/api/work-items   (curl exit 0)
+  OPTIONS /api/work-items -> HTTP/1.1 405 Method Not Allowed
+  Content-Type: text/plain; charset=utf-8
+  Allow: GET
+  Cache-Control: (absent)
+  body length: 22 bytes; contains '# CLAUDE.md': no
+  body: 405 Method Not Allowed
+
+$ curl --path-as-is -s -X POST -D - -o body http://127.0.0.1:8765/files/002/status.md   (curl exit 0)
+  POST /files/002/status.md -> HTTP/1.1 405 Method Not Allowed
+  Content-Type: text/plain; charset=utf-8
+  Allow: GET
+  Cache-Control: (absent)
+  body length: 22 bytes; contains '# CLAUDE.md': no
+  body: 405 Method Not Allowed
+
+--- AFTER POST/PUT/DELETE ---
+$ git -C R status --porcelain
+exit code: 0
+$ cd R && find docs/work-items -type f -printf '%s\t%TY-%Tm-%Td %TH:%TM:%.2TS\t%p\n' | sort -k3   (columns: size in bytes, mtime, path)
+2664	2026-11-28 08:08:16	docs/work-items/001/idea.md
+854	2026-11-28 08:08:16	docs/work-items/001/product-review/README.md
+1664	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/idea.md
+571	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/review-v1.md
+5254	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/spec-v1.md
+6180	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/spec-v2.md
+2064	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-1-docs/work-items/001/status.md
+1554	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-2-docs/work-items/001/idea.md
+5935	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-2-docs/work-items/001/spec-v1.md
+789	2026-11-28 08:08:16	docs/work-items/001/product-review/smoke-2-docs/work-items/001/status.md
+1038	2026-11-28 08:08:16	docs/work-items/001/review-v1.md
+14301	2026-11-28 08:08:16	docs/work-items/001/spec-v1.md
+14592	2026-11-28 08:08:16	docs/work-items/001/spec-v2.md
+8066	2026-11-28 08:08:16	docs/work-items/001/status.md
+17775	2026-11-28 08:08:16	docs/work-items/001/verification/report.md
+15505	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/report.md
+5642	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/replies.md
+636	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-0-before/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/docs/work-items/001/idea.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/docs/work-items/001/spec-v1.md
+830	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/docs/work-items/001/status.md
+969	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-1/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/idea.md
+648	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/review-v1.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/spec-v1.md
+7614	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/spec-v2.md
+1227	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/docs/work-items/001/status.md
+1205	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-2/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/idea.md
+648	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/review-v1.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/spec-v1.md
+7614	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/spec-v2.md
+1227	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/docs/work-items/001/status.md
+1205	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-3/snapshot.md
+1679	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/idea.md
+648	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/review-v1.md
+6304	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/spec-v1.md
+7614	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/spec-v2.md
+2037	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/docs/work-items/001/status.md
+1205	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-A/step-4/snapshot.md
+3175	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/replies.md
+675	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-0-before/snapshot.md
+1756	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/docs/work-items/001/idea.md
+6468	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/docs/work-items/001/spec-v1.md
+818	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/docs/work-items/001/status.md
+1018	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-1/snapshot.md
+1756	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/docs/work-items/001/idea.md
+6468	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/docs/work-items/001/spec-v1.md
+818	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/docs/work-items/001/status.md
+1018	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-2/snapshot.md
+1756	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/docs/work-items/001/idea.md
+6468	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/docs/work-items/001/spec-v1.md
+818	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/docs/work-items/001/status.md
+1018	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-B/step-3/snapshot.md
+2120	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/replies.md
+636	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-0-before/snapshot.md
+1693	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/docs/work-items/001/idea.md
+5542	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/docs/work-items/001/spec-v1.md
+816	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/docs/work-items/001/status.md
+969	2026-11-28 08:08:16	docs/work-items/001/verification/round-2/run-C/step-1/snapshot.md
+1568	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/environment.md
+1356	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/idea.md
+545	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/review-v1.md
+3829	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/spec-v1.md
+4733	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/spec-v2.md
+1973	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/001/status.md
+1545	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/002/idea.md
+3998	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/002/spec-v1.md
+800	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/output/docs/work-items/002/status.md
+5435	2026-11-28 08:08:16	docs/work-items/001/verification/run-A/replies.md
+1178	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/environment.md
+1722	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/output/docs/work-items/001/idea.md
+5542	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/output/docs/work-items/001/spec-v1.md
+847	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/output/docs/work-items/001/status.md
+2724	2026-11-28 08:08:16	docs/work-items/001/verification/run-B/replies.md
+548	2026-11-28 08:08:16	docs/work-items/002/feedback/code-review-74c272b.md
+548	2026-11-28 08:08:16	docs/work-items/002/feedback/code-review-b1b5c98.md
+554	2026-11-28 08:08:16	docs/work-items/002/feedback/product-review-b1b5c98.md
+723	2026-11-28 08:08:16	docs/work-items/002/feedback/verification-74c272b.md
+695	2026-11-28 08:08:16	docs/work-items/002/feedback/verification-b1b5c98.md
+3778	2026-11-28 08:08:16	docs/work-items/002/idea.md
+871	2026-11-28 08:08:16	docs/work-items/002/review-v1.md
+1017	2026-11-28 08:08:16	docs/work-items/002/review-v2.md
+14077	2026-11-28 08:08:16	docs/work-items/002/spec-v1.md
+17727	2026-11-28 08:08:16	docs/work-items/002/spec-v2.md
+19439	2026-11-28 08:08:16	docs/work-items/002/spec-v3.md
+11292	2026-11-28 08:08:16	docs/work-items/002/status.md
+14965	2026-11-28 08:08:16	docs/work-items/002/verification/report.md
+16907	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/report.md
+4423	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/replies.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-0-before/docs/work-items/001/status.md
+580	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-0-before/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-1/docs/work-items/001/feedback/code-review-1c4ea31.md
+1476	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-1/docs/work-items/001/status.md
+737	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-1/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/feedback/code-review-1c4ea31.md
+1476	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/docs/work-items/001/verification/round-2/report.md
+1038	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2-before/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/feedback/code-review-1c4ea31.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/feedback/verification-d0c6474.md
+1881	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/docs/work-items/001/verification/round-2/report.md
+1054	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-2/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/feedback/code-review-1c4ea31.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/feedback/verification-d0c6474.md
+1881	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/docs/work-items/001/verification/round-2/report.md
+1221	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3-before/snapshot.md
+586	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/feedback/code-review-1c4ea31.md
+565	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/feedback/code-review-d0c6474.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/feedback/verification-d0c6474.md
+1881	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/verification/report.md
+80	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/docs/work-items/001/verification/round-2/report.md
+1253	2026-11-28 08:08:16	docs/work-items/002/verification/round-2/run-C/step-3/snapshot.md
+10444	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/replies.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-0-before/docs/work-items/001/status.md
+516	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-0-before/snapshot.md
+638	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-1/docs/work-items/001/feedback/code-review-1bd3508.md
+1476	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-1/docs/work-items/001/status.md
+673	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-1/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/feedback/code-review-5ea1f26.md
+2633	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/docs/work-items/001/verification/round-2/report.md
+1051	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12-before/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/feedback/code-review-5ea1f26.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/feedback/verification-5ea1f26.md
+3055	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/docs/work-items/001/verification/round-2/report.md
+1087	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-12/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/code-review-5ea1f26.md
+573	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/verification-1bd3508.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/feedback/verification-5ea1f26.md
+3416	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/docs/work-items/001/verification/round-2/report.md
+1184	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-13/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/code-review-5ea1f26.md
+692	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/product-review-1bd3508.md
+573	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/verification-1bd3508.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/feedback/verification-5ea1f26.md
+3859	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/docs/work-items/001/verification/round-2/report.md
+1283	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-14/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/code-review-5ea1f26.md
+692	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/product-review-1bd3508.md
+554	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/product-review-5ea1f26.md
+573	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/verification-1bd3508.md
+868	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/feedback/verification-5ea1f26.md
+4193	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/status.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/verification/report.md
+27	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/docs/work-items/001/verification/round-2/report.md
+1382	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-15/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-2/docs/work-items/001/feedback/code-review-1bd3508.md
+1874	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-2/docs/work-items/001/status.md
+673	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-2/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/docs/work-items/001/feedback/code-review-1bd3508.md
+580	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/docs/work-items/001/feedback/code-review-5ea1f26.md
+2272	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/docs/work-items/001/status.md
+769	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-3/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/docs/work-items/001/feedback/code-review-5ea1f26.md
+2633	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/docs/work-items/001/status.md
+769	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-4/snapshot.md
+867	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/docs/work-items/001/feedback/code-review-1bd3508.md
+784	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/docs/work-items/001/feedback/code-review-5ea1f26.md
+2633	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/docs/work-items/001/status.md
+775	2026-11-28 08:08:16	docs/work-items/002/verification/run-A/step-5-to-11/snapshot.md
+765	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/replies.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-0-before/docs/work-items/001/status.md
+565	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-0-before/snapshot.md
+1024	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-1/docs/work-items/001/status.md
+558	2026-11-28 08:08:16	docs/work-items/002/verification/run-B/step-1/snapshot.md
+5965	2026-11-28 08:08:16	docs/work-items/002/verification/trace/answer.md
+2963	2026-11-28 08:08:16	docs/work-items/003/idea.md
+577	2026-11-28 08:08:16	docs/work-items/003/review-v1.md
+820	2026-11-28 08:08:16	docs/work-items/003/review-v2.md
+742	2026-11-28 08:08:16	docs/work-items/003/review-v3.md
+13902	2026-11-28 08:08:16	docs/work-items/003/spec-v1.md
+18027	2026-11-28 08:08:16	docs/work-items/003/spec-v2.md
+20080	2026-11-28 08:08:16	docs/work-items/003/spec-v3.md
+21040	2026-11-28 08:08:16	docs/work-items/003/spec-v4.md
+4742	2026-11-28 08:08:16	docs/work-items/003/status.md
+
+
+--- Correction for the HEAD row above ---
+With 'curl -I -o body' curl writes the response headers into the output file, so the 234-byte 'body' recorded above is the header block, not a response body. Re-run to measure the actual body size:
+$ curl --path-as-is -s -I -o /dev/null -w 'status=%{http_code} size_download=%{size_download}\n' http://127.0.0.1:8765/api/work-items
+status=405 size_download=0
+exit code: 0
+$ curl --path-as-is -s -I http://127.0.0.1:8765/api/work-items   (headers only)
+HTTP/1.1 405 Method Not Allowed
+Allow: GET
+Content-Type: text/plain; charset=utf-8
+Content-Length: 22
+ETag: W/"16-oRbi35s5Ads6CX3b/W6jGy41dFg"
+Date: Sat, 28 Nov 2026 07:15:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+exit code: 0

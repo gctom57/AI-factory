@@ -1,0 +1,22 @@
+
+> dashboard@0.0.0 start
+> npm run build && node --disable-warning=ExperimentalWarning server/main.ts
+
+
+> dashboard@0.0.0 build
+> ng build && tsc -p tsconfig.server.json
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-S5H3SAWY.js    | main          | 242.15 kB |                65.87 kB
+styles-LVIHAROX.css | styles        | 686 bytes |               686 bytes
+
+                    | Initial total | 242.83 kB |                66.56 kB
+
+Application bundle generation complete. [2.228 seconds] - 2026-11-28T07:14:25.138Z
+
+Output location: C:\Users\gctom\AppData\Local\Temp\claude\3d9b56797e0393eb\1963480b-3e8e-46d9-9642-644e3c000666\scratchpad\verify-003\repo\tools\dashboard\dist\dashboard
+
+Dashboard at http://127.0.0.1:8765/
+npm start exit code: 1

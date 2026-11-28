@@ -1,0 +1,129 @@
+$ cd C:/Users/gctom/AppData/Local/Temp/claude/3d9b56797e0393eb/1963480b-3e8e-46d9-9642-644e3c000666/scratchpad/verify-003/repo && npm test --prefix tools/dashboard
+
+> dashboard@0.0.0 test
+> node --disable-warning=ExperimentalWarning --test "server/test/*.test.ts"
+
+▶ dashboard app
+  ✔ GET /api/work-items returns the payload without caching (24.1183ms)
+  ✔ API reads fresh data on every request (6.2527ms)
+  ✔ GET /files serves raw bytes as text/plain (4.282ms)
+  ✔ traversal is refused: /files/../CLAUDE.md (2.09ms)
+  ✔ traversal is refused: /files/../../CLAUDE.md (1.8373ms)
+  ✔ traversal is refused: /files/%2e%2e/CLAUDE.md (1.5844ms)
+  ✔ traversal is refused: /files/%2E%2E%2FCLAUDE.md (1.5039ms)
+  ✔ traversal is refused: /files/..%5CCLAUDE.md (1.5353ms)
+  ✔ traversal is refused: /files/..\CLAUDE.md (raw backslash) (1.6397ms)
+  ✔ traversal is refused: /files/002/..%2F..%2FCLAUDE.md (1.6471ms)
+  ✔ traversal is refused: /files/.%2e/CLAUDE.md (1.1642ms)
+  ✔ traversal is refused: /files/ + encoded absolute path (1.3342ms)
+  ✔ traversal is refused: /files/002/%00status.md (0.9759ms)
+  ✔ traversal is refused: /files//CLAUDE.md (1.0701ms)
+  ✔ traversal is refused: /files/002/ (1.1032ms)
+  ✔ traversal is refused: /files/002 (2.0498ms)
+  ✔ traversal is refused: /files/ (1.3717ms)
+  ✔ traversal is refused: /../CLAUDE.md (1.2581ms)
+  ✔ traversal is refused: /%2e%2e/CLAUDE.md (1.1922ms)
+  ✔ traversal is refused: /files/002/missing.md (1.5681ms)
+  ✔ non-GET methods are refused with 405 and nothing is written (9.7233ms)
+  ✔ SPA routes serve index.html (4.6342ms)
+  ✔ unknown paths are 404 (2.8569ms)
+  ✔ build assets are served with a JavaScript content type (2.5792ms)
+  ✔ GET / is 404 when the app is not built (2.7406ms)
+  ✔ server binds to 127.0.0.1 only (2028.6813ms)
+  ✔ resolveInside returns the real path of a file inside the root (1.422ms)
+  ✔ resolveInside rejects a parent-directory segment (0.2115ms)
+  ✔ resolveInside rejects a missing root (0.693ms)
+✔ dashboard app (2156.7753ms)
+▶ parsePort
+  ✔ defaults to 8765 (1.3161ms)
+  ✔ accepts --port N (0.2267ms)
+  ✔ accepts --port=N (0.2509ms)
+  ✔ rejects ["--port","abc"] (1.599ms)
+  ✔ rejects ["--port","0"] (0.2056ms)
+  ✔ rejects ["--port","70000"] (0.1341ms)
+  ✔ rejects ["--port"] (0.1932ms)
+  ✔ error names the raw value or (missing) (0.6439ms)
+✔ parsePort (6.5177ms)
+▶ portInUseMessage
+  ✔ formats the message (0.3141ms)
+✔ portInUseMessage (0.6966ms)
+▶ main CLI
+  ✔ port in use (blocker host default) exits non-zero with message (432.4204ms)
+  ✔ port in use (blocker host 127.0.0.1) exits non-zero with message (414.6571ms)
+  ✔ invalid port exits 1 with message (387.0491ms)
+  ✔ serves the real repo, then stops on SIGINT (497.3536ms)
+✔ main CLI (1732.181ms)
+▶ fixture snapshot (docs/work-items copy)
+  ✔ reports readAt and the three work item ids (2.0579ms)
+  ▶ 001
+    ✔ has title, stage and short next actor (0.4412ms)
+    ✔ records spec review decisions and summary (0.325ms)
+    ✔ marks code review, verification and product review as not in a structured record (0.2393ms)
+    ✔ reports the evidence summary and strips anchors from links (0.1954ms)
+    ✔ keeps run-A and run-B directory links with null href (0.259ms)
+    ✔ has no link with a non-null href in the last evidence row (0.2078ms)
+  ✔ 001 (2.3796ms)
+  ▶ 002
+    ✔ has stage, short and full next actor (0.3253ms)
+    ✔ records spec decisions: two changes requested, then spec-v3 approved (0.2389ms)
+    ✔ records code review decisions by commit hash, in evidence order (0.1891ms)
+    ✔ records verification decisions: 74c272b changes requested, then b1b5c98 approved (0.1527ms)
+    ✔ records one product review decision (0.1212ms)
+    ✔ links every feedback decision to an existing file under feedback/ (1.0047ms)
+    ✔ reports 18 evidence rows, latest 9. Ship (0.1022ms)
+    ✔ links verification/report.md from row 10 (0-based) (0.141ms)
+  ✔ 002 (2.778ms)
+  ▶ 003
+    ✔ has the stage copied from the status snapshot (0.5783ms)
+    ✔ records three spec changes requested, then spec-v4 approved (0.1891ms)
+    ✔ reports none for code review, verification and product review (0.14ms)
+    ✔ reports 10 evidence rows, latest 4. Spec review (0.0968ms)
+  ✔ 003 (1.2627ms)
+  ✔ readWorkItem returns the same item as the list for 002 (19.3813ms)
+✔ fixture snapshot (docs/work-items copy) (58.4149ms)
+▶ synthetic work items
+  ✔ lists only 3-digit directories (0.3567ms)
+  ✔ 004 with idea.md only is unknown with note status.md missing (0.1487ms)
+  ✔ 005 with CRLF and BOM: title has no CR, next actor unknown, spec-v1 no decision yet (0.1414ms)
+  ✔ 006 with status.md as a directory has note status.md unreadable (0.1006ms)
+  ✔ 007 with spec-v1 approved and spec-v2 newer reports both (0.095ms)
+  ✔ 008 at stage 7 without feedback: code review not recorded, others none (0.1047ms)
+  ✔ 009 verification decisions are in round order and summary is the last round (0.1271ms)
+  ✔ 009 unlinked code review file shows its decision (0.0912ms)
+✔ synthetic work items (36.1733ms)
+▶ firstSentence
+  ✔ returns the first sentence (0.2034ms)
+  ✔ ignores periods inside code spans (0.0915ms)
+  ✔ returns the whole text when there is no sentence end (0.0873ms)
+✔ firstSentence (0.6222ms)
+▶ toFileUrl (work item 002)
+  ✔ maps "idea.md#triage" to "/files/002/idea.md" (0.1914ms)
+  ✔ maps "feedback/x.md" to "/files/002/feedback/x.md" (0.0739ms)
+  ✔ maps "../001/status.md" to "/files/001/status.md" (0.0587ms)
+  ✔ maps "../../CLAUDE.md" to null (0.0496ms)
+  ✔ maps "verification/run-A/" to null (0.042ms)
+  ✔ maps "/abs" to null (0.0397ms)
+  ✔ maps "#x" to null (0.038ms)
+  ✔ maps "https://e.x/y" to "https://e.x/y" (0.0411ms)
+✔ toFileUrl (work item 002) (0.7732ms)
+▶ splitTableRow
+  ✔ keeps pipes inside code spans and unescapes \| (0.1496ms)
+✔ splitTableRow (0.223ms)
+▶ formatReadAt
+  ✔ formats local date and time as YYYY-MM-DD HH:MM (0.1057ms)
+✔ formatReadAt (0.1726ms)
+▶ parseInline
+  ✔ returns code, link and text segments with stripped anchors (0.1375ms)
+✔ parseInline (0.2231ms)
+▶ real repository work items
+  ✔ lists 001, 002 and 003 in ascending order (24.9184ms)
+✔ real repository work items (25.1847ms)
+ℹ tests 85
+ℹ suites 15
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2615.3301
+exit code: 0
