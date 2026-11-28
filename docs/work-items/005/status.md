@@ -1,10 +1,12 @@
 # 005 — Status
 
 - **Title:** /gate replies with the approve command for approval-only feedback
-- **Current stage:** 5. Implementation
-- **Next actor:** requester: say when to commit the records and the change on the branch; code review of that commit follows
+- **Current stage:** 9. Ship
+- **Next actor:** requester: approve the release of commit ed81745
+- **Product review setup:** `H:\dev\gate-product-review-005\`. Skill extracted with `git archive ed81745` into `project-st7/` (smoke test 7; C1 `362271f`, C2 `9a09090`), `project-git/` (smoke tests 1 to 5; C1 `d6ceefe`, C2 `750675e`) and `project-nogit/` (smoke test 6, not a Git repository). Blob IDs match `ed81745` (SKILL.md `9f5c6388`, template `3a3000af`, fixture `718f88b7`). `CHECKLIST.md` is `tests/smoke/gate/README.md` at `ed81745` (`6414774b`). `README.md` lists the known issues from verification, including the smoke test 4 risk.
+- **Candidate for code review:** `ed81745` on `feature/005-gate-approval-only-feedback`, subject "Work item 005: /gate replies with the approve command for approval-only feedback" (`.claude/skills/gate/SKILL.md`, `tests/smoke/gate/README.md`). Its parent `30f7041` holds this work item's records up to the developer smoke run.
 - **Branch:** `feature/005-gate-approval-only-feedback` (from `main` at `3706955`)
-- **Implementation state:** uncommitted on the branch. `.claude/skills/gate/SKILL.md`: approval-only check added at the start of section 4 (after the checks in sections 1 to 3), with its reply and the remark line; *Outcome* rule, usage text, intro and section 6 adjusted to match. `tests/smoke/gate/README.md`: smoke test 7 added for 005's criteria.
+- **Implementation state:** committed on the branch as `ed81745`. `.claude/skills/gate/SKILL.md`: approval-only check added at the start of section 4 (after the checks in sections 1 to 3), with its reply and the remark line; *Outcome* rule, usage text, intro and section 6 adjusted to match. `tests/smoke/gate/README.md`: smoke test 7 added for 005's criteria.
 - **Latest revision:** [spec-v1.md](spec-v1.md)
 - **Approved revision:** spec-v1, see Approval
 
@@ -30,6 +32,10 @@ This approval accepts the revision's proposed defaults, including the proposed a
 | 3. Specification | [spec-v1.md](spec-v1.md) | 2026-11-28 | claude-opus-5-5 | 08db389 |
 | 4. Spec review | Approval of spec-v1 (see Approval) | 2026-11-28 | n/a (requester) | n/a |
 | 5. Implementation | `.claude/skills/gate/SKILL.md` and `tests/smoke/gate/README.md` on `feature/005-gate-approval-only-feedback` (uncommitted). Developer smoke run of smoke test 7 (one fresh subagent following the edited SKILL.md in a scratch Git project, not told the expected results; outputs not kept): all 14 runs as expected. `looks good`, `lgtm`, `approved`, `good enough for now`, `ok`, `Approved` and the remark case recorded nothing and replied with the exact command; the remark case added the remark line; running the suggested verification command recorded `approved` and stage `8. Product review`; `approve, but rename the folder` and `approved, but fix the clipped station label first` recorded `changes requested`; `APPROVE` recorded `approved`; a nonexistent commit got the "doesn't exist" error with no command; the usage shows the new sentence; Git state unchanged throughout | 2026-11-28 | claude-opus-5-5 (author); smoke run: separate subagent | n/a (implements the workflow) |
+| 6. Code review | [feedback/code-review-ed81745.md](feedback/code-review-ed81745.md), round 1: commit `ed81745`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | ed81745 |
+| 7. Verification | [verification/report.md](verification/report.md): AC1–12 PASS (AC3 sampled, not the full gate × wording matrix), 0 FAIL; 6 observations, 1 medium (smoke tests 1–6 not re-run at `ed81745`; smoke test 4's feedback may now read as approval with a remark), 5 low; recommends approval, with the medium observation addressed before release. Run [A](verification/run-A/): 19 steps in a scratch project made from a fresh clone at the candidate, with per-step `docs/` copies and snapshots | 2026-11-28 | claude-opus-5-5 (executor and checker: separate fresh subagents) | n/a (candidate `ed81745`) |
+| 7. Verification | [feedback/verification-ed81745.md](feedback/verification-ed81745.md), round 1: commit `ed81745`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | ed81745 |
+| 8. Product review | [feedback/product-review-ed81745.md](feedback/product-review-ed81745.md), round 1: commit `ed81745`, approved | 2026-11-28 | n/a (requester); recorded by /gate, claude-opus-5-5 | ed81745 |
 
 ## History
 
@@ -37,3 +43,9 @@ This approval accepts the revision's proposed defaults, including the proposed a
 - 2026-11-28: spec-v1 approved (`c6d68dfd`); spec review gate passed; implementation is next, on branch `feature/005-gate-approval-only-feedback`.
 - 2026-11-28: implementation started at the requester's request; branch `feature/005-gate-approval-only-feedback` created from `main` (`3706955`); `/gate` skill and smoke tests changed (uncommitted).
 - 2026-11-28: developer smoke run of smoke test 7: all 14 runs as expected; waiting for the requester to commit, then code review.
+- 2026-11-28: records and implementation committed at the requester's request (`30f7041`, `ed81745`); committed spec-v1 matches the approved hash `c6d68dfd`; waiting for code review.
+- 2026-11-28: code review of `ed81745`, round 1: approved (recorded with /gate in [feedback/code-review-ed81745.md](feedback/code-review-ed81745.md)); stage 7. Verification.
+- 2026-11-28: verification of `ed81745`: 12 PASS, 0 FAIL; checker recommends approval, and suggests re-running smoke tests 1 to 6 and rewording smoke test 4's feedback before release; waiting for the requester's decision.
+- 2026-11-28: verification of `ed81745`, round 1: approved (recorded with /gate in [feedback/verification-ed81745.md](feedback/verification-ed81745.md)); stage 8. Product review.
+- 2026-11-28: product review prepared at `H:\dev\gate-product-review-005\` for `ed81745`; waiting for the requester.
+- 2026-11-28: product review of `ed81745`, round 1: approved (recorded with /gate in [feedback/product-review-ed81745.md](feedback/product-review-ed81745.md)); stage 9. Ship.
