@@ -29,8 +29,23 @@ export interface Gate {
   statusText: string;          // '<Gate>: <Label>' plus a decision suffix; no backticks
 }
 export interface EvidenceRow { stage: string; evidence: Segment[]; date: string; model: string; workflowRevision: string; }
+/** One row of the status.md `## Projects` table (multi-project and Jira work items). */
+export interface WorkItemProject {
+  project: string;             // registry project ID
+  branch: string;              // '' when not set
+  worktree: string;            // '' when not created yet
+  commit: string;              // short hash or ''
+  pr: string;                  // PR URL or ''
+  state: string;               // free text, e.g. 'PR open'
+}
+/** Jira link of a work item whose ID is a Jira key. */
+export interface WorkItemJira {
+  key: string;                 // 'BVS-123'
+  url: string | null;          // ticket URL from status.md or jira.json
+  flags: string[];             // poller notices for the requester, e.g. 'Ticket changed in Jira on 2026-11-30'
+}
 export interface WorkItem {
-  id: string;                  // '002'
+  id: string;                  // '002' or a Jira key 'BVS-123'
   title: string;               // or 'unknown'
   stage: string;               // or 'unknown'
   nextActor: string;           // full text or 'unknown'
@@ -46,5 +61,8 @@ export interface WorkItem {
   wait: Wait | null;           // null when shipped or no dated History line
   shipped: { date: string | null; label: string } | null; // non-null iff station === 'shipped'; label 'Shipped 27 Nov' or 'Shipped'
   history: HistoryLine[];      // file order
+  jira: WorkItemJira | null;   // non-null iff id is a Jira key
+  projects: WorkItemProject[]; // empty when status.md has no Projects table
 }
 export interface WorkItemsResponse { readAt: string /* server local 'YYYY-MM-DD HH:MM' */; workItems: WorkItem[]; }
+

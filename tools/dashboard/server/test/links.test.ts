@@ -28,6 +28,8 @@ describe('isSpaHref', () => {
     assert.equal(isSpaHref('/'), true);
     assert.equal(isSpaHref('/work-items/001#evidence'), true);
     assert.equal(isSpaHref('/view/002/a.md'), true);
+    assert.equal(isSpaHref('/settings'), true);
+    assert.equal(isSpaHref('/settings/x'), false);
   });
 
   it('rejects other hrefs', () => {
@@ -60,6 +62,8 @@ describe('isMarkdownPath', () => {
 describe('workItemIdOf', () => {
   it('returns the first segment when it is a three-digit id', () => {
     assert.equal(workItemIdOf(['002', 'x']), '002');
+    assert.equal(workItemIdOf(['BVS-123', 'status.md']), 'BVS-123');
+    assert.equal(workItemIdOf(['bvs-123', 'x']), null);
   });
 
   it('returns null for other first segments and empty input', () => {

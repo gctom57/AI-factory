@@ -1,10 +1,19 @@
 # NNN — Status
 
 - **Title:** <short title>
+<Jira work items only:>
+- **Jira:** [<KEY>](<ticket url>)
 - **Current stage:** <4. Spec review | 5. Implementation (not started)>
 - **Next actor:** <requester: review spec-vK, then `/spec NNN approve vK` or `/spec NNN <feedback>` | Claude, when the requester starts implementation, on branch feature/NNN-slug>
 - **Latest revision:** [spec-vK.md](spec-vK.md)
 - **Approved revision:** <none | spec-vK, see Approval>
+
+<Jira and multi-project work items only. One row per project affected; the Jira poller fills worktree, commit and PR:>
+## Projects
+
+| Project | Branch | Worktree | Commit | PR | State |
+|---|---|---|---|---|---|
+| <registry project ID> | <— until approval, then `feature/NNN-slug`> | — | — | — | <spec | ready> |
 
 ## Approval
 

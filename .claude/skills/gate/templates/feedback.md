@@ -10,6 +10,8 @@ Placeholders are in `<angle brackets>`. Gate names: `code-review` is written *co
 - **Work item:** NNN ([status](../status.md))
 - **Gate:** <gate in text>
 - **Commit:** `<full 40-character hash>`
+<Only for a work item with a Projects table:>
+- **Project:** <project ID> (`<repository path searched>`)
 
 Every round of feedback on this commit at this gate is appended below. Earlier rounds are never edited. Don't amend, rebase or squash this commit away: this file links to it.
 ```

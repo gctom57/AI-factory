@@ -1,0 +1,11 @@
+{
+  "name": "factory-poller",
+  "private": true,
+  "type": "module",
+  "description": "Polls a Jira board and drives tickets through the factory: /spec intake, implementation in worktrees, PRs, Jira comment and transition.",
+  "scripts": {
+    "poll": "node --disable-warning=ExperimentalWarning main.ts",
+    "dry-run": "node --disable-warning=ExperimentalWarning main.ts --dry-run",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.ts\""
+  }
+}

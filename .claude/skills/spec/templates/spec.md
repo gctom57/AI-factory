@@ -16,6 +16,14 @@ Labels used in this document:
 
 1. <change>. Reason: <reason, citing review-v(K-1)>
 
+<Jira and multi-project work items only. List the projects in the order their changes must land (first = implemented and opened as a PR first):>
+## Projects affected
+
+1. **[Proposed]** `<project ID>`: <evidence from the code or description, and what changes there>
+2. **[Decided]** `<project ID>`: <evidence, e.g. "the ticket's Jira project key BVS maps to it in the registry"> *(source: request)*
+
+**[Proposed]** Order: <why this order, e.g. "the shared library change must be released before the app uses it" | "only one project" | "independent changes; any order">.
+
 ## Intended user
 
 <who, and what they are trying to do>

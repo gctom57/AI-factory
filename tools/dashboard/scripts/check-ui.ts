@@ -2,7 +2,7 @@
 // Run through `npm run check:ui` (which builds first). Writes only to a temp folder; never inside the repo.
 import { spawn, spawnSync } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -298,11 +298,51 @@ async function waitForDevToolsPort(profileDir: string): Promise<{ port: number; 
   throw new Error('Chrome did not publish DevToolsActivePort within 15 s');
 }
 
-function listen(options: { workItemsDir: string; now?: () => Date }): Promise<http.Server> {
+function listen(options: { workItemsDir: string; now?: () => Date; repoRoot?: string }): Promise<http.Server> {
   return startServer(
-    createApp({ workItemsDir: options.workItemsDir, appDir, ...(options.now ? { now: options.now } : {}) }),
+    createApp({
+      workItemsDir: options.workItemsDir, appDir,
+      ...(options.now ? { now: options.now } : {}),
+      ...(options.repoRoot ? { repoRoot: options.repoRoot } : {}),
+    }),
     0,
   );
+}
+
+/** A temporary factory repository: a registry with a project that isn't cloned, and one Jira work item. */
+function writeSettingsFixture(root: string): void {
+  const item = path.join(root, 'docs', 'work-items', 'BVS-12');
+  mkdirSync(item, { recursive: true });
+  writeFileSync(path.join(root, 'factory.config.json'), JSON.stringify({
+    version: 1,
+    jira: { baseUrl: 'https://example.atlassian.net', boardId: 7, assignee: 'currentUser()', triggerStatus: 'Ready for Claude', reviewTransition: 'Review', pollMinutes: 10 },
+    automation: { intake: true, implement: true, worktreesDir: '', claudeCommand: 'claude' },
+    projects: [{
+      id: 'blackvue-sync', jiraKeys: ['BVS'], path: path.join(root, 'not-cloned', 'blackvue-sync'), remote: 'https://github.com/example/blackvue-sync',
+      defaultBranch: 'main', description: 'Syncs dashcam footage',
+    }],
+  }, null, 2));
+  writeFileSync(path.join(item, 'status.md'), [
+    '# BVS-12 — Status', '',
+    '- **Title:** Sync over Wi-Fi only',
+    '- **Jira:** [BVS-12](https://example.atlassian.net/browse/BVS-12)',
+    '- **Current stage:** 6. Code review',
+    '- **Next actor:** requester: review the PRs.', '',
+    '## Projects', '',
+    '| Project | Branch | Worktree | Commit | PR | State |',
+    '|---|---|---|---|---|---|',
+    '| blackvue-sync | `feature/BVS-12-wifi-only` | — | `abc1234` | [#7](https://github.com/example/blackvue-sync/pull/7) | PR open |', '',
+    '## Evidence', '',
+    '| Stage | Evidence | Date | Model | Workflow revision |',
+    '|---|---|---|---|---|', '',
+    '## History', '',
+    '- 2026-11-29: taken in from Jira.', '',
+  ].join('\n'));
+  writeFileSync(path.join(item, 'jira.json'), JSON.stringify({
+    key: 'BVS-12', url: 'https://example.atlassian.net/browse/BVS-12', summary: 's', snapshotUpdated: 'x', projects: ['blackvue-sync'],
+    intake: { state: 'done', at: '2026-11-29T10:00:00Z', detail: '' },
+    flags: { changedInJiraAt: '2026-11-30T09:00:00Z' },
+  }));
 }
 
 function closeServer(server: http.Server): Promise<void> {
@@ -394,6 +434,7 @@ async function main(): Promise<void> {
   let realServer: http.Server | undefined;
   let fixtureServer: http.Server | undefined;
   let orderServer: http.Server | undefined;
+  let settingsServer: http.Server | undefined;
   let chrome: ChildProcess | undefined;
   let cdp: Cdp | undefined;
   const chromeExited = { done: false };
@@ -419,6 +460,10 @@ async function main(): Promise<void> {
     const real = `http://127.0.0.1:${(realServer.address() as AddressInfo).port}`;
     const fixture = `http://127.0.0.1:${(fixtureServer.address() as AddressInfo).port}`;
     const order = `http://127.0.0.1:${(orderServer.address() as AddressInfo).port}`;
+    const settingsRoot = path.join(tmp, 'settings-root');
+    writeSettingsFixture(settingsRoot);
+    settingsServer = await listen({ workItemsDir: path.join(settingsRoot, 'docs', 'work-items'), repoRoot: settingsRoot });
+    const settings = `http://127.0.0.1:${(settingsServer.address() as AddressInfo).port}`;
 
     const profile = path.join(tmp, 'profile');
     chrome = spawn(
@@ -1234,6 +1279,83 @@ async function main(): Promise<void> {
       }),
     );
 
+    // ---- Settings page and Jira work items (temporary factory repository)
+    for (const scheme of ['light', 'dark'] as const) {
+      for (const route of ['/settings', '/work-items/BVS-12']) {
+        await check(`SET axe WCAG 2.2 AA ${route} (${scheme})`, () =>
+          withPage(settings, route, { scheme }, async (p) => {
+            await p.eval(axeSource);
+            const violations = await p.eval<Array<{ id: string; impact: string; nodes: string[] }>>(
+              `axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'] } })
+                 .then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ')) })))`,
+            );
+            return violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.join('; ')}`);
+          }),
+        );
+      }
+    }
+
+    await check('SET settings show the registry, the missing clone and its Clone button', () =>
+      withPage(settings, '/settings', {}, async (p) => {
+        const r = await p.eval<{ board: string; id: string; check: string; clone: string }>(`(() => { ${PRE} return {
+          board: document.getElementById('jira-boardId')?.value ?? '',
+          id: document.querySelector('[data-project="blackvue-sync"] input')?.value ?? '',
+          check: norm(document.querySelector('[data-project="blackvue-sync"] .sf-cfg-check')?.textContent),
+          clone: norm([...document.querySelectorAll('[data-project="blackvue-sync"] button')].map(b => b.textContent).join('|')),
+        }; })()`);
+        const problems: string[] = [];
+        if (r.board !== '7') problems.push(`board ID field is ${JSON.stringify(r.board)}`);
+        if (r.id !== 'blackvue-sync') problems.push(`project ID field is ${JSON.stringify(r.id)}`);
+        if (!r.check.includes('not on this computer: clone it')) problems.push(`check text is ${JSON.stringify(r.check)}`);
+        if (!r.clone.includes('Clone into')) problems.push(`buttons: ${JSON.stringify(r.clone)}`);
+        return problems;
+      }),
+    );
+
+    await check('SET saving shows field errors, then saves a corrected value to factory.config.json', () =>
+      withPage(settings, '/settings', {}, async (p) => {
+        const setBoard = (v: string): Promise<unknown> => p.eval(`(() => {
+          const i = document.getElementById('jira-boardId');
+          i.value = ${JSON.stringify(v)};
+          i.dispatchEvent(new Event('input', { bubbles: true }));
+          document.querySelector('button[type="submit"]').click();
+          return true; })()`);
+        const problems: string[] = [];
+        await setBoard('abc');
+        await p.waitFor(`document.getElementById('jira-boardId').getAttribute('aria-invalid') === 'true'`, 'board ID marked invalid');
+        const err = await textOf(p, '#jira-boardId-err');
+        if (err !== 'must be a positive whole number') problems.push(`field error is ${JSON.stringify(err)}`);
+        const onDisk1 = JSON.parse(readFileSync(path.join(settingsRoot, 'factory.config.json'), 'utf8')) as { jira: { boardId: unknown } };
+        if (onDisk1.jira.boardId !== 7) problems.push('the invalid value reached the file');
+        await setBoard('42');
+        await p.waitFor(`(document.querySelector('.sf-cfg-msg')?.textContent || '').includes('Saved')`, 'saved message');
+        const onDisk2 = JSON.parse(readFileSync(path.join(settingsRoot, 'factory.config.json'), 'utf8')) as { jira: { boardId: unknown } };
+        if (onDisk2.jira.boardId !== 42) problems.push(`boardId on disk is ${JSON.stringify(onDisk2.jira.boardId)}`);
+        return problems;
+      }),
+    );
+
+    await check('SET Jira work item: listed with its project and notice; details show the Jira link and Projects table', async () => {
+      const problems: string[] = [];
+      await withPage(settings, '/', {}, async (p) => {
+        const t = await textOf(p, 'tr[data-id="BVS-12"] .sf-c-title');
+        if (!t || !t.includes('blackvue-sync') || !t.includes('Ticket changed in Jira')) problems.push(`overview title cell: ${JSON.stringify(t)}`);
+        const link = await p.eval<string | null>(`document.querySelector('.sf-settings-link')?.getAttribute('href') ?? null`);
+        if (link !== '/settings') problems.push(`settings link is ${JSON.stringify(link)}`);
+      });
+      await withPage(settings, '/work-items/BVS-12', {}, async (p) => {
+        const r = await p.eval<{ jira: string | null; rows: string[] }>(`(() => { ${PRE} return {
+          jira: [...document.querySelectorAll('.sf-item-links a')].find(a => a.textContent.includes('Jira'))?.getAttribute('href') ?? null,
+          rows: [...document.querySelectorAll('.sf-projects tbody tr')].map(r => norm(r.textContent)),
+        }; })()`);
+        if (r.jira !== 'https://example.atlassian.net/browse/BVS-12') problems.push(`Jira link is ${JSON.stringify(r.jira)}`);
+        if (r.rows.length !== 1 || !r.rows[0]?.includes('PR #7') || !r.rows[0]?.includes('feature/BVS-12-wifi-only')) {
+          problems.push(`project rows: ${JSON.stringify(r.rows)}`);
+        }
+      });
+      return problems;
+    });
+
     // ---- AC13 (needs all page loads above)
     await check('AC13 requests go only to 127.0.0.1 and no font files are fetched', async () => {
       const ignored = new Set(['data:', 'blob:', 'about:', 'chrome:', 'devtools:']);
@@ -1281,6 +1403,7 @@ async function main(): Promise<void> {
     if (realServer) await closeServer(realServer);
     if (fixtureServer) await closeServer(fixtureServer);
     if (orderServer) await closeServer(orderServer);
+    if (settingsServer) await closeServer(settingsServer);
     await rm(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => undefined);
   }
 }

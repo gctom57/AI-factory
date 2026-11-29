@@ -1,0 +1,164 @@
+@let s = state();
+<div class="page sf-view" [attr.data-ready]="s.kind === 'loading' ? null : ''">
+  <p class="sf-back"><a routerLink="/"><span aria-hidden="true">←</span> All items</a></p>
+  <h1 class="sf-title">Settings</h1>
+  @if (s.kind === 'loading') {<p>Loading…</p>}
+  @else if (s.kind === 'error') {<p role="alert">Could not read the settings: {{ s.message }}</p>}
+  @else if (s.kind === 'loaded') {
+    @let data = s.data;
+    <p class="sf-lede">Saved in <code>{{ data.file }}</code> at the repository root.@if (!data.exists) { The file doesn't exist yet; saving creates it.} The Jira token never goes in this file: set <code>JIRA_API_TOKEN</code> (and <code>JIRA_EMAIL</code> for Jira Cloud) in your environment.</p>
+    @if (data.errors.length > 0) {
+      <div class="sf-cfg-alert" role="alert">
+        <p>The file on disk has problems, so the defaults are shown. Saving replaces it.</p>
+        <ul>@for (e of data.errors; track $index) {<li>@if (e.path) {<code>{{ e.path }}</code>: }{{ e.message }}</li>}</ul>
+      </div>
+    }
+
+    <section class="sf-gate" aria-labelledby="poller-name">
+      <h2 class="sf-gate-name" id="poller-name">Jira poller</h2>
+      <ul class="sf-cfg-facts">
+        <li>API token: <b>{{ data.credentials.token ? 'set' : 'not set' }}</b></li>
+        <li>E-mail (Jira Cloud): <b>{{ data.credentials.email ? 'set' : 'not set' }}</b></li>
+        <li>Worktrees: <code>{{ data.worktreesDir }}</code></li>
+      </ul>
+      @if (data.lastRun; as run) {
+        <p>Last run <span class="nowrap">{{ formatTime(run.startedAt) }}</span>: <b>{{ run.ok ? 'OK' : 'with errors' }}</b>@if (run.actions.length === 0 && run.errors.length === 0) {, nothing to do}.</p>
+        @if (run.actions.length > 0) {<ul class="sf-cfg-list">@for (a of run.actions; track $index) {<li>{{ a }}</li>}</ul>}
+        @if (run.errors.length > 0) {<ul class="sf-cfg-list sf-cfg-bad">@for (e of run.errors; track $index) {<li>{{ e }}</li>}</ul>}
+      } @else {
+        <p class="sf-note">The poller hasn't run yet. See <code>tools/poller/README.md</code>.</p>
+      }
+    </section>
+
+    @if (draft(); as d) {
+      <form class="sf-cfg" (ngSubmit)="save()" novalidate>
+        <fieldset class="sf-gate sf-cfg-set">
+          <legend class="sf-gate-name">Jira</legend>
+          <p class="sf-note">The poller picks up tickets on this board that are assigned as below and in the trigger status. Once every PR of a ticket is open, it comments the PR links and runs the review transition.</p>
+          <div class="sf-cfg-grid">
+            <div class="sf-field">
+              <label for="jira-baseUrl">Site address</label>
+              <input id="jira-baseUrl" name="jira-baseUrl" type="url" placeholder="https://yourco.atlassian.net" [(ngModel)]="d.jira.baseUrl" [attr.aria-invalid]="errorsFor('jira.baseUrl') ? 'true' : null" aria-describedby="jira-baseUrl-err" />
+              <span class="sf-field-err" id="jira-baseUrl-err">{{ errorsFor('jira.baseUrl') }}</span>
+            </div>
+            <div class="sf-field">
+              <label for="jira-boardId">Board ID</label>
+              <input id="jira-boardId" name="jira-boardId" inputmode="numeric" placeholder="42" [(ngModel)]="d.jira.boardId" [attr.aria-invalid]="errorsFor('jira.boardId') ? 'true' : null" aria-describedby="jira-boardId-help jira-boardId-err" />
+              <span class="sf-field-help" id="jira-boardId-help">The number after <code>/boards/</code> in the board's address.</span>
+              <span class="sf-field-err" id="jira-boardId-err">{{ errorsFor('jira.boardId') }}</span>
+            </div>
+            <div class="sf-field">
+              <label for="jira-assignee">Assignee</label>
+              <input id="jira-assignee" name="jira-assignee" [(ngModel)]="d.jira.assignee" [attr.aria-invalid]="errorsFor('jira.assignee') ? 'true' : null" aria-describedby="jira-assignee-help jira-assignee-err" />
+              <span class="sf-field-help" id="jira-assignee-help"><code>currentUser()</code> is the token's owner.</span>
+              <span class="sf-field-err" id="jira-assignee-err">{{ errorsFor('jira.assignee') }}</span>
+            </div>
+            <div class="sf-field">
+              <label for="jira-triggerStatus">Trigger status</label>
+              <input id="jira-triggerStatus" name="jira-triggerStatus" placeholder="Ready for Claude" [(ngModel)]="d.jira.triggerStatus" [attr.aria-invalid]="errorsFor('jira.triggerStatus') ? 'true' : null" aria-describedby="jira-triggerStatus-err" />
+              <span class="sf-field-err" id="jira-triggerStatus-err">{{ errorsFor('jira.triggerStatus') }}</span>
+            </div>
+            <div class="sf-field">
+              <label for="jira-reviewTransition">Review transition</label>
+              <input id="jira-reviewTransition" name="jira-reviewTransition" placeholder="Review" [(ngModel)]="d.jira.reviewTransition" [attr.aria-invalid]="errorsFor('jira.reviewTransition') ? 'true' : null" aria-describedby="jira-reviewTransition-help jira-reviewTransition-err" />
+              <span class="sf-field-help" id="jira-reviewTransition-help">Name of the transition (or of its target status) run once all PRs are open. Empty: comment only.</span>
+              <span class="sf-field-err" id="jira-reviewTransition-err">{{ errorsFor('jira.reviewTransition') }}</span>
+            </div>
+            <div class="sf-field">
+              <label for="jira-pollMinutes">Poll every (minutes)</label>
+              <input id="jira-pollMinutes" name="jira-pollMinutes" inputmode="numeric" [(ngModel)]="d.jira.pollMinutes" [attr.aria-invalid]="errorsFor('jira.pollMinutes') ? 'true' : null" aria-describedby="jira-pollMinutes-help jira-pollMinutes-err" />
+              <span class="sf-field-help" id="jira-pollMinutes-help">Used when registering the scheduled task.</span>
+              <span class="sf-field-err" id="jira-pollMinutes-err">{{ errorsFor('jira.pollMinutes') }}</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sf-gate sf-cfg-set">
+          <legend class="sf-gate-name">Automation</legend>
+          <div class="sf-cfg-checks">
+            <label class="sf-check"><input type="checkbox" name="auto-intake" [(ngModel)]="d.automation.intake" /> Run /spec on new tickets</label>
+            <label class="sf-check"><input type="checkbox" name="auto-implement" [(ngModel)]="d.automation.implement" /> Implement approved specs in worktrees and open PRs</label>
+          </div>
+          <div class="sf-cfg-grid">
+            <div class="sf-field">
+              <label for="auto-worktreesDir">Worktrees folder</label>
+              <input id="auto-worktreesDir" name="auto-worktreesDir" [placeholder]="data.worktreesDir" [(ngModel)]="d.automation.worktreesDir" [attr.aria-invalid]="errorsFor('automation.worktreesDir') ? 'true' : null" aria-describedby="auto-worktreesDir-help auto-worktreesDir-err" />
+              <span class="sf-field-help" id="auto-worktreesDir-help">Empty: next to the factory repository, in <code>.factory-worktrees</code>.</span>
+              <span class="sf-field-err" id="auto-worktreesDir-err">{{ errorsFor('automation.worktreesDir') }}</span>
+            </div>
+            <div class="sf-field">
+              <label for="auto-claudeCommand">Claude Code command</label>
+              <input id="auto-claudeCommand" name="auto-claudeCommand" [(ngModel)]="d.automation.claudeCommand" [attr.aria-invalid]="errorsFor('automation.claudeCommand') ? 'true' : null" aria-describedby="auto-claudeCommand-err" />
+              <span class="sf-field-err" id="auto-claudeCommand-err">{{ errorsFor('automation.claudeCommand') }}</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <section class="sf-cfg-projects" aria-labelledby="projects-name">
+          <div class="sf-cfg-head">
+            <h2 class="sf-gate-name" id="projects-name">Projects</h2>
+            <button type="button" class="sf-btn" (click)="addProject()">Add project</button>
+          </div>
+          @if (errorsFor('projects'); as pe) {<p class="sf-field-err">{{ pe }}</p>}
+          @for (p of d.projects; track p.key; let i = $index) {
+            @let check = checkOf(p);
+            <fieldset class="sf-gate sf-cfg-set" [attr.data-project]="p.savedId">
+              <legend class="sf-gate-name">{{ p.id || 'New project' }}</legend>
+              <p class="sf-cfg-check">
+                @if (p.savedId === null) {<span class="sf-note">Not saved yet; checked after saving.</span>}
+                @else if (check && check.problems.length === 0) {<span class="sf-cfg-ok"><i class="sf-dot sf-dot-passed" aria-hidden="true"></i> Clone found, remote and branch check out</span>}
+                @else if (check) {
+                  <span class="sf-cfg-bad"><i class="sf-dot sf-dot-failed" aria-hidden="true"></i> {{ check.problems.join('; ') }}</span>
+                  @if (!check.pathExists && savedRemote(p) !== '') {
+                    <button type="button" class="sf-btn" [disabled]="busy() !== null" (click)="clone(p)">{{ busy() === 'clone:' + p.savedId ? 'Cloning…' : 'Clone into ' + p.path }}</button>
+                  }
+                }
+              </p>
+              <div class="sf-cfg-grid">
+                <div class="sf-field">
+                  <label [for]="'p' + p.key + '-id'">ID</label>
+                  <input [id]="'p' + p.key + '-id'" [name]="'p' + p.key + '-id'" placeholder="blackvue-sync" [(ngModel)]="p.id" [attr.aria-invalid]="errorsFor(projectPath(i, 'id')) ? 'true' : null" [attr.aria-describedby]="'p' + p.key + '-id-err'" />
+                  <span class="sf-field-err" [id]="'p' + p.key + '-id-err'">{{ errorsFor(projectPath(i, 'id')) }}</span>
+                </div>
+                <div class="sf-field">
+                  <label [for]="'p' + p.key + '-jiraKeys'">Jira project keys</label>
+                  <input [id]="'p' + p.key + '-jiraKeys'" [name]="'p' + p.key + '-jiraKeys'" placeholder="BVS" [(ngModel)]="p.jiraKeys" [attr.aria-invalid]="errorsFor(projectPath(i, 'jiraKeys')) ? 'true' : null" [attr.aria-describedby]="'p' + p.key + '-jiraKeys-help ' + 'p' + p.key + '-jiraKeys-err'" />
+                  <span class="sf-field-help" [id]="'p' + p.key + '-jiraKeys-help'">Comma-separated. BVS-123 then concerns this project.</span>
+                  <span class="sf-field-err" [id]="'p' + p.key + '-jiraKeys-err'">{{ errorsFor(projectPath(i, 'jiraKeys')) }}</span>
+                </div>
+                <div class="sf-field sf-field-wide">
+                  <label [for]="'p' + p.key + '-path'">Local path</label>
+                  <input [id]="'p' + p.key + '-path'" [name]="'p' + p.key + '-path'" placeholder="H:/dev/blackvue-sync" [(ngModel)]="p.path" [attr.aria-invalid]="errorsFor(projectPath(i, 'path')) ? 'true' : null" [attr.aria-describedby]="'p' + p.key + '-path-err'" />
+                  <span class="sf-field-err" [id]="'p' + p.key + '-path-err'">{{ errorsFor(projectPath(i, 'path')) }}</span>
+                </div>
+                <div class="sf-field sf-field-wide">
+                  <label [for]="'p' + p.key + '-remote'">Git remote</label>
+                  <input [id]="'p' + p.key + '-remote'" [name]="'p' + p.key + '-remote'" placeholder="https://github.com/you/blackvue-sync" [(ngModel)]="p.remote" [attr.aria-invalid]="errorsFor(projectPath(i, 'remote')) ? 'true' : null" [attr.aria-describedby]="'p' + p.key + '-remote-err'" />
+                  <span class="sf-field-err" [id]="'p' + p.key + '-remote-err'">{{ errorsFor(projectPath(i, 'remote')) }}</span>
+                </div>
+                <div class="sf-field">
+                  <label [for]="'p' + p.key + '-defaultBranch'">Default branch</label>
+                  <input [id]="'p' + p.key + '-defaultBranch'" [name]="'p' + p.key + '-defaultBranch'" [(ngModel)]="p.defaultBranch" [attr.aria-invalid]="errorsFor(projectPath(i, 'defaultBranch')) ? 'true' : null" [attr.aria-describedby]="'p' + p.key + '-defaultBranch-err'" />
+                  <span class="sf-field-err" [id]="'p' + p.key + '-defaultBranch-err'">{{ errorsFor(projectPath(i, 'defaultBranch')) }}</span>
+                </div>
+                <div class="sf-field sf-field-wide">
+                  <label [for]="'p' + p.key + '-description'">Description</label>
+                  <input [id]="'p' + p.key + '-description'" [name]="'p' + p.key + '-description'" placeholder="What the project does; helps match tickets that don't name it" [(ngModel)]="p.description" [attr.aria-invalid]="errorsFor(projectPath(i, 'description')) ? 'true' : null" [attr.aria-describedby]="'p' + p.key + '-description-err'" />
+                  <span class="sf-field-err" [id]="'p' + p.key + '-description-err'">{{ errorsFor(projectPath(i, 'description')) }}</span>
+                </div>
+              </div>
+              <p><button type="button" class="sf-clear" (click)="removeProject(p.key)">Remove {{ p.id || 'this project' }} from the registry</button> <span class="sf-note">(the clone on disk is kept)</span></p>
+            </fieldset>
+          } @empty {
+            <p class="sf-note">No projects registered yet.</p>
+          }
+        </section>
+
+        <div class="sf-cfg-save">
+          <button type="submit" class="sf-btn sf-btn-primary" [disabled]="busy() !== null">{{ busy() === 'save' ? 'Saving…' : 'Save settings' }}</button>
+          <span class="sf-cfg-msg" role="status">@if (message(); as m) {<span [class.sf-cfg-bad]="m.kind === 'error'">{{ m.text }}</span>}</span>
+        </div>
+      </form>
+    }
+  }
+</div>

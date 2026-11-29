@@ -133,6 +133,10 @@ export class OverviewPage {
     });
   }
 
+  protected projectNames(item: WorkItem): string {
+    return item.projects.map((p) => p.project).join(', ');
+  }
+
   protected clearFilters(): void {
     void this.router.navigate(['/']);
   }

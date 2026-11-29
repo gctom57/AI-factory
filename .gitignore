@@ -1,3 +1,6 @@
 tools/dashboard/node_modules/
 tools/dashboard/dist/
 tools/dashboard/.angular/
+
+# Jira poller state: lock, latest run summary, log
+.factory/

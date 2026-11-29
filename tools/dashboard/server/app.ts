@@ -1,14 +1,49 @@
-// Express 5 app: read-only JSON API, raw work-item files, and the built Angular SPA.
+// Express 5 app: JSON API, raw work-item files, and the built Angular SPA. Work items are
+// read-only; the only writes are factory.config.json (PUT /api/config) and cloning a
+// registered project (POST /api/projects/:id/clone), both guarded against cross-site requests.
 import express from 'express';
 import type { Request, Response, NextFunction, Express } from 'express';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
+import type { ConfigResponse, FactoryConfig } from '../shared/config.ts';
+import { CONFIG_FILE_NAME, validateConfig } from '../shared/config.ts';
+import {
+  checkProjects, cloneProject, CloneError, readConfigFile, readLastRun, resolveWorktreesDir, run, writeConfigFile,
+} from './factory-config.ts';
+import type { Runner } from './factory-config.ts';
 import { readWorkItems } from './work-items.ts';
 
 export interface AppOptions {
   workItemsDir: string;
   appDir: string;
+  /** Repository root: holds factory.config.json and .factory/. Defaults to two levels above workItemsDir. */
+  repoRoot?: string;
   now?: () => Date;
+  /** Runs git; replaced in tests. */
+  runner?: Runner;
+  /** Environment used to report whether Jira credentials are set. */
+  env?: Record<string, string | undefined>;
+}
+
+/** The write routes. Everything else accepts GET only. */
+const WRITE_ROUTES: ReadonlyArray<{ method: string; re: RegExp }> = [
+  { method: 'PUT', re: /^\/api\/config$/ },
+  { method: 'POST', re: /^\/api\/projects\/[^/]+\/clone$/ },
+];
+
+/**
+ * A write must come from a page this server served: the Host is a loopback name (no DNS
+ * rebinding), the Origin matches it (no cross-site form or fetch), and the body is JSON
+ * (which a cross-site request can't send without a preflight, and preflights are refused).
+ */
+export function writeRefusal(req: Request): string | null {
+  const host = req.get('host') ?? '';
+  const hostname = host.replace(/:\d+$/, '');
+  if (!['127.0.0.1', 'localhost', '[::1]'].includes(hostname)) return 'the Host header must be a loopback address';
+  const origin = req.get('origin');
+  if (origin !== `http://${host}`) return 'the request must come from the dashboard page (Origin mismatch)';
+  if (!req.is('application/json')) return 'the body must be JSON';
+  return null;
 }
 
 function isInside(root: string, candidate: string): boolean {
@@ -68,17 +103,85 @@ function notFound(_req: Request, res: Response): void {
 
 export function createApp(options: AppOptions): Express {
   const { workItemsDir, appDir } = options;
+  const repoRoot = options.repoRoot ?? path.resolve(workItemsDir, '..', '..');
+  const configFile = path.join(repoRoot, CONFIG_FILE_NAME);
+  const lastRunFile = path.join(repoRoot, '.factory', 'poller-last-run.json');
+  const runner = options.runner ?? run;
+  const env = options.env ?? process.env;
   const app = express();
   app.disable('x-powered-by');
 
-  // Read-only: every method other than GET is refused, including HEAD and OPTIONS.
+  // GET everywhere; PUT/POST only on the write routes, and only from the dashboard page.
+  // Every other method is refused, including HEAD and OPTIONS (so cross-site preflights fail).
   app.use((req: Request, res: Response, next: NextFunction) => {
-    if (req.method !== 'GET') {
-      res.set('Allow', 'GET');
+    if (req.method === 'GET') {
+      next();
+      return;
+    }
+    const route = WRITE_ROUTES.find((r) => r.re.test(req.path));
+    if (!route || route.method !== req.method) {
+      res.set('Allow', route ? `GET, ${route.method}` : 'GET');
       res.status(405).type('text/plain').send('405 Method Not Allowed');
       return;
     }
+    const refusal = writeRefusal(req);
+    if (refusal !== null) {
+      res.status(403).json({ error: `Refused: ${refusal}.` });
+      return;
+    }
     next();
+  });
+
+  const configResponse = async (state?: { exists: boolean; config: FactoryConfig; errors: ConfigResponse['errors'] }): Promise<ConfigResponse> => {
+    const s = state ?? (await readConfigFile(configFile));
+    const [checks, lastRun] = await Promise.all([checkProjects(s.config, runner), readLastRun(lastRunFile)]);
+    return {
+      file: CONFIG_FILE_NAME,
+      exists: s.exists,
+      config: s.config,
+      errors: s.errors,
+      checks,
+      credentials: { token: Boolean(env['JIRA_API_TOKEN']), email: Boolean(env['JIRA_EMAIL']) },
+      worktreesDir: resolveWorktreesDir(s.config, repoRoot),
+      lastRun,
+    };
+  };
+
+  app.get('/api/config', async (_req: Request, res: Response) => {
+    res.set('Cache-Control', 'no-store');
+    res.json(await configResponse());
+  });
+
+  app.put('/api/config', express.json({ limit: '256kb' }), async (req: Request, res: Response) => {
+    const { config, errors } = validateConfig(req.body);
+    if (config === null) {
+      res.status(400).json({ error: 'The configuration has problems, so nothing was saved.', errors });
+      return;
+    }
+    await writeConfigFile(configFile, config);
+    res.set('Cache-Control', 'no-store');
+    res.json(await configResponse({ exists: true, config, errors: [] }));
+  });
+
+  app.post('/api/projects/:id/clone', express.json({ limit: '1kb' }), async (req: Request, res: Response) => {
+    const state = await readConfigFile(configFile);
+    if (state.errors.length > 0) {
+      res.status(409).json({ error: `${CONFIG_FILE_NAME} has problems; fix them first.` });
+      return;
+    }
+    const project = state.config.projects.find((p) => p.id === req.params['id']);
+    if (!project) {
+      res.status(404).json({ error: `Project ${String(req.params['id'])} isn't in the registry.` });
+      return;
+    }
+    try {
+      await cloneProject(project, runner);
+    } catch (e) {
+      const status = e instanceof CloneError ? e.status : 500;
+      res.status(status).json({ error: (e as Error).message });
+      return;
+    }
+    res.json(await configResponse(state));
   });
 
   app.get('/api/work-items', async (_req: Request, res: Response) => {
@@ -125,7 +228,7 @@ export function createApp(options: AppOptions): Express {
     res.type('html');
     res.send(bytes);
   };
-  app.get(['/', '/work-items/:id', '/view/*path'], sendIndex);
+  app.get(['/', '/settings', '/work-items/:id', '/view/*path'], sendIndex);
 
   // Build output assets (JS, CSS, ...). Anything else is a 404.
   app.use(async (req: Request, res: Response) => {

@@ -1,9 +1,12 @@
-// Reads docs/work-items/NNN/ and builds the GET /api/work-items payload. Read-only.
+// Reads docs/work-items/<id>/ (NNN or a Jira key) and builds the GET /api/work-items payload. Read-only.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type {
-  Cell, EvidenceRow, Gate, GateDecision, GateId, GateStatus, HistoryLine, Outcome, Segment, WorkItem, WorkItemsResponse,
+  Cell, EvidenceRow, Gate, GateDecision, GateId, GateStatus, HistoryLine, Outcome, Segment, WorkItem, WorkItemJira,
+  WorkItemProject, WorkItemsResponse,
 } from '../shared/api-types.ts';
+import type { JiraRecord } from '../shared/config.ts';
+import { compareWorkItemIds, JIRA_ISSUE_KEY_RE, jiraFlags, WORK_ITEM_ID_RE } from '../shared/config.ts';
 import {
   actorOf, daysBetween, gateStatus, gateStatusText, localDate, nextStepText, shortDate, stageNumber,
   stationLabelOf, stationOf, waitInfo,
@@ -197,12 +200,34 @@ function parseStatusLines(lines: string[], workItemId: string) {
   if (firstSection < 0) firstSection = lines.length;
   const found: Record<string, string> = {};
   for (const l of lines.slice(0, firstSection)) {
-    const m = /^\s*-\s+\*\*(Title|Current stage|Next actor):\*\*\s*(.*)$/.exec(l);
+    const m = /^\s*-\s+\*\*(Title|Current stage|Next actor|Jira):\*\*\s*(.*)$/.exec(l);
     if (m && found[m[1] as string] === undefined) found[m[1] as string] = (m[2] ?? '').trim();
   }
   const title = found['Title'] || UNKNOWN;
   const stage = found['Current stage'] || UNKNOWN;
   const nextActor = found['Next actor'] || UNKNOWN;
+  const jiraUrl = /\((https?:\/\/[^)\s]+)\)/.exec(found['Jira'] ?? '')?.[1] ?? /(https?:\/\/\S+)/.exec(found['Jira'] ?? '')?.[1] ?? null;
+
+  const projects: WorkItemProject[] = [];
+  const proj = sectionLines(lines, 'Projects');
+  if (proj) {
+    const h = proj.findIndex((l) => l.startsWith('|'));
+    if (h >= 0) {
+      let i = h + 1;
+      if (/^\|\s*:?-{3,}/.test(proj[i] ?? '')) i++;
+      for (; i < proj.length && (proj[i] ?? '').startsWith('|'); i++) {
+        const c = splitTableRow(proj[i] as string).map(plainCell);
+        while (c.length < 6) c.push('');
+        if (c[0] === '') continue;
+        const prCell = splitTableRow(proj[i] as string)[4] ?? '';
+        const prUrl = /\((https?:\/\/[^)\s]+)\)/.exec(prCell)?.[1] ?? /(https?:\/\/\S+)/.exec(prCell)?.[1] ?? '';
+        projects.push({
+          project: c[0] as string, branch: c[1] as string, worktree: c[2] as string,
+          commit: c[3] as string, pr: prUrl, state: c[5] as string,
+        });
+      }
+    }
+  }
 
   const approvals: Array<{ revision: number; date: string | null }> = [];
   const appr = sectionLines(lines, 'Approval');
@@ -251,11 +276,17 @@ function parseStatusLines(lines: string[], workItemId: string) {
     if (d) history.push({ date: d[1] ?? null, text: parseInline(d[2] ?? '', workItemId) });
     else history.push({ date: null, text: parseInline(inner, workItemId) });
   }
-  return { title, stage, nextActor, approvals, evidence, history };
+  return { title, stage, nextActor, approvals, evidence, history, jiraUrl, projects };
+}
+
+/** Table cell text without code backticks; '—', '-' and 'none' mean empty. */
+function plainCell(cell: string): string {
+  const t = cell.replaceAll('`', '').trim();
+  return t === '—' || t === '-' || t.toLowerCase() === 'none' ? '' : t;
 }
 
 export function parseStatus(text: string, workItemId: string): {
-  title: string; stage: string; nextActor: string;
+  title: string; stage: string; nextActor: string; jiraUrl: string | null; projects: WorkItemProject[];
   approvals: Array<{ revision: number; date: string | null }>;
   evidence: EvidenceRow[] | null;
   history: HistoryLine[];
@@ -274,7 +305,27 @@ function unknownItem(id: string, note: WorkItem['note']): WorkItem {
     evidence: { summary: { text: UNKNOWN, href: null }, rows: [] },
     station: null, stationLabel: UNKNOWN, actor: 'other', nextStep: UNKNOWN,
     wait: null, shipped: null, history: [],
+    jira: JIRA_ISSUE_KEY_RE.test(id) ? { key: id, url: null, flags: [] } : null,
+    projects: [],
   };
+}
+
+async function readJira(itemDir: string, id: string, statusUrl: string | null): Promise<WorkItemJira | null> {
+  if (!JIRA_ISSUE_KEY_RE.test(id)) return null;
+  let record: JiraRecord | null = null;
+  try {
+    record = JSON.parse(await readFile(path.join(itemDir, 'jira.json'), 'utf8')) as JiraRecord;
+  } catch {
+    record = null;
+  }
+  let flags: string[] = [];
+  try {
+    flags = record ? jiraFlags({ ...record, flags: record.flags ?? {} }) : [];
+  } catch {
+    flags = ['jira.json is unreadable'];
+  }
+  const url = statusUrl ?? (record && typeof record.url === 'string' && /^https?:\/\//.test(record.url) ? record.url : null);
+  return { key: id, url, flags };
 }
 
 /** Adds the gate status and its accessible text, from the latest decision and the current stage. */
@@ -484,6 +535,8 @@ async function buildItem(workItemsDir: string, id: string, today: string): Promi
     evidence: { summary: evSummary, rows },
     station, stationLabel: station ? stationLabelOf(station) : p.stage,
     actor, nextStep, wait, shipped, history: p.history,
+    jira: await readJira(itemDir, id, p.jiraUrl),
+    projects: p.projects,
   };
 }
 
@@ -509,7 +562,7 @@ export async function readWorkItems(workItemsDir: string, now?: Date): Promise<W
   } catch {
     return { readAt, workItems: [] };
   }
-  const ids = entries.filter((e) => e.isDirectory() && /^\d{3}$/.test(e.name)).map((e) => e.name).sort();
+  const ids = entries.filter((e) => e.isDirectory() && WORK_ITEM_ID_RE.test(e.name)).map((e) => e.name).sort(compareWorkItemIds);
   const workItems: WorkItem[] = [];
   for (const id of ids) workItems.push(await buildItemSafe(workItemsDir, id, today));
   return { readAt, workItems };

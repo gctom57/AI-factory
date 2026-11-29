@@ -31,6 +31,12 @@ export class DetailsPage {
   protected readonly toView = fileHrefToViewHref;
   protected readonly decisionTitle = decisionTitle;
 
+  /** '#7' for a GitHub-style PR URL, otherwise the URL. */
+  protected prLabel(url: string): string {
+    const m = /\/pull\/(\d+)/.exec(url);
+    return m ? `PR #${m[1]}` : url;
+  }
+
   protected readonly gateCards = computed(() => {
     const s = this.state();
     if (s.kind !== 'loaded' || !s.item) return [];

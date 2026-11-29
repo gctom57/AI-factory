@@ -13,9 +13,36 @@
       </p>
       <p class="sf-item-links">
         @if (item.statusHref; as statusHref) {<a class="sf-link sf-status-link" [href]="toView(statusHref)">status.md</a>}
+        @if (item.jira?.url; as jiraUrl) {<a class="sf-link" [href]="jiraUrl" target="_blank" rel="noopener noreferrer">Jira ticket {{ item.id }}</a>}
         <span class="sf-read-at">Read at <span class="nowrap">{{ s.readAt }}</span></span>
       </p>
       @if (item.note) {<p class="sf-note">{{ item.note }}</p>}
+      @if (item.jira && item.jira.flags.length > 0) {
+        <ul class="sf-cfg-alert sf-flags" aria-label="Notices from the Jira poller">
+          @for (flag of item.jira.flags; track $index) {<li>{{ flag }}</li>}
+        </ul>
+      }
+      @if (item.projects.length > 0) {
+        <section class="sf-gate" id="projects" aria-labelledby="projects-name">
+          <h2 class="sf-gate-name" id="projects-name">Projects</h2>
+          <div class="sf-tablewrap">
+            <table class="sf-table sf-projects">
+              <thead><tr><th scope="col">Project</th><th scope="col">Branch</th><th scope="col">Commit</th><th scope="col">PR</th><th scope="col">State</th></tr></thead>
+              <tbody>
+                @for (p of item.projects; track p.project) {
+                  <tr [attr.data-project]="p.project">
+                    <th scope="row">{{ p.project }}</th>
+                    <td>@if (p.branch) {<code>{{ p.branch }}</code>} @else {—}</td>
+                    <td>@if (p.commit) {<code>{{ p.commit }}</code>} @else {—}</td>
+                    <td>@if (p.pr) {<a class="sf-link" [href]="p.pr" target="_blank" rel="noopener noreferrer">{{ prLabel(p.pr) }}</a>} @else {—}</td>
+                    <td>{{ p.state || '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
 
       <div class="sf-gates">
         @for (card of gateCards(); track card.gate.id) {

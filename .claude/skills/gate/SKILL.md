@@ -13,7 +13,9 @@ You record what the **requester** (the person running this command) says at one 
 
 Before writing anything, read [templates/feedback.md](templates/feedback.md). It gives the exact layout of a feedback file and of the `status.md` lines you add.
 
-Work items live in `docs/work-items/NNN/` at the repository root (the current working directory). `NNN` is always three digits.
+Work items live in `docs/work-items/NNN/` at the repository root (the current working directory). A work item ID is either three digits or a Jira issue key such as `BVS-123` (regex `\d{3}|[A-Z][A-Z0-9_]+-\d+`); in this file `NNN` stands for the ID, whichever form it has.
+
+A work item whose `status.md` has a `## Projects` table (Jira work items and other multi-project items) concerns the requester's own projects, registered in `factory.config.json` at the repository root. Its commits live in those projects' repositories, not in this one (section 2), and each project passes each gate separately (section 5).
 
 ## 1. Parse the arguments
 
@@ -24,7 +26,7 @@ Check in this order. At the first failure, create and change nothing, reply as s
 | Check | Reply when it fails |
 |---|---|
 | Arguments are not empty | The usage below. |
-| `NNN` is exactly three digits and `docs/work-items/NNN/` exists | ``Work item `NNN` doesn't exist, so nothing was recorded.`` followed by the usage. |
+| `NNN` is a work item ID (three digits, or a Jira key in capitals) and `docs/work-items/NNN/` exists | ``Work item `NNN` doesn't exist, so nothing was recorded.`` followed by the usage. |
 | `<gate>` is exactly `code-review`, `verification` or `product-review` (lowercase) | ``Gate `<gate>` isn't valid, so nothing was recorded.`` followed by the usage. |
 | `<commit>` is present and matches `^[0-9a-fA-F]{7,40}$` | ``A commit is required, and `<commit as typed>` isn't a commit hash: it must be 7 to 40 hexadecimal characters. Nothing was recorded.`` followed by the usage. If there is no third part at all, write `(nothing)` for what was typed. |
 | `<feedback>` is not empty | ``No feedback was given, so nothing was recorded.`` followed by the usage. |
@@ -40,6 +42,11 @@ The commit is always the third part. Never take it from `status.md`, the branch,
 ```
 
 ## 2. Resolve the commit
+
+**Where to look.** Without a `## Projects` table in `docs/work-items/NNN/status.md`, the commit is in the current repository: run steps 1 and 2 as written. With a Projects table, the commit is in one of its projects:
+- For each row, the repository is the row's *Worktree* path when that folder exists, otherwise the project's `path` in `factory.config.json`. Rows whose repository can't be found are skipped; name them in an error reply.
+- Run step 2 in each repository with `git -C <repository> rev-parse …`. Exactly one project must resolve the commit; it is the **project**. If none does, use the "doesn't exist" reply and add ``Searched: <project IDs>.``. If more than one does, reply ``Commit `<commit as typed>` exists in more than one project (<project IDs>), so nothing was recorded. Type more characters of the hash.`` and stop.
+- Skip step 1 (the current repository needn't contain the commit).
 
 1. Run `git rev-parse --is-inside-work-tree`. If it fails, reply ``This isn't a Git repository, so feedback can't be linked to a commit. Nothing was recorded.`` and stop.
 2. Run `git rev-parse --verify "<commit in lowercase>^{commit}"`.
@@ -83,7 +90,8 @@ The commit is always the third part. Never take it from `status.md`, the branch,
    - Append one evidence row as the last row of the `## Evidence` table, in the template's format.
    - Append one history line as the last line of the `## History` section, in the template's format.
    - Replace the *Current stage* and *Next actor* lines with the values from the table below.
-   - Change nothing else: earlier rows, history lines, approval records and other fields stay exactly as they are.
+   - **With a Projects table**, also update the project's row: *Commit* becomes the short hash, and *State* becomes `<gate in text> approved` or `<gate in text>: changes requested`. Then, for an approval, use the table below only if **every** row's state is now `<gate in text> approved`; otherwise keep the *Current stage* line and set *Next actor* to `requester: <gate in text> of <IDs of the projects not yet approved at this gate, comma-separated>`. Changes requested always use the table's last line.
+   - Change nothing else: earlier rows, history lines, approval records, other Projects rows and other fields stay exactly as they are.
 3. **If a write fails or goes wrong.** Earlier `/gate` records are usually not committed yet, so restoring a file from Git would silently erase them.
    - Never run `git checkout`, `git restore`, `git reset`, `git stash` or `git clean` on anything under `docs/work-items/`, and never overwrite a work-item file with an earlier copy.
    - If an edit fails, or the file afterwards isn't exactly what this section describes (for example, an earlier line changed or a line was added twice), stop. Don't retry and don't try to undo it. Leave the files as they are and reply instead with: ``Recording failed, and the files were left as they are: <what was attempted, what went wrong, and which lines of which files are now affected>. Nothing was committed.`` The requester decides how to repair it.
@@ -109,7 +117,7 @@ Nothing was committed.
 
 ## Rules
 
-- Create or change files only inside `docs/work-items/NNN/`: the feedback file and `status.md`. Never touch spec, review or idea files.
+- Create or change files only inside `docs/work-items/NNN/`: the feedback file and `status.md`. Never touch spec, review or idea files, and never change anything in a project repository (only read it with `git rev-parse`).
 - Never edit an earlier round, an earlier evidence row or an earlier history line.
 - Never use `git checkout`, `git restore`, `git reset`, `git stash` or `git clean` on work-item files, even to recover from a failed edit (see section 5, step 3).
 - Don't commit, push, branch, tag or contact any external service. The requester decides when to commit.

@@ -7,11 +7,11 @@ export function fileHrefToViewHref(href: string | null): string | null {
   return href.startsWith('/files/') ? '/view/' + href.slice('/files/'.length) : href;
 }
 
-/** True when the href stays inside the single-page app (`/`, `/work-items/...`, `/view/...`). */
+/** True when the href stays inside the single-page app (`/`, `/settings`, `/work-items/...`, `/view/...`). */
 export function isSpaHref(href: string): boolean {
   const hash = href.indexOf('#');
   const path = hash >= 0 ? href.slice(0, hash) : href;
-  return path === '/' || path.startsWith('/work-items/') || path.startsWith('/view/');
+  return path === '/' || path === '/settings' || path.startsWith('/work-items/') || path.startsWith('/view/');
 }
 
 /** Raw file URL for decoded path segments. */
@@ -30,8 +30,8 @@ export function isMarkdownPath(segments: readonly string[]): boolean {
   return /\.md$/i.test(segments[segments.length - 1] ?? '');
 }
 
-/** The work item number when the first segment is three digits, otherwise null. */
+/** The work item ID when the first segment is three digits or a Jira key (BVS-123), otherwise null. */
 export function workItemIdOf(segments: readonly string[]): string | null {
   const first = segments[0];
-  return first !== undefined && /^\d{3}$/.test(first) ? first : null;
+  return first !== undefined && /^(?:\d{3}|[A-Z][A-Z0-9_]+-\d+)$/.test(first) ? first : null;
 }

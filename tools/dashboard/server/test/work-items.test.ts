@@ -682,3 +682,69 @@ describe('real repository work items', () => {
     assert.match(r.readAt, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
   });
 });
+
+describe('Jira work items with projects', () => {
+  let tmp: string;
+  before(async () => {
+    tmp = await mkdtemp(path.join(os.tmpdir(), 'dashboard-jira-'));
+    await mkdir(path.join(tmp, 'BVS-12'));
+    await writeFile(path.join(tmp, 'BVS-12', 'status.md'), [
+      '# BVS-12 — Status',
+      '',
+      '- **Title:** Sync over Wi-Fi only',
+      '- **Jira:** [BVS-12](https://x.atlassian.net/browse/BVS-12)',
+      '- **Current stage:** 6. Code review',
+      '- **Next actor:** requester: review the PRs.',
+      '',
+      '## Projects',
+      '',
+      '| Project | Branch | Worktree | Commit | PR | State |',
+      '|---|---|---|---|---|---|',
+      '| blackvue-sync | `feature/BVS-12-wifi-only` | `H:/dev/.factory-worktrees/BVS-12/blackvue-sync` | `abc1234` | [#7](https://github.com/me/bvs/pull/7) | PR open |',
+      '| homeserver | `feature/BVS-12-wifi-only` | — | — | — | waiting: clone |',
+      '',
+      '## Evidence',
+      '',
+      '| Stage | Evidence | Date | Model | Workflow revision |',
+      '|---|---|---|---|---|',
+      '',
+      '## History',
+      '',
+      '- 2026-11-29: taken in from Jira.',
+      '',
+    ].join('\n'));
+    await writeFile(path.join(tmp, 'BVS-12', 'jira.json'), JSON.stringify({
+      key: 'BVS-12', url: 'https://x.atlassian.net/browse/BVS-12', summary: 's', snapshotUpdated: 'x', projects: [],
+      intake: { state: 'done', at: '2026-11-29T10:00:00Z', detail: '' },
+      flags: { changedInJiraAt: '2026-11-30T09:00:00Z' },
+    }));
+    await mkdir(path.join(tmp, 'APP-3'));
+    await mkdir(path.join(tmp, '007'));
+    await mkdir(path.join(tmp, 'not-an-item'));
+    await mkdir(path.join(tmp, 'bvs-1'));
+  });
+  after(async () => {
+    await rm(tmp, { recursive: true, force: true });
+  });
+
+  it('lists factory items first, then Jira keys, and ignores other folders', async () => {
+    const r = await readWorkItems(tmp, FIXTURE_NOW);
+    assert.deepEqual(r.workItems.map((w) => w.id), ['007', 'APP-3', 'BVS-12']);
+    assert.equal(byId(r, '007').jira, null);
+    assert.deepEqual(byId(r, 'APP-3').jira, { key: 'APP-3', url: null, flags: [] });
+  });
+
+  it('reads the Jira link, the Projects table and the poller notices', async () => {
+    const item = await readWorkItem(tmp, 'BVS-12', FIXTURE_NOW);
+    assert.equal(item.title, 'Sync over Wi-Fi only');
+    assert.deepEqual(item.jira, {
+      key: 'BVS-12', url: 'https://x.atlassian.net/browse/BVS-12',
+      flags: ['Ticket changed in Jira after intake (noticed 2026-11-30); the work item still follows the original snapshot'],
+    });
+    assert.deepEqual(item.projects, [
+      { project: 'blackvue-sync', branch: 'feature/BVS-12-wifi-only', worktree: 'H:/dev/.factory-worktrees/BVS-12/blackvue-sync', commit: 'abc1234', pr: 'https://github.com/me/bvs/pull/7', state: 'PR open' },
+      { project: 'homeserver', branch: 'feature/BVS-12-wifi-only', worktree: '', commit: '', pr: '', state: 'waiting: clone' },
+    ]);
+    assert.equal(item.station, 'code-review');
+  });
+});
